@@ -2,17 +2,15 @@ import 'dart:async';
 
 import 'package:fluttea/app/providers.dart';
 import 'package:fluttea/core/errors/result.dart';
-import 'package:fluttea/core/network/network_providers.dart';
 import 'package:fluttea/core/state/session_state_provider.dart';
 import 'package:fluttea/features/auth/data/auth_api.dart';
 import 'package:fluttea/features/auth/data/auth_repository.dart';
+import 'package:fluttea/features/auth/data/local_auth_api.dart';
 import 'package:fluttea/features/auth/domain/models/user.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-final authApiProvider = Provider<AuthApi>((ref) {
-  final client = ref.watch(apiClientProvider);
-  return AuthApiImpl(client);
-});
+// Sementara memakai sumber data lokal; ganti ke AuthApiImpl(ref.watch(apiClientProvider)) saat API siap.
+final authApiProvider = Provider<AuthApi>((ref) => const LocalAuthApi());
 
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
   final api = ref.watch(authApiProvider);

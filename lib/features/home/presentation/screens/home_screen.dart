@@ -1,105 +1,81 @@
 import 'package:fluttea/app/providers.dart';
 import 'package:fluttea/app/router/routes.dart';
-import 'package:fluttea/core/constants/ui/spacing.dart';
 import 'package:fluttea/core/extensions/context_x.dart';
-import 'package:fluttea/core/state/session_state_provider.dart';
-import 'package:fluttea/core/widgets/buttons/app_button.dart';
 import 'package:fluttea/core/widgets/layout/app_scaffold.dart';
+import 'package:fluttea/core/widgets/navigation/app_bottom_nav_bar.dart';
+import 'package:fluttea/features/home/presentation/widgets/agenda_tab.dart';
+import 'package:fluttea/features/home/presentation/widgets/akun_tab.dart';
+import 'package:fluttea/features/home/presentation/widgets/beranda_tab.dart';
+import 'package:fluttea/features/home/presentation/widgets/iku_tab.dart';
+import 'package:fluttea/features/home/presentation/widgets/unit_tab.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-class HomeScreen extends ConsumerWidget {
+class HomeScreen extends ConsumerStatefulWidget {
   const new({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends ConsumerState<HomeScreen> {
+  int _currentIndex = 0;
+
+  static const _tabs = <Widget>[BerandaTab(), IkuTab(), UnitTab(), AgendaTab(), AkunTab()];
+
+  @override
+  Widget build(BuildContext context) {
     final env = ref.watch(appEnvProvider);
-    final session = ref.watch(sessionProvider);
+    final l10n = context.l10n;
+
+    final navItems = [
+      AppBottomNavItem(
+        label: l10n.navBeranda,
+        icon: Icons.home_outlined,
+        activeIcon: Icons.home_rounded,
+      ),
+      AppBottomNavItem(
+        label: l10n.navIku,
+        icon: Icons.bar_chart_outlined,
+        activeIcon: Icons.bar_chart_rounded,
+      ),
+      AppBottomNavItem(
+        label: l10n.navUnit,
+        icon: Icons.apartment_outlined,
+        activeIcon: Icons.apartment_rounded,
+      ),
+      AppBottomNavItem(
+        label: l10n.navAgenda,
+        icon: Icons.event_note_outlined,
+        activeIcon: Icons.event_note_rounded,
+      ),
+      AppBottomNavItem(
+        label: l10n.navAkun,
+        icon: Icons.person_outline_rounded,
+        activeIcon: Icons.person_rounded,
+      ),
+    ];
+
+    final appBarTitle = _currentIndex == 0 ? env.name : navItems[_currentIndex].label;
 
     return AppScaffold(
       appBar: AppBar(
-        title: Text(env.name),
+        title: Text(appBarTitle),
         actions: [
           IconButton(
             icon: const Icon(Icons.settings_outlined),
-            tooltip: context.l10n.homeSettingsTooltip,
+            tooltip: l10n.homeSettingsTooltip,
             onPressed: () => context.push(AppRoutes.settings),
           ),
         ],
       ),
-      body: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(Spacing.md),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 420),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (session is AuthenticatedSession) ...[
-                  Text(
-                    context.l10n.homeGreeting(session.email ?? session.userId),
-                    textAlign: TextAlign.center,
-                    style: context.text.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: context.colors.primary,
-                    ),
-                  ),
-                  const SizedBox(height: Spacing.xs),
-                ],
-                Text(
-                  env.baseUrl,
-                  textAlign: TextAlign.center,
-                  style: context.text.bodyMedium?.copyWith(color: context.colors.outline),
-                ),
-                const SizedBox(height: Spacing.lg),
-                AppButton(
-                  label: context.l10n.homeAppSettings,
-                  variant: AppButtonVariant.tonal,
-                  icon: const Icon(Icons.settings_outlined, size: 18),
-                  onPressed: () => context.push(AppRoutes.settings),
-                ),
-                if (env.devToolsEnabled) ...[
-                  const SizedBox(height: Spacing.sm),
-                  AppButton(
-                    label: context.l10n.homeOpenDevToolsHub,
-                    icon: const Icon(Icons.developer_mode_rounded, size: 18),
-                    onPressed: () => context.push(AppRoutes.devTools),
-                  ),
-                  const SizedBox(height: Spacing.sm),
-                  AppButton(
-                    label: context.l10n.homeOpenUiGallery,
-                    variant: AppButtonVariant.outlined,
-                    icon: const Icon(Icons.palette_outlined, size: 18),
-                    onPressed: () => context.push(AppRoutes.gallery),
-                  ),
-                  const SizedBox(height: Spacing.sm),
-                  AppButton(
-                    label: context.l10n.homeOpenStateExamples,
-                    variant: AppButtonVariant.outlined,
-                    icon: const Icon(Icons.science_outlined, size: 18),
-                    onPressed: () => context.push(AppRoutes.stateExamples),
-                  ),
-                  const SizedBox(height: Spacing.sm),
-                  AppButton(
-                    label: context.l10n.homeOpenNetworkExamples,
-                    variant: AppButtonVariant.outlined,
-                    icon: const Icon(Icons.cloud_sync_outlined, size: 18),
-                    onPressed: () => context.push(AppRoutes.networkExamples),
-                  ),
-                  const SizedBox(height: Spacing.sm),
-                  AppButton(
-                    label: context.l10n.homeOpenSecurityShowcase,
-                    variant: AppButtonVariant.outlined,
-                    icon: const Icon(Icons.security_rounded, size: 18),
-                    onPressed: () => context.push(AppRoutes.securityExamples),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ),
+      body: IndexedStack(index: _currentIndex, children: _tabs),
+      bottomNavigationBar: AppBottomNavBar(
+        items: navItems,
+        currentIndex: _currentIndex,
+        centerIndex: 2,
+        onTap: (index) => setState(() => _currentIndex = index),
       ),
     );
   }

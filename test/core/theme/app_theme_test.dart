@@ -1,5 +1,7 @@
 import 'package:fluttea/core/constants/ui/palette.dart';
 import 'package:fluttea/core/theme/app_theme.dart';
+import 'package:fluttea/core/theme/extensions/app_chart_colors.dart';
+import 'package:fluttea/core/theme/extensions/app_chip_colors.dart';
 import 'package:fluttea/core/theme/extensions/app_spacing_theme.dart';
 import 'package:fluttea/core/theme/extensions/app_status_colors.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -56,6 +58,23 @@ void main() {
       final lerped = original.lerp(const AppSpacingTheme(md: 32), 0.5);
       expect(lerped.md, equals(24.0));
       expect(original.lerp(null, 0.5), equals(original));
+    });
+
+    test('theme includes AppChipColors and AppChartColors extensions with lerp', () {
+      final lightTheme = AppTheme.light();
+      final darkTheme = AppTheme.dark();
+
+      final lightChips = lightTheme.extension<AppChipColors>();
+      final darkChips = darkTheme.extension<AppChipColors>();
+      expect(lightChips, isNotNull);
+      expect(darkChips, isNotNull);
+      expect(lightChips!.lerp(darkChips, 0.5).green.background, isNotNull);
+
+      final lightCharts = lightTheme.extension<AppChartColors>();
+      final darkCharts = darkTheme.extension<AppChartColors>();
+      expect(lightCharts, isNotNull);
+      expect(darkCharts, isNotNull);
+      expect(lightCharts!.lerp(darkCharts, 0.5).barHighlight, isNotNull);
     });
   });
 }

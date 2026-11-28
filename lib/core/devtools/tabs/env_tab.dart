@@ -6,6 +6,7 @@ import 'package:fluttea/core/constants/ui/spacing.dart';
 import 'package:fluttea/core/extensions/context_x.dart';
 import 'package:fluttea/core/network/network_providers.dart';
 import 'package:fluttea/core/storage/prefs/preferences_storage.dart';
+import 'package:fluttea/core/theme/theme_mode_provider.dart';
 import 'package:fluttea/core/widgets/buttons/app_button.dart';
 import 'package:fluttea/core/widgets/feedback/app_snackbar.dart';
 import 'package:fluttea/core/widgets/inputs/app_text_field.dart';
@@ -86,10 +87,57 @@ class _EnvTabState extends ConsumerState<EnvTab> {
   @override
   Widget build(BuildContext context) {
     final env = ref.watch(appEnvProvider);
+    final themeMode = ref.watch(themeModeProvider);
+    final themeNotifier = ref.read(themeModeProvider.notifier);
 
     return ListView(
       padding: const EdgeInsets.all(Spacing.md),
       children: [
+        Section(
+          title: 'Global Theme (Dark / Light)',
+          subtitle: 'Uji tampilan seluruh widget pada mode terang, gelap, atau sistem',
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SegmentedButton<ThemeMode>(
+                segments: const [
+                  ButtonSegment(
+                    value: ThemeMode.system,
+                    icon: Icon(Icons.brightness_auto_rounded),
+                    label: Text('System'),
+                  ),
+                  ButtonSegment(
+                    value: ThemeMode.light,
+                    icon: Icon(Icons.light_mode_rounded),
+                    label: Text('Light'),
+                  ),
+                  ButtonSegment(
+                    value: ThemeMode.dark,
+                    icon: Icon(Icons.dark_mode_rounded),
+                    label: Text('Dark'),
+                  ),
+                ],
+                selected: {themeMode},
+                onSelectionChanged: (modes) {
+                  if (modes.isNotEmpty) {
+                    unawaited(themeNotifier.setThemeMode(modes.first));
+                  }
+                },
+              ),
+              const SizedBox(height: Spacing.sm),
+              AppButton(
+                label: context.isDarkMode ? 'Aktifkan Light Mode' : 'Aktifkan Dark Mode',
+                variant: AppButtonVariant.tonal,
+                icon: Icon(context.isDarkMode ? Icons.light_mode_rounded : Icons.dark_mode_rounded),
+                onPressed: () {
+                  final platformBrightness = MediaQuery.platformBrightnessOf(context);
+                  unawaited(themeNotifier.toggleDarkLight(platformBrightness: platformBrightness));
+                },
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: Spacing.lg),
         Section(
           title: 'Environment Configuration',
           child: Card(

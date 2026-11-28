@@ -99,5 +99,28 @@ void main() {
       await tester.pump(const Duration(milliseconds: 60));
       expect(searchResult, equals(''));
     });
+
+    testWidgets('AppTextField all-in-one search type debounces and clears text', (tester) async {
+      String? searched;
+      await tester.pumpWidget(
+        createSubject(
+          child: AppTextField(
+            type: AppInputType.search,
+            debounceDelay: const Duration(milliseconds: 40),
+            onSearch: (val) => searched = val,
+            style: const AppInputStyle(borderRadius: 16),
+          ),
+        ),
+      );
+
+      expect(find.byIcon(Icons.search_rounded), findsOneWidget);
+      await tester.enterText(find.byType(TextFormField), 'kanwil');
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(searched, equals('kanwil'));
+
+      await tester.tap(find.byIcon(Icons.clear_rounded));
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(searched, equals(''));
+    });
   });
 }

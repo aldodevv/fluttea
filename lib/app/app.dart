@@ -4,6 +4,7 @@ import 'package:fluttea/core/devtools/widgets/devtools_floating_overlay.dart';
 import 'package:fluttea/core/l10n/app_localizations.dart';
 import 'package:fluttea/core/state/session_state_provider.dart';
 import 'package:fluttea/core/theme/app_theme.dart';
+import 'package:fluttea/core/theme/theme_mode_provider.dart';
 import 'package:fluttea/features/settings/state/settings_notifier.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -33,13 +34,14 @@ class _AppState extends ConsumerState<App> {
 
     final env = ref.watch(appEnvProvider);
     final settings = ref.watch(settingsProvider);
+    final themeMode = ref.watch(themeModeProvider);
 
     return MaterialApp.router(
       title: env.name,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
-      themeMode: settings.themeMode,
+      themeMode: themeMode,
       locale: settings.locale,
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: AppLocalizationsDelegates.delegates,

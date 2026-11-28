@@ -240,4 +240,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get devToolsTabState => 'State';
+
+  @override
+  String get navBeranda => 'Beranda';
+
+  @override
+  String get navIku => 'IKU';
+
+  @override
+  String get navUnit => 'Unit';
+
+  @override
+  String get navAgenda => 'Agenda';
+
+  @override
+  String get navAkun => 'Akun';
 }

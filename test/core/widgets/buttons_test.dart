@@ -66,5 +66,26 @@ void main() {
       final size = tester.getSize(find.byType(AppButton));
       expect(size.width, equals(300));
     });
+
+    testWidgets('supports all sizes, trailingIcon, custom textStyle and AppButtonStyle', (
+      tester,
+    ) async {
+      for (final size in AppButtonSize.values) {
+        await tester.pumpWidget(
+          createSubject(
+            child: AppButton(
+              label: size.name,
+              size: size,
+              trailingIcon: const Icon(Icons.arrow_forward),
+              textStyle: const TextStyle(letterSpacing: 1.2),
+              style: const AppButtonStyle(borderRadius: 20),
+              onPressed: () {},
+            ),
+          ),
+        );
+        expect(find.text(size.name), findsOneWidget);
+        expect(find.byIcon(Icons.arrow_forward), findsOneWidget);
+      }
+    });
   });
 }

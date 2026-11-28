@@ -8,6 +8,7 @@ import 'package:fluttea/features/auth/data/auth_api.dart';
 import 'package:fluttea/features/auth/data/auth_repository.dart';
 import 'package:fluttea/features/auth/data/dto/login_request_dto.dart';
 import 'package:fluttea/features/auth/data/dto/login_response_dto.dart';
+import 'package:fluttea/features/auth/data/local_auth_api.dart';
 import 'package:fluttea/features/auth/domain/models/user.dart';
 import 'package:fluttea/features/auth/presentation/screens/login_screen.dart';
 import 'package:fluttea/features/auth/presentation/widgets/login_form.dart';
@@ -160,6 +161,24 @@ void main() {
       expect(session.userId, 'usr_456');
 
       // Logout
+      await notifier.logout();
+      expect(container.read(sessionProvider).isAuthenticated, isFalse);
+    });
+
+    test('default authApiProvider uses LocalAuthApi without network calls', () async {
+      final fakeStorage = _InMemorySecureStorage();
+      final container = ProviderContainer(
+        overrides: [secureStorageProvider.overrideWithValue(fakeStorage)],
+      );
+      addTearDown(container.dispose);
+
+      expect(container.read(authApiProvider), isA<LocalAuthApi>());
+
+      final notifier = container.read(authNotifierProvider.notifier);
+      final ok = await notifier.login(email: 'demo@fluttea.dev', password: 'password123');
+      expect(ok, isTrue);
+      expect(container.read(sessionProvider).isAuthenticated, isTrue);
+
       await notifier.logout();
       expect(container.read(sessionProvider).isAuthenticated, isFalse);
     });

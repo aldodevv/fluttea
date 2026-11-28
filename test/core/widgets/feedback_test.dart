@@ -43,6 +43,35 @@ void main() {
       expect(find.byIcon(Icons.check_circle_outline), findsOneWidget);
     });
 
+    testWidgets('AppSnackbar supports title and custom AppSnackbarStyle', (tester) async {
+      await tester.pumpWidget(
+        createSubject(
+          child: Builder(
+            builder: (context) {
+              return AppButton(
+                label: 'Custom Toast',
+                onPressed: () {
+                  AppSnackbar.show(
+                    context,
+                    'Detail pemberitahuan',
+                    title: 'Info Sistem',
+                    variant: AppSnackbarVariant.neutral,
+                    style: const AppSnackbarStyle(icon: Icons.bolt_rounded, borderRadius: 20),
+                  );
+                },
+              );
+            },
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('Custom Toast'));
+      await tester.pump();
+      expect(find.text('Info Sistem'), findsOneWidget);
+      expect(find.text('Detail pemberitahuan'), findsOneWidget);
+      expect(find.byIcon(Icons.bolt_rounded), findsOneWidget);
+    });
+
     testWidgets('AppDialog shows and returns user choice', (tester) async {
       bool? dialogResult;
       await tester.pumpWidget(

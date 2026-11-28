@@ -89,7 +89,7 @@ class _DevToolsFloatingOverlayState extends State<DevToolsFloatingOverlay> {
           _offset ??
               Offset(
                 area.width - padding.right - _pillWidth - Spacing.md,
-                area.height - padding.bottom - _pillHeight - Spacing.xl,
+                area.height - padding.bottom - _pillHeight - 104,
               ),
           area,
           padding,

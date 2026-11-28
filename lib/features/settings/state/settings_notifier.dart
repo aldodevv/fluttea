@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:fluttea/app/providers.dart';
+import 'package:fluttea/core/theme/theme_mode_provider.dart';
 import 'package:fluttea/features/settings/data/settings_repository.dart';
 import 'package:fluttea/features/settings/domain/models/app_settings.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,22 +18,33 @@ class SettingsNotifier extends Notifier<AppSettings> {
   @override
   AppSettings build() {
     _hydrated = false;
+    final currentThemeMode = ref.read(themeModeProvider);
+    ref.listen<ThemeMode>(themeModeProvider, (_, next) {
+      if (state.themeMode != next) {
+        state = state.copyWith(themeMode: next);
+      }
+    });
     unawaited(_hydrate());
-    return const AppSettings();
+    return AppSettings(themeMode: currentThemeMode);
   }
 
   Future<void> _hydrate() async {
     final repo = ref.read(settingsRepositoryProvider);
     final settings = await repo.loadSettings();
+    if (!ref.mounted) return;
     if (!_hydrated) {
       _hydrated = true;
       state = settings;
+      if (ref.read(themeModeProvider) != settings.themeMode) {
+        unawaited(ref.read(themeModeProvider.notifier).setThemeMode(settings.themeMode));
+      }
     }
   }
 
   Future<void> setThemeMode(ThemeMode mode) async {
     _hydrated = true;
     state = state.copyWith(themeMode: mode);
+    await ref.read(themeModeProvider.notifier).setThemeMode(mode);
     final repo = ref.read(settingsRepositoryProvider);
     await repo.saveThemeMode(mode);
   }

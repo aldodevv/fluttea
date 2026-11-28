@@ -536,6 +536,36 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'State'**
   String get devToolsTabState;
+
+  /// No description provided for @navBeranda.
+  ///
+  /// In id, this message translates to:
+  /// **'Beranda'**
+  String get navBeranda;
+
+  /// No description provided for @navIku.
+  ///
+  /// In id, this message translates to:
+  /// **'IKU'**
+  String get navIku;
+
+  /// No description provided for @navUnit.
+  ///
+  /// In id, this message translates to:
+  /// **'Unit'**
+  String get navUnit;
+
+  /// No description provided for @navAgenda.
+  ///
+  /// In id, this message translates to:
+  /// **'Agenda'**
+  String get navAgenda;
+
+  /// No description provided for @navAkun.
+  ///
+  /// In id, this message translates to:
+  /// **'Akun'**
+  String get navAkun;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

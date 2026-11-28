@@ -108,6 +108,11 @@
   "devToolsTabStorage": "Storage",
   "devToolsTabLog": "Log",
   "devToolsTabSecurity": "Security",
-  "devToolsTabState": "State"
+  "devToolsTabState": "State",
+  "navBeranda": "Beranda",
+  "navIku": "IKU",
+  "navUnit": "Unit",
+  "navAgenda": "Agenda",
+  "navAkun": "Akun"
 }
 

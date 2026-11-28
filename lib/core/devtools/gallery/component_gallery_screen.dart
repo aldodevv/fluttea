@@ -1,6 +1,10 @@
 import 'package:fluttea/core/constants/ui/spacing.dart';
 import 'package:fluttea/core/extensions/context_x.dart';
 import 'package:fluttea/core/widgets/buttons/app_button.dart';
+import 'package:fluttea/core/widgets/charts/app_bar_chart.dart';
+import 'package:fluttea/core/widgets/charts/app_chart_card.dart';
+import 'package:fluttea/core/widgets/charts/app_line_chart.dart';
+import 'package:fluttea/core/widgets/chips/app_chip.dart';
 import 'package:fluttea/core/widgets/feedback/app_bottom_sheet.dart';
 import 'package:fluttea/core/widgets/feedback/app_dialog.dart';
 import 'package:fluttea/core/widgets/feedback/app_snackbar.dart';
@@ -16,6 +20,7 @@ import 'package:fluttea/core/widgets/media/app_avatar.dart';
 import 'package:fluttea/core/widgets/states/empty_view.dart';
 import 'package:fluttea/core/widgets/states/error_view.dart';
 import 'package:fluttea/core/widgets/states/offline_banner.dart';
+import 'package:fluttea/core/widgets/stepper/app_stepper.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ComponentGalleryScreen extends StatelessWidget {
@@ -46,7 +51,62 @@ class ComponentGalleryScreen extends StatelessWidget {
                     onPressed: () {},
                   ),
                   AppButton(label: 'Text', variant: AppButtonVariant.text, onPressed: () {}),
+                  AppButton(
+                    label: 'Elevated',
+                    variant: AppButtonVariant.elevated,
+                    onPressed: () {},
+                  ),
+                  AppButton(label: 'Danger', variant: AppButtonVariant.danger, onPressed: () {}),
+                  AppButton(label: 'Small', size: AppButtonSize.small, onPressed: () {}),
                   AppButton(label: 'Loading', isLoading: true, onPressed: () {}),
+                ],
+              ),
+            ),
+            const SizedBox(height: Spacing.lg),
+
+            const Section(
+              title: 'Chips (Gray, Yellow, Green, Blue, Red)',
+              child: Wrap(
+                spacing: Spacing.sm,
+                runSpacing: Spacing.sm,
+                children: [
+                  AppChip(text: 'Gray'),
+                  AppChip(text: 'Yellow', tone: AppChipTone.yellow),
+                  AppChip(text: 'Green', tone: AppChipTone.green),
+                  AppChip(text: 'Blue', tone: AppChipTone.blue),
+                  AppChip(text: 'Red', tone: AppChipTone.red),
+                  AppChip(
+                    text: 'Solid Green',
+                    tone: AppChipTone.green,
+                    variant: AppChipVariant.solid,
+                  ),
+                  AppChip(
+                    text: 'Outlined Blue',
+                    tone: AppChipTone.blue,
+                    variant: AppChipVariant.outlined,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: Spacing.lg),
+
+            const Section(
+              title: 'Stepper (Custom Status & Icons)',
+              child: AppStepper(
+                steps: [
+                  AppStepItem(
+                    title: 'Pengajuan',
+                    subtitle: 'Diterima',
+                    status: AppStepStatus.success,
+                  ),
+                  AppStepItem(
+                    title: 'Validasi',
+                    subtitle: 'Berkas kurang lengkap',
+                    status: AppStepStatus.failed,
+                    icon: Icons.error_outline_rounded,
+                  ),
+                  AppStepItem(title: 'Review', subtitle: 'Diproses', status: AppStepStatus.active),
+                  AppStepItem(title: 'Selesai', status: AppStepStatus.pending),
                 ],
               ),
             ),
@@ -63,9 +123,21 @@ class ComponentGalleryScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: Spacing.md),
                   const AppTextField(
+                    type: AppInputType.search,
+                    label: 'Pencarian',
+                    hint: 'Cari komponen...',
+                  ),
+                  const SizedBox(height: Spacing.md),
+                  const AppTextField(
+                    type: AppInputType.password,
                     label: 'Kata Sandi',
-                    isPassword: true,
                     prefixIcon: Icon(Icons.lock),
+                  ),
+                  const SizedBox(height: Spacing.md),
+                  const AppTextField(
+                    type: AppInputType.email,
+                    label: 'Email',
+                    hint: 'nama@domain.com',
                   ),
                   const SizedBox(height: Spacing.md),
                   AppDropdown<String>(
@@ -90,6 +162,7 @@ class ComponentGalleryScreen extends StatelessWidget {
               title: 'Feedback (Snackbar, Dialog, Sheet)',
               child: Wrap(
                 spacing: Spacing.sm,
+                runSpacing: Spacing.sm,
                 children: [
                   AppButton(
                     label: 'Show Snackbar',
@@ -97,7 +170,17 @@ class ComponentGalleryScreen extends StatelessWidget {
                     onPressed: () => AppSnackbar.show(
                       context,
                       'Operasi berhasil dilakukan!',
+                      title: 'Berhasil',
                       variant: AppSnackbarVariant.success,
+                    ),
+                  ),
+                  AppButton(
+                    label: 'Show Warning',
+                    variant: AppButtonVariant.outlined,
+                    onPressed: () => AppSnackbar.show(
+                      context,
+                      'Periksa kembali data sebelum menyimpan.',
+                      variant: AppSnackbarVariant.warning,
                     ),
                   ),
                   AppButton(
@@ -117,6 +200,52 @@ class ComponentGalleryScreen extends StatelessWidget {
                       context,
                       title: 'Pilihan Tindakan',
                       child: Text('Isi bottom sheet', style: context.text.bodyMedium),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: Spacing.lg),
+
+            const Section(
+              title: 'Charts (Bar & Line)',
+              child: Column(
+                children: [
+                  AppChartCard(
+                    title: 'Ringkasan Bulanan',
+                    kpiValue: '119,22',
+                    kpiBadge: AppChip(text: '+3,11', tone: AppChipTone.green),
+                    child: AppBarChart(
+                      items: [
+                        AppBarChartItem(label: 'Jan', value: 50),
+                        AppBarChartItem(label: 'Feb', value: 90),
+                        AppBarChartItem(label: 'Mar', value: 115, isHighlighted: true),
+                        AppBarChartItem(label: 'Apr'),
+                        AppBarChartItem(label: 'May', value: 10),
+                        AppBarChartItem(label: 'Jun', value: 340),
+                        AppBarChartItem(label: 'Jul', value: 40),
+                        AppBarChartItem(label: 'Aug', value: 80),
+                        AppBarChartItem(label: 'Sep', value: 90),
+                        AppBarChartItem(label: 'Oct', value: 180),
+                        AppBarChartItem(label: 'Nov', value: 10),
+                        AppBarChartItem(label: 'Des', value: 200),
+                      ],
+                    ),
+                  ),
+                  SizedBox(height: Spacing.md),
+                  AppChartCard(
+                    title: 'Target vs Realisasi',
+                    trailingText: 'Q1–Q3',
+                    child: AppLineChart(
+                      series: [
+                        AppLineChartSeries(label: 'Realisasi', values: [90, 95, 110, 119]),
+                        AppLineChartSeries(
+                          label: 'Target',
+                          values: [70, 80, 90, 95],
+                          isDashed: true,
+                          showDots: false,
+                        ),
+                      ],
                     ),
                   ),
                 ],

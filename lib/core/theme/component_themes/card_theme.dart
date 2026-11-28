@@ -10,7 +10,7 @@ abstract final class AppCardTheme {
         borderRadius: BorderRadius.circular(Radii.md),
         side: BorderSide(color: colors.outlineVariant.withValues(alpha: 0.5)),
       ),
-      color: colors.surface,
+      color: colors.surfaceContainerLow,
       clipBehavior: Clip.antiAlias,
     );
   }

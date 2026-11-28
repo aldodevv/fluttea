@@ -2,6 +2,7 @@ import 'package:fluttea/app/flavor.dart';
 import 'package:fluttea/app/providers.dart';
 import 'package:fluttea/core/devtools/devtools_screen.dart';
 import 'package:fluttea/core/theme/app_theme.dart';
+import 'package:fluttea/core/theme/theme_mode_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -68,6 +69,36 @@ void main() {
       await tester.tap(find.text('State'));
       await tester.pumpAndSettle();
       expect(find.text('Session State (Riverpod)'), findsOneWidget);
+    });
+
+    testWidgets('toggles global theme dark-light from DevTools AppBar button', (tester) async {
+      final container = ProviderContainer(
+        overrides: [appEnvProvider.overrideWithValue(AppEnv.of(AppFlavor.dev))],
+      );
+      addTearDown(container.dispose);
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: Consumer(
+            builder: (context, ref, _) => MaterialApp(
+              theme: AppTheme.light(),
+              darkTheme: AppTheme.dark(),
+              themeMode: ref.watch(themeModeProvider),
+              home: const DevToolsScreen(),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('devtools_theme_toggle_button')));
+      await tester.pumpAndSettle();
+      expect(container.read(themeModeProvider), equals(ThemeMode.dark));
+
+      await tester.tap(find.byKey(const Key('devtools_theme_toggle_button')));
+      await tester.pumpAndSettle();
+      expect(container.read(themeModeProvider), equals(ThemeMode.light));
     });
   });
 }

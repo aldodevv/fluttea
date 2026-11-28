@@ -30,6 +30,7 @@ Versi dipasang dengan `^` mengikuti hasil `flutter pub add` saat build, lalu dib
 | json_annotation | 4.12.0 | 182 | google.dev | n/a | |
 | intl | 0.20.3 | 141 | dart.dev | n/a | l10n resmi (ARB + `gen_l10n`) |
 | flutter_localizations | SDK | — | flutter.dev | n/a | |
+| fl_chart | 1.3.2 | 15 | flchart.dev | n/a | Visualisasi chart (BarChart, LineChart) pure Dart/Canvas, lisensi MIT, 150 pub points, 1 dependensi transitif (`equatable`), aman Android API 36 / 16KB & iOS SPM, 0 advisory OSV (cek 2026-11-28) |
 
 ## B. Dev (9)
 | Paket | Versi | Catatan |

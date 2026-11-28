@@ -1,13 +1,16 @@
 import 'package:fluttea/core/errors/result.dart';
-import 'package:fluttea/core/network/network_providers.dart';
+import 'package:fluttea/features/_template/data/local_template_api.dart';
 import 'package:fluttea/features/_template/data/template_api.dart';
 import 'package:fluttea/features/_template/data/template_repository.dart';
 import 'package:fluttea/features/_template/domain/models/template_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+// Sementara memakai sumber data lokal; ganti ke TemplateApiImpl(ref.watch(apiClientProvider)) saat API siap.
+final templateApiProvider = Provider<TemplateApi>((ref) => const LocalTemplateApi());
+
 final templateRepositoryProvider = Provider<TemplateRepository>((ref) {
-  final client = ref.watch(apiClientProvider);
-  return TemplateRepositoryImpl(TemplateApiImpl(client));
+  final api = ref.watch(templateApiProvider);
+  return TemplateRepositoryImpl(api);
 });
 
 class TemplateNotifier extends AsyncNotifier<TemplateModel?> {

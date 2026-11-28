@@ -1,4 +1,6 @@
 import 'package:fluttea/core/l10n/app_localizations.dart';
+import 'package:fluttea/core/theme/extensions/app_chart_colors.dart';
+import 'package:fluttea/core/theme/extensions/app_chip_colors.dart';
 import 'package:fluttea/core/theme/extensions/app_spacing_theme.dart';
 import 'package:fluttea/core/theme/extensions/app_status_colors.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,7 +18,16 @@ extension ContextX on BuildContext {
       Localizations.of<AppLocalizations>(this, AppLocalizations) ??
       AppLocalizationsDelegates.fallback;
 
-  AppStatusColors get statusColors => theme.extension<AppStatusColors>() ?? AppStatusColors.light;
+  AppStatusColors get statusColors =>
+      theme.extension<AppStatusColors>() ??
+      (isDarkMode ? AppStatusColors.dark : AppStatusColors.light);
+
+  AppChipColors get chipColors =>
+      theme.extension<AppChipColors>() ?? (isDarkMode ? AppChipColors.dark : AppChipColors.light);
+
+  AppChartColors get chartColors =>
+      theme.extension<AppChartColors>() ??
+      (isDarkMode ? AppChartColors.dark : AppChartColors.light);
 
   AppSpacingTheme get spacing => theme.extension<AppSpacingTheme>() ?? AppSpacingTheme.regular;
 
