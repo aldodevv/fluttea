@@ -1,71 +1,21 @@
 import 'package:fluttea/app/app.dart';
 import 'package:fluttea/app/flavor.dart';
 import 'package:fluttea/app/providers.dart';
-import 'package:fluttea/core/errors/result.dart';
-import 'package:fluttea/core/storage/secure/secure_storage.dart';
-import 'package:fluttea/features/auth/data/auth_api.dart';
-import 'package:fluttea/features/auth/data/dto/login_request_dto.dart';
-import 'package:fluttea/features/auth/data/dto/login_response_dto.dart';
 import 'package:fluttea/features/auth/state/auth_notifier.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-class _MockAuthApi implements AuthApi {
-  @override
-  Future<Result<LoginResponseDto>> login(LoginRequestDto request) async {
-    return Result.ok(
-      LoginResponseDto(
-        token: 'it_jwt_token_123',
-        userId: 'it_user_1',
-        name: 'Demo User',
-        email: request.email,
-      ),
-    );
-  }
-
-  @override
-  Future<Result<void>> logout(String token) async {
-    return const Result.ok(null);
-  }
-}
-
-class _InMemorySecureStorage extends SecureStorage {
-  final Map<String, String> _map = {};
-
-  @override
-  Future<String?> read(String key) async => _map[key];
-
-  @override
-  Future<void> write(String key, String value) async {
-    _map[key] = value;
-  }
-
-  @override
-  Future<void> delete(String key) async {
-    _map.remove(key);
-  }
-
-  @override
-  Future<void> deleteAll() async {
-    _map.clear();
-  }
-
-  @override
-  Future<bool> containsKey(String key) async => _map.containsKey(key);
-
-  @override
-  Future<Map<String, String>> readAll() async => Map.unmodifiable(_map);
-}
+import '../test/fixtures/fake_auth_api.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('full login and logout flow test', (tester) async {
     final env = AppEnv.of(AppFlavor.dev);
-    final mockAuthApi = _MockAuthApi();
-    final inMemoryStorage = _InMemorySecureStorage();
+    final mockAuthApi = FakeAuthApi();
+    final inMemoryStorage = InMemorySecureStorage();
 
     await tester.pumpWidget(
       ProviderScope(
@@ -88,18 +38,21 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('demo@fluttea.dev'), findsOneWidget);
 
-    // 3. Submit Login Form
+    // 3. Submit Login Form → 2FA
     await tester.tap(find.text('Masuk'));
     await tester.pumpAndSettle();
+    expect(find.text('Verifikasi 2 Langkah'), findsOneWidget);
 
-    // 4. Verify Home Screen loaded with authenticated user greeting
-    expect(find.text('Halo, demo@fluttea.dev!'), findsOneWidget);
-    expect(find.text(env.baseUrl), findsOneWidget);
+    await tester.enterText(find.byType(TextField).first, FakeAuthApi.validCode);
+    await tester.pumpAndSettle();
 
-    // 5. Navigate to Settings Screen via AppBar action
-    final settingsActionFinder = find.byIcon(Icons.settings_outlined);
-    expect(settingsActionFinder, findsWidgets);
-    await tester.tap(settingsActionFinder.first);
+    // 4. Verify Home Screen (Beranda EIS) loaded
+    expect(find.text('Nilai Kinerja Organisasi (NKO)'), findsOneWidget);
+
+    // 5. Navigate to Settings via Profil tab
+    await tester.tap(find.byTooltip('Profil'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Pengaturan Aplikasi'));
     await tester.pumpAndSettle();
 
     // 6. Verify Settings Screen

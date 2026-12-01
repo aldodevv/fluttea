@@ -353,4 +353,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get berandaReviewData => 'Review data';
+
+  @override
+  String get authOrgSelectTitle => 'Select Organization';
+
+  @override
+  String authOrgSelectSemantics(String name) {
+    return 'Organization: $name. Tap to change';
+  }
+
+  @override
+  String get authOrgLoadFailed => 'Failed to load organizations. Tap to retry';
+
+  @override
+  String get authOtpTitle => 'Two-Step Verification';
+
+  @override
+  String authOtpSubtitleEmail(int length, String destination) {
+    return 'Enter the $length-digit code sent to $destination';
+  }
+
+  @override
+  String authOtpSubtitleSms(int length, String destination) {
+    return 'Enter the $length-digit code sent by SMS to $destination';
+  }
+
+  @override
+  String get authOtpVerify => 'Verify';
+
+  @override
+  String get authOtpNotReceived => 'Didn\'t get the code?';
+
+  @override
+  String authOtpResendIn(String time) {
+    return 'Resend in $time';
+  }
+
+  @override
+  String get authOtpResend => 'Resend code';
+
+  @override
+  String get authOtpResent => 'A new code has been sent';
+
+  @override
+  String authOtpDemoHint(String code) {
+    return 'Demo code: $code';
+  }
+
+  @override
+  String get authOtpBack => 'Back to login';
 }

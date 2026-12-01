@@ -734,6 +734,84 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Telaah Data'**
   String get berandaReviewData;
+
+  /// No description provided for @authOrgSelectTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih Instansi'**
+  String get authOrgSelectTitle;
+
+  /// No description provided for @authOrgSelectSemantics.
+  ///
+  /// In id, this message translates to:
+  /// **'Instansi: {name}. Ketuk untuk mengganti'**
+  String authOrgSelectSemantics(String name);
+
+  /// No description provided for @authOrgLoadFailed.
+  ///
+  /// In id, this message translates to:
+  /// **'Gagal memuat daftar instansi. Ketuk untuk mencoba lagi'**
+  String get authOrgLoadFailed;
+
+  /// No description provided for @authOtpTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Verifikasi 2 Langkah'**
+  String get authOtpTitle;
+
+  /// No description provided for @authOtpSubtitleEmail.
+  ///
+  /// In id, this message translates to:
+  /// **'Masukkan {length} digit kode yang dikirim ke email {destination}'**
+  String authOtpSubtitleEmail(int length, String destination);
+
+  /// No description provided for @authOtpSubtitleSms.
+  ///
+  /// In id, this message translates to:
+  /// **'Masukkan {length} digit kode yang dikirim via SMS ke {destination}'**
+  String authOtpSubtitleSms(int length, String destination);
+
+  /// No description provided for @authOtpVerify.
+  ///
+  /// In id, this message translates to:
+  /// **'Verifikasi'**
+  String get authOtpVerify;
+
+  /// No description provided for @authOtpNotReceived.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak menerima kode?'**
+  String get authOtpNotReceived;
+
+  /// No description provided for @authOtpResendIn.
+  ///
+  /// In id, this message translates to:
+  /// **'Kirim ulang dalam {time}'**
+  String authOtpResendIn(String time);
+
+  /// No description provided for @authOtpResend.
+  ///
+  /// In id, this message translates to:
+  /// **'Kirim ulang kode'**
+  String get authOtpResend;
+
+  /// No description provided for @authOtpResent.
+  ///
+  /// In id, this message translates to:
+  /// **'Kode baru telah dikirim'**
+  String get authOtpResent;
+
+  /// No description provided for @authOtpDemoHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Kode demo: {code}'**
+  String authOtpDemoHint(String code);
+
+  /// No description provided for @authOtpBack.
+  ///
+  /// In id, this message translates to:
+  /// **'Kembali ke login'**
+  String get authOtpBack;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

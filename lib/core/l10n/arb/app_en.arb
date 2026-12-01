@@ -106,5 +106,18 @@
   "berandaAttentionTitle": "Leadership Attention",
   "berandaSeeAll": "See all",
   "berandaIkuDetail": "IKU details",
-  "berandaReviewData": "Review data"
+  "berandaReviewData": "Review data",
+  "authOrgSelectTitle": "Select Organization",
+  "authOrgSelectSemantics": "Organization: {name}. Tap to change",
+  "authOrgLoadFailed": "Failed to load organizations. Tap to retry",
+  "authOtpTitle": "Two-Step Verification",
+  "authOtpSubtitleEmail": "Enter the {length}-digit code sent to {destination}",
+  "authOtpSubtitleSms": "Enter the {length}-digit code sent by SMS to {destination}",
+  "authOtpVerify": "Verify",
+  "authOtpNotReceived": "Didn't get the code?",
+  "authOtpResendIn": "Resend in {time}",
+  "authOtpResend": "Resend code",
+  "authOtpResent": "A new code has been sent",
+  "authOtpDemoHint": "Demo code: {code}",
+  "authOtpBack": "Back to login"
 }

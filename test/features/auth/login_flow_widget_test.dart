@@ -1,68 +1,21 @@
 import 'package:fluttea/app/app.dart';
 import 'package:fluttea/app/flavor.dart';
 import 'package:fluttea/app/providers.dart';
-import 'package:fluttea/core/errors/result.dart';
-import 'package:fluttea/core/storage/secure/secure_storage.dart';
-import 'package:fluttea/features/auth/data/auth_api.dart';
-import 'package:fluttea/features/auth/data/dto/login_request_dto.dart';
-import 'package:fluttea/features/auth/data/dto/login_response_dto.dart';
+import 'package:fluttea/app/router/routes.dart';
+import 'package:fluttea/core/state/session_state_provider.dart';
 import 'package:fluttea/features/auth/state/auth_notifier.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-class _MockAuthApi implements AuthApi {
-  @override
-  Future<Result<LoginResponseDto>> login(LoginRequestDto request) async {
-    return Result.ok(
-      LoginResponseDto(
-        token: 'wt_jwt_token_123',
-        userId: 'wt_user_1',
-        name: 'Demo User',
-        email: request.email,
-      ),
-    );
-  }
-
-  @override
-  Future<Result<void>> logout(String token) async {
-    return const Result.ok(null);
-  }
-}
-
-class _InMemorySecureStorage extends SecureStorage {
-  final Map<String, String> _map = {};
-
-  @override
-  Future<String?> read(String key) async => _map[key];
-
-  @override
-  Future<void> write(String key, String value) async {
-    _map[key] = value;
-  }
-
-  @override
-  Future<void> delete(String key) async {
-    _map.remove(key);
-  }
-
-  @override
-  Future<void> deleteAll() async {
-    _map.clear();
-  }
-
-  @override
-  Future<bool> containsKey(String key) async => _map.containsKey(key);
-
-  @override
-  Future<Map<String, String>> readAll() async => Map.unmodifiable(_map);
-}
+import '../../fixtures/fake_auth_api.dart';
 
 void main() {
   testWidgets('full login and logout flow end-to-end', (tester) async {
     final env = AppEnv.of(AppFlavor.dev);
-    final mockAuthApi = _MockAuthApi();
-    final inMemoryStorage = _InMemorySecureStorage();
+    final mockAuthApi = FakeAuthApi();
+    final inMemoryStorage = InMemorySecureStorage();
 
     await tester.pumpWidget(
       ProviderScope(
@@ -85,8 +38,18 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('demo@fluttea.dev'), findsOneWidget);
 
-    // 3. Submit Login Form
+    // 3. Submit Login Form → 2FA screen, session not active yet
     await tester.tap(find.text('Masuk'));
+    await tester.pumpAndSettle();
+    expect(find.text('Verifikasi 2 Langkah'), findsOneWidget);
+    expect(await inMemoryStorage.read('auth_token'), isNull);
+
+    // 3b. Wrong code shows error, then paste the valid code
+    await tester.enterText(find.byType(TextField).first, '000000');
+    await tester.pumpAndSettle();
+    expect(find.text('Kode verifikasi salah'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField).first, FakeAuthApi.validCode);
     await tester.pumpAndSettle();
 
     // 4. Verify Home Screen (Beranda EIS) loaded
@@ -114,5 +77,45 @@ void main() {
     // 8. Verify redirected back to Login Screen
     expect(find.text('Selamat Datang'), findsOneWidget);
     expect(find.text('Masuk'), findsOneWidget);
+  });
+
+  testWidgets('closing the app on the OTP screen does not grant a session', (tester) async {
+    final storage = InMemorySecureStorage();
+    final container = ProviderContainer(
+      overrides: [
+        appEnvProvider.overrideWithValue(AppEnv.of(AppFlavor.dev)),
+        authApiProvider.overrideWithValue(FakeAuthApi()),
+        secureStorageProvider.overrideWithValue(storage),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    await container
+        .read(authNotifierProvider.notifier)
+        .login(email: 'dev@fluttea.dev', password: 'password123', organizationId: 'org_kanwil');
+
+    final restored = await container.read(authNotifierProvider.notifier).restoreSession();
+    expect(restored, isNull);
+    expect(container.read(sessionProvider).isAuthenticated, isFalse);
+  });
+
+  testWidgets('opening /auth/otp without a challenge returns to login', (tester) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          appEnvProvider.overrideWithValue(AppEnv.of(AppFlavor.dev)),
+          authApiProvider.overrideWithValue(FakeAuthApi()),
+          secureStorageProvider.overrideWithValue(InMemorySecureStorage()),
+        ],
+        child: const App(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    GoRouter.of(tester.element(find.text('Selamat Datang'))).go(AppRoutes.otp);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Verifikasi 2 Langkah'), findsNothing);
+    expect(find.text('Selamat Datang'), findsOneWidget);
   });
 }

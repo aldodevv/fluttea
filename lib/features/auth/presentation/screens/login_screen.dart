@@ -1,6 +1,5 @@
 import 'package:fluttea/app/providers.dart';
 import 'package:fluttea/app/router/routes.dart';
-import 'package:fluttea/core/constants/app/app_info.dart';
 import 'package:fluttea/core/constants/ui/breakpoints.dart';
 import 'package:fluttea/core/constants/ui/icon_sizes.dart';
 import 'package:fluttea/core/constants/ui/spacing.dart';
@@ -9,8 +8,8 @@ import 'package:fluttea/core/theme/theme_toggle_action.dart';
 import 'package:fluttea/core/widgets/buttons/app_icon_pill_group.dart';
 import 'package:fluttea/core/widgets/layout/app_card.dart';
 import 'package:fluttea/core/widgets/layout/app_scaffold.dart';
-import 'package:fluttea/core/widgets/media/app_brand_avatar.dart';
 import 'package:fluttea/features/auth/presentation/widgets/login_form.dart';
+import 'package:fluttea/features/auth/presentation/widgets/organization_selector.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -42,7 +41,7 @@ class LoginScreen extends ConsumerWidget {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const _BrandHeader(),
+                      const Center(child: OrganizationSelector()),
                       const SizedBox(height: Spacing.lg),
                       Text(
                         context.l10n.authWelcomeTitle,
@@ -58,7 +57,7 @@ class LoginScreen extends ConsumerWidget {
                         ),
                       ),
                       const SizedBox(height: Spacing.lg),
-                      AppCard(child: LoginForm(onSuccess: () => context.go(AppRoutes.home))),
+                      AppCard(child: LoginForm(onSuccess: () => context.push(AppRoutes.otp))),
                       if (env.devToolsEnabled) ...[
                         const SizedBox(height: Spacing.md),
                         Center(
@@ -86,25 +85,6 @@ class LoginScreen extends ConsumerWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _BrandHeader extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        const AppBrandAvatar(radius: Spacing.lg + Spacing.xs),
-        const SizedBox(height: Spacing.sm + Spacing.xs),
-        Text(
-          AppInfo.organizationName.toUpperCase(),
-          textAlign: TextAlign.center,
-          style: context.text.labelSmall?.copyWith(color: context.colors.primary),
-        ),
-      ],
     );
   }
 }

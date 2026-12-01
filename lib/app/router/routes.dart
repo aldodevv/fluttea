@@ -7,6 +7,7 @@ import 'package:fluttea/core/devtools/gallery/security_examples_screen.dart';
 import 'package:fluttea/core/devtools/gallery/state_examples_screen.dart';
 import 'package:fluttea/core/state/session_state_provider.dart';
 import 'package:fluttea/features/auth/presentation/screens/login_screen.dart';
+import 'package:fluttea/features/auth/presentation/screens/otp_screen.dart';
 import 'package:fluttea/features/home/presentation/screens/home_screen.dart';
 import 'package:fluttea/features/settings/presentation/screens/settings_screen.dart';
 import 'package:fluttea/features/splash/presentation/screens/splash_screen.dart';
@@ -36,6 +37,15 @@ class LoginRoute extends GoRouteData with $LoginRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) => const LoginScreen();
+}
+
+@TypedGoRoute<OtpRoute>(path: OtpRoute.path)
+class OtpRoute extends GoRouteData with $OtpRoute {
+  const new();
+  static const String path = '/auth/otp';
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const OtpScreen();
 }
 
 // =============================================================================
@@ -113,6 +123,7 @@ class SecurityExamplesRoute extends GoRouteData with $SecurityExamplesRoute {
 abstract final class AppRoutes {
   static const String splash = SplashRoute.path;
   static const String login = LoginRoute.path;
+  static const String otp = OtpRoute.path;
   static const String home = HomeRoute.path;
   static const String settings = SettingsRoute.path;
   static const String devTools = DevToolsRoute.path;

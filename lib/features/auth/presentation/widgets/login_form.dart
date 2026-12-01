@@ -1,12 +1,12 @@
 import 'package:fluttea/core/constants/app/demo_credentials.dart';
-import 'package:fluttea/core/constants/ui/radii.dart';
 import 'package:fluttea/core/constants/ui/spacing.dart';
 import 'package:fluttea/core/errors/failure.dart';
 import 'package:fluttea/core/extensions/context_x.dart';
 import 'package:fluttea/core/widgets/buttons/app_button.dart';
-import 'package:fluttea/core/widgets/feedback/app_snackbar.dart';
 import 'package:fluttea/core/widgets/inputs/app_text_field.dart';
+import 'package:fluttea/features/auth/presentation/widgets/auth_error_banner.dart';
 import 'package:fluttea/features/auth/state/auth_notifier.dart';
+import 'package:fluttea/features/auth/state/organization_notifier.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -42,17 +42,22 @@ class _LoginFormState extends ConsumerState<LoginForm> {
 
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
+    final organization = ref.read(selectedOrganizationProvider);
+    if (organization == null) return;
 
     setState(() => _errorMessage = null);
 
     final success = await ref
         .read(authNotifierProvider.notifier)
-        .login(email: _emailController.text.trim(), password: _passwordController.text);
+        .login(
+          email: _emailController.text.trim(),
+          password: _passwordController.text,
+          organizationId: organization.id,
+        );
 
     if (!mounted) return;
 
     if (success) {
-      AppSnackbar.show(context, context.l10n.authLoginSuccess);
       widget.onSuccess?.call();
     } else {
       final authState = ref.read(authNotifierProvider);
@@ -69,6 +74,7 @@ class _LoginFormState extends ConsumerState<LoginForm> {
   Widget build(BuildContext context) {
     final authState = ref.watch(authNotifierProvider);
     final isLoading = authState.isLoading;
+    final hasOrganization = ref.watch(selectedOrganizationProvider) != null;
 
     return Form(
       key: _formKey,
@@ -77,31 +83,7 @@ class _LoginFormState extends ConsumerState<LoginForm> {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (_errorMessage != null) ...[
-            Container(
-              padding: const EdgeInsets.all(Spacing.sm),
-              decoration: BoxDecoration(
-                color: context.colors.errorContainer,
-                borderRadius: BorderRadius.circular(Radii.sm),
-              ),
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.error_outline_rounded,
-                    color: context.colors.onErrorContainer,
-                    size: 20,
-                  ),
-                  const SizedBox(width: Spacing.xs),
-                  Expanded(
-                    child: Text(
-                      _errorMessage!,
-                      style: context.text.bodySmall?.copyWith(
-                        color: context.colors.onErrorContainer,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
+            AuthErrorBanner(message: _errorMessage!),
             const SizedBox(height: Spacing.md),
           ],
           AppTextField(
@@ -155,7 +137,7 @@ class _LoginFormState extends ConsumerState<LoginForm> {
             label: context.l10n.authLoginButton,
             isFullWidth: true,
             isLoading: isLoading,
-            onPressed: isLoading ? null : _submit,
+            onPressed: isLoading || !hasOrganization ? null : _submit,
           ),
         ],
       ),

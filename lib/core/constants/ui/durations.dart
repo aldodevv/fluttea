@@ -7,5 +7,6 @@ abstract final class AppDurations {
   static const Duration debounce = Duration(milliseconds: 300);
   static const Duration throttle = Duration(milliseconds: 500);
   static const Duration networkTimeout = Duration(seconds: 30);
+  static const Duration countdownTick = Duration(seconds: 1);
   static const Duration tokenRefreshBuffer = Duration(minutes: 1);
 }

@@ -5,7 +5,8 @@ import 'package:fluttea/core/state/session_state_provider.dart';
 /// Memisahkan rute aplikasi menjadi kategori Public, Private, dan DevOnly.
 abstract final class AuthGuard {
   /// Halaman publik yang dapat diakses tanpa autentikasi.
-  static const Set<String> publicPaths = {SplashRoute.path, LoginRoute.path};
+  /// OTP publik karena sesi baru aktif setelah kode terverifikasi.
+  static const Set<String> publicPaths = {SplashRoute.path, LoginRoute.path, OtpRoute.path};
 
   static bool isPublic(String location) => publicPaths.contains(location);
 

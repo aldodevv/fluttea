@@ -193,5 +193,59 @@
   "berandaAttentionTitle": "Perhatian Khusus Pimpinan",
   "berandaSeeAll": "Lihat semua",
   "berandaIkuDetail": "Rincian IKU",
-  "berandaReviewData": "Telaah Data"
+  "berandaReviewData": "Telaah Data",
+  "authOrgSelectTitle": "Pilih Instansi",
+  "authOrgSelectSemantics": "Instansi: {name}. Ketuk untuk mengganti",
+  "@authOrgSelectSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "authOrgLoadFailed": "Gagal memuat daftar instansi. Ketuk untuk mencoba lagi",
+  "authOtpTitle": "Verifikasi 2 Langkah",
+  "authOtpSubtitleEmail": "Masukkan {length} digit kode yang dikirim ke email {destination}",
+  "@authOtpSubtitleEmail": {
+    "placeholders": {
+      "length": {
+        "type": "int"
+      },
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "authOtpSubtitleSms": "Masukkan {length} digit kode yang dikirim via SMS ke {destination}",
+  "@authOtpSubtitleSms": {
+    "placeholders": {
+      "length": {
+        "type": "int"
+      },
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "authOtpVerify": "Verifikasi",
+  "authOtpNotReceived": "Tidak menerima kode?",
+  "authOtpResendIn": "Kirim ulang dalam {time}",
+  "@authOtpResendIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "authOtpResend": "Kirim ulang kode",
+  "authOtpResent": "Kode baru telah dikirim",
+  "authOtpDemoHint": "Kode demo: {code}",
+  "@authOtpDemoHint": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "authOtpBack": "Kembali ke login"
 }

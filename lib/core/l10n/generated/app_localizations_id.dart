@@ -353,4 +353,53 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get berandaReviewData => 'Telaah Data';
+
+  @override
+  String get authOrgSelectTitle => 'Pilih Instansi';
+
+  @override
+  String authOrgSelectSemantics(String name) {
+    return 'Instansi: $name. Ketuk untuk mengganti';
+  }
+
+  @override
+  String get authOrgLoadFailed => 'Gagal memuat daftar instansi. Ketuk untuk mencoba lagi';
+
+  @override
+  String get authOtpTitle => 'Verifikasi 2 Langkah';
+
+  @override
+  String authOtpSubtitleEmail(int length, String destination) {
+    return 'Masukkan $length digit kode yang dikirim ke email $destination';
+  }
+
+  @override
+  String authOtpSubtitleSms(int length, String destination) {
+    return 'Masukkan $length digit kode yang dikirim via SMS ke $destination';
+  }
+
+  @override
+  String get authOtpVerify => 'Verifikasi';
+
+  @override
+  String get authOtpNotReceived => 'Tidak menerima kode?';
+
+  @override
+  String authOtpResendIn(String time) {
+    return 'Kirim ulang dalam $time';
+  }
+
+  @override
+  String get authOtpResend => 'Kirim ulang kode';
+
+  @override
+  String get authOtpResent => 'Kode baru telah dikirim';
+
+  @override
+  String authOtpDemoHint(String code) {
+    return 'Kode demo: $code';
+  }
+
+  @override
+  String get authOtpBack => 'Kembali ke login';
 }
