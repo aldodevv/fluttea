@@ -12,9 +12,7 @@ class _AuthenticatedSessionNotifier extends SessionNotifier {
 
 void main() {
   for (final flavor in AppFlavor.values) {
-    testWidgets('home shows ${flavor.name} env name and base url when authenticated', (
-      tester,
-    ) async {
+    testWidgets('home shows EIS dashboard for ${flavor.name} when authenticated', (tester) async {
       final env = AppEnv.of(flavor);
       await tester.pumpWidget(
         ProviderScope(
@@ -26,8 +24,8 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text(env.name), findsWidgets);
-      expect(find.text(env.baseUrl), findsOneWidget);
+      expect(find.text('KANWIL DJBC JAKARTA'), findsOneWidget);
+      expect(find.text('Nilai Kinerja Organisasi (NKO)'), findsOneWidget);
     });
   }
 
@@ -38,7 +36,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Selamat Datang'), findsOneWidget);
-    expect(find.text('Masuk untuk melanjutkan ke ${env.name}'), findsOneWidget);
+    expect(find.text('Masuk untuk melanjutkan ke Executive Information System'), findsOneWidget);
   });
 
   test('prod env enforces pinning and disables devtools and url override', () {

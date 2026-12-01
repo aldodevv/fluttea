@@ -16,7 +16,7 @@ echo "[check_ui_rules] Checking UI rules in $FEATURES_DIR..."
 VIOLATIONS=0
 
 # 1. Colors.xxx in features
-COLOR_MATCHES=$(grep -rnE 'Colors\.[a-zA-Z]+' "$FEATURES_DIR" || true)
+COLOR_MATCHES=$(grep -rnE '(^|[^A-Za-z0-9_])Colors\.[a-zA-Z]+' "$FEATURES_DIR" || true)
 if [ -n "$COLOR_MATCHES" ]; then
   echo "ERROR: Dilarang memakai Colors.xxx di lib/features. Gunakan Theme.of(context) / context.colors."
   echo "$COLOR_MATCHES"

@@ -55,6 +55,12 @@ void main() {
   });
 
   group('NumX', () {
+    test('toDecimalId uses Indonesian separators', () {
+      expect(119.22.toDecimalId(), '119,22');
+      expect(4800.toDecimalId(decimalDigits: 0), '4.800');
+      expect(100.toDecimalId(decimalDigits: 1), '100,0');
+    });
+
     test('toCurrencyIdr formats correctly', () {
       expect(10000.toCurrencyIdr(), contains('10.000'));
       expect(10000.toCurrencyIdr(withSymbol: false), isNot(contains('Rp')));

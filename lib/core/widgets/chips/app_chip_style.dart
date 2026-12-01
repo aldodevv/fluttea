@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-enum AppChipTone { gray, yellow, green, blue, red }
+/// `orange` = aksen EIS (tint lembut + teks oranye), dipakai badge hitungan & label utama.
+enum AppChipTone { gray, yellow, green, blue, red, orange }
 
 enum AppChipVariant { soft, solid, outlined }
 

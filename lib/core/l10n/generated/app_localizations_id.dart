@@ -248,11 +248,109 @@ class AppLocalizationsId extends AppLocalizations {
   String get navIku => 'IKU';
 
   @override
-  String get navUnit => 'Unit';
+  String get navUnit => 'Satker';
 
   @override
   String get navAgenda => 'Agenda';
 
   @override
-  String get navAkun => 'Akun';
+  String get navAkun => 'Profil';
+
+  @override
+  String get appProductName => 'Executive Information System';
+
+  @override
+  String get themeSwitchToDark => 'Ganti ke mode gelap';
+
+  @override
+  String get themeSwitchToLight => 'Ganti ke mode terang';
+
+  @override
+  String get notificationsTooltip => 'Notifikasi';
+
+  @override
+  String get notificationsEmpty => 'Belum ada notifikasi baru';
+
+  @override
+  String get comingSoon => 'Halaman ini segera tersedia';
+
+  @override
+  String get greetingMorning => 'Selamat pagi';
+
+  @override
+  String get greetingAfternoon => 'Selamat siang';
+
+  @override
+  String get greetingEvening => 'Selamat sore';
+
+  @override
+  String get greetingNight => 'Selamat malam';
+
+  @override
+  String get homeTitleIku => 'Capaian IKU Kinerja';
+
+  @override
+  String get homeTitleUnit => 'Satuan Kerja';
+
+  @override
+  String get homeTitleAgenda => 'Agenda & Arahan Pimpinan';
+
+  @override
+  String get homeTitleAkun => 'Profil';
+
+  @override
+  String berandaConsolidatedAt(String date) {
+    return 'Konsolidasi $date';
+  }
+
+  @override
+  String berandaNkoEyebrow(String year) {
+    return 'Capaian Organisasi · TA $year';
+  }
+
+  @override
+  String get berandaNkoTitle => 'Nilai Kinerja Organisasi (NKO)';
+
+  @override
+  String get berandaDetail => 'Detail';
+
+  @override
+  String berandaDeltaVsYear(String delta, String year) {
+    return '$delta vs $year';
+  }
+
+  @override
+  String berandaTrajectoryLimit(String value) {
+    return 'Batas Trajektori ($value)';
+  }
+
+  @override
+  String berandaRealization(String value) {
+    return '$value% Realisasi';
+  }
+
+  @override
+  String get berandaMonthlyTrend => 'Tren NKO Bulanan';
+
+  @override
+  String berandaKpiTitle(String period) {
+    return 'Kinerja Kunci $period';
+  }
+
+  @override
+  String berandaActiveUnits(int count) {
+    return '$count Satker Aktif';
+  }
+
+  @override
+  String get berandaAttentionTitle => 'Perhatian Khusus Pimpinan';
+
+  @override
+  String get berandaSeeAll => 'Lihat semua';
+
+  @override
+  String get berandaIkuDetail => 'Rincian IKU';
+
+  @override
+  String get berandaReviewData => 'Telaah Data';
 }

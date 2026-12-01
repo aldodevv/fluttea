@@ -248,11 +248,109 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navIku => 'IKU';
 
   @override
-  String get navUnit => 'Unit';
+  String get navUnit => 'Units';
 
   @override
   String get navAgenda => 'Agenda';
 
   @override
-  String get navAkun => 'Akun';
+  String get navAkun => 'Profile';
+
+  @override
+  String get appProductName => 'Executive Information System';
+
+  @override
+  String get themeSwitchToDark => 'Switch to dark mode';
+
+  @override
+  String get themeSwitchToLight => 'Switch to light mode';
+
+  @override
+  String get notificationsTooltip => 'Notifications';
+
+  @override
+  String get notificationsEmpty => 'No new notifications';
+
+  @override
+  String get comingSoon => 'This page is coming soon';
+
+  @override
+  String get greetingMorning => 'Good morning';
+
+  @override
+  String get greetingAfternoon => 'Good afternoon';
+
+  @override
+  String get greetingEvening => 'Good evening';
+
+  @override
+  String get greetingNight => 'Good night';
+
+  @override
+  String get homeTitleIku => 'IKU Performance';
+
+  @override
+  String get homeTitleUnit => 'Work Units';
+
+  @override
+  String get homeTitleAgenda => 'Agenda & Directives';
+
+  @override
+  String get homeTitleAkun => 'Profile';
+
+  @override
+  String berandaConsolidatedAt(String date) {
+    return 'Consolidated $date';
+  }
+
+  @override
+  String berandaNkoEyebrow(String year) {
+    return 'Organization Performance · FY $year';
+  }
+
+  @override
+  String get berandaNkoTitle => 'Organization Performance Score (NKO)';
+
+  @override
+  String get berandaDetail => 'Details';
+
+  @override
+  String berandaDeltaVsYear(String delta, String year) {
+    return '$delta vs $year';
+  }
+
+  @override
+  String berandaTrajectoryLimit(String value) {
+    return 'Trajectory threshold ($value)';
+  }
+
+  @override
+  String berandaRealization(String value) {
+    return '$value% achieved';
+  }
+
+  @override
+  String get berandaMonthlyTrend => 'Monthly NKO Trend';
+
+  @override
+  String berandaKpiTitle(String period) {
+    return 'Key Performance · $period';
+  }
+
+  @override
+  String berandaActiveUnits(int count) {
+    return '$count active units';
+  }
+
+  @override
+  String get berandaAttentionTitle => 'Leadership Attention';
+
+  @override
+  String get berandaSeeAll => 'See all';
+
+  @override
+  String get berandaIkuDetail => 'IKU details';
+
+  @override
+  String get berandaReviewData => 'Review data';
 }

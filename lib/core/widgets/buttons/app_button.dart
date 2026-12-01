@@ -143,12 +143,15 @@ class AppButton extends StatelessWidget {
     final radius = custom?.borderRadius ?? Radii.button;
     final minSize = custom?.minimumSize ?? Size(isFullWidth ? double.infinity : 64, height);
 
+    // FilledButton.tonal ikut memakai filledButtonTheme (oranye); tonal EIS = tombol sekunder netral.
     final defaultBg = switch (variant) {
       AppButtonVariant.danger => context.colors.error,
+      AppButtonVariant.tonal => context.colors.secondaryContainer,
       _ => null,
     };
     final defaultFg = switch (variant) {
       AppButtonVariant.danger => context.colors.onError,
+      AppButtonVariant.tonal => context.colors.onSecondaryContainer,
       _ => null,
     };
 
@@ -159,6 +162,8 @@ class AppButton extends StatelessWidget {
             color: custom?.borderColor ?? context.colors.outline,
             width: custom?.borderWidth ?? 1,
           )
+        : variant == AppButtonVariant.tonal
+        ? BorderSide(color: context.colors.outlineVariant)
         : null;
 
     return ButtonStyle(

@@ -81,6 +81,6 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Halo, user@fluttea.dev!'), findsOneWidget);
+    expect(find.text('Nilai Kinerja Organisasi (NKO)'), findsOneWidget);
   });
 }

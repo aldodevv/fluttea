@@ -3,17 +3,27 @@ import 'package:fluttea/core/utils/string/formatters.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AppAvatar extends StatelessWidget {
-  const new({super.key, this.imageUrl, this.name, this.radius = 24.0, this.backgroundColor});
+  const new({
+    super.key,
+    this.imageUrl,
+    this.name,
+    this.initials,
+    this.radius = 24.0,
+    this.backgroundColor,
+  });
 
   final String? imageUrl;
   final String? name;
+
+  /// Menimpa inisial yang dihitung dari [name] (mis. singkatan instansi).
+  final String? initials;
   final double radius;
   final Color? backgroundColor;
 
   @override
   Widget build(BuildContext context) {
     final effectiveBg = backgroundColor ?? context.colors.primaryContainer;
-    final initials = name != null ? StringFormatters.initials(name!) : '';
+    final initials = this.initials ?? (name != null ? StringFormatters.initials(name!) : '');
 
     if (imageUrl != null && imageUrl!.isNotEmpty) {
       return CircleAvatar(

@@ -552,7 +552,7 @@ abstract class AppLocalizations {
   /// No description provided for @navUnit.
   ///
   /// In id, this message translates to:
-  /// **'Unit'**
+  /// **'Satker'**
   String get navUnit;
 
   /// No description provided for @navAgenda.
@@ -564,8 +564,176 @@ abstract class AppLocalizations {
   /// No description provided for @navAkun.
   ///
   /// In id, this message translates to:
-  /// **'Akun'**
+  /// **'Profil'**
   String get navAkun;
+
+  /// No description provided for @appProductName.
+  ///
+  /// In id, this message translates to:
+  /// **'Executive Information System'**
+  String get appProductName;
+
+  /// No description provided for @themeSwitchToDark.
+  ///
+  /// In id, this message translates to:
+  /// **'Ganti ke mode gelap'**
+  String get themeSwitchToDark;
+
+  /// No description provided for @themeSwitchToLight.
+  ///
+  /// In id, this message translates to:
+  /// **'Ganti ke mode terang'**
+  String get themeSwitchToLight;
+
+  /// No description provided for @notificationsTooltip.
+  ///
+  /// In id, this message translates to:
+  /// **'Notifikasi'**
+  String get notificationsTooltip;
+
+  /// No description provided for @notificationsEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada notifikasi baru'**
+  String get notificationsEmpty;
+
+  /// No description provided for @comingSoon.
+  ///
+  /// In id, this message translates to:
+  /// **'Halaman ini segera tersedia'**
+  String get comingSoon;
+
+  /// No description provided for @greetingMorning.
+  ///
+  /// In id, this message translates to:
+  /// **'Selamat pagi'**
+  String get greetingMorning;
+
+  /// No description provided for @greetingAfternoon.
+  ///
+  /// In id, this message translates to:
+  /// **'Selamat siang'**
+  String get greetingAfternoon;
+
+  /// No description provided for @greetingEvening.
+  ///
+  /// In id, this message translates to:
+  /// **'Selamat sore'**
+  String get greetingEvening;
+
+  /// No description provided for @greetingNight.
+  ///
+  /// In id, this message translates to:
+  /// **'Selamat malam'**
+  String get greetingNight;
+
+  /// No description provided for @homeTitleIku.
+  ///
+  /// In id, this message translates to:
+  /// **'Capaian IKU Kinerja'**
+  String get homeTitleIku;
+
+  /// No description provided for @homeTitleUnit.
+  ///
+  /// In id, this message translates to:
+  /// **'Satuan Kerja'**
+  String get homeTitleUnit;
+
+  /// No description provided for @homeTitleAgenda.
+  ///
+  /// In id, this message translates to:
+  /// **'Agenda & Arahan Pimpinan'**
+  String get homeTitleAgenda;
+
+  /// No description provided for @homeTitleAkun.
+  ///
+  /// In id, this message translates to:
+  /// **'Profil'**
+  String get homeTitleAkun;
+
+  /// No description provided for @berandaConsolidatedAt.
+  ///
+  /// In id, this message translates to:
+  /// **'Konsolidasi {date}'**
+  String berandaConsolidatedAt(String date);
+
+  /// No description provided for @berandaNkoEyebrow.
+  ///
+  /// In id, this message translates to:
+  /// **'Capaian Organisasi · TA {year}'**
+  String berandaNkoEyebrow(String year);
+
+  /// No description provided for @berandaNkoTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Nilai Kinerja Organisasi (NKO)'**
+  String get berandaNkoTitle;
+
+  /// No description provided for @berandaDetail.
+  ///
+  /// In id, this message translates to:
+  /// **'Detail'**
+  String get berandaDetail;
+
+  /// No description provided for @berandaDeltaVsYear.
+  ///
+  /// In id, this message translates to:
+  /// **'{delta} vs {year}'**
+  String berandaDeltaVsYear(String delta, String year);
+
+  /// No description provided for @berandaTrajectoryLimit.
+  ///
+  /// In id, this message translates to:
+  /// **'Batas Trajektori ({value})'**
+  String berandaTrajectoryLimit(String value);
+
+  /// No description provided for @berandaRealization.
+  ///
+  /// In id, this message translates to:
+  /// **'{value}% Realisasi'**
+  String berandaRealization(String value);
+
+  /// No description provided for @berandaMonthlyTrend.
+  ///
+  /// In id, this message translates to:
+  /// **'Tren NKO Bulanan'**
+  String get berandaMonthlyTrend;
+
+  /// No description provided for @berandaKpiTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Kinerja Kunci {period}'**
+  String berandaKpiTitle(String period);
+
+  /// No description provided for @berandaActiveUnits.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} Satker Aktif'**
+  String berandaActiveUnits(int count);
+
+  /// No description provided for @berandaAttentionTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Perhatian Khusus Pimpinan'**
+  String get berandaAttentionTitle;
+
+  /// No description provided for @berandaSeeAll.
+  ///
+  /// In id, this message translates to:
+  /// **'Lihat semua'**
+  String get berandaSeeAll;
+
+  /// No description provided for @berandaIkuDetail.
+  ///
+  /// In id, this message translates to:
+  /// **'Rincian IKU'**
+  String get berandaIkuDetail;
+
+  /// No description provided for @berandaReviewData.
+  ///
+  /// In id, this message translates to:
+  /// **'Telaah Data'**
+  String get berandaReviewData;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -111,8 +111,87 @@
   "devToolsTabState": "State",
   "navBeranda": "Beranda",
   "navIku": "IKU",
-  "navUnit": "Unit",
+  "navUnit": "Satker",
   "navAgenda": "Agenda",
-  "navAkun": "Akun"
+  "navAkun": "Profil",
+  "appProductName": "Executive Information System",
+  "themeSwitchToDark": "Ganti ke mode gelap",
+  "themeSwitchToLight": "Ganti ke mode terang",
+  "notificationsTooltip": "Notifikasi",
+  "notificationsEmpty": "Belum ada notifikasi baru",
+  "comingSoon": "Halaman ini segera tersedia",
+  "greetingMorning": "Selamat pagi",
+  "greetingAfternoon": "Selamat siang",
+  "greetingEvening": "Selamat sore",
+  "greetingNight": "Selamat malam",
+  "homeTitleIku": "Capaian IKU Kinerja",
+  "homeTitleUnit": "Satuan Kerja",
+  "homeTitleAgenda": "Agenda & Arahan Pimpinan",
+  "homeTitleAkun": "Profil",
+  "berandaConsolidatedAt": "Konsolidasi {date}",
+  "@berandaConsolidatedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "berandaNkoEyebrow": "Capaian Organisasi · TA {year}",
+  "@berandaNkoEyebrow": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "berandaNkoTitle": "Nilai Kinerja Organisasi (NKO)",
+  "berandaDetail": "Detail",
+  "berandaDeltaVsYear": "{delta} vs {year}",
+  "@berandaDeltaVsYear": {
+    "placeholders": {
+      "delta": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "berandaTrajectoryLimit": "Batas Trajektori ({value})",
+  "@berandaTrajectoryLimit": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "berandaRealization": "{value}% Realisasi",
+  "@berandaRealization": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "berandaMonthlyTrend": "Tren NKO Bulanan",
+  "berandaKpiTitle": "Kinerja Kunci {period}",
+  "@berandaKpiTitle": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "berandaActiveUnits": "{count} Satker Aktif",
+  "@berandaActiveUnits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "berandaAttentionTitle": "Perhatian Khusus Pimpinan",
+  "berandaSeeAll": "Lihat semua",
+  "berandaIkuDetail": "Rincian IKU",
+  "berandaReviewData": "Telaah Data"
 }
-

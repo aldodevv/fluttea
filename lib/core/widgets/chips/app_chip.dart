@@ -149,6 +149,13 @@ class AppChip extends StatelessWidget {
       AppChipTone.green => chips.green,
       AppChipTone.blue => chips.blue,
       AppChipTone.red => chips.red,
+      AppChipTone.orange => AppChipPalette(
+        background: context.surfaceColors.accentSoft,
+        foreground: context.colors.primary,
+        border: context.colors.primary.withValues(alpha: 0),
+        solidBackground: context.colors.primary,
+        solidForeground: context.colors.onPrimary,
+      ),
     };
   }
 }

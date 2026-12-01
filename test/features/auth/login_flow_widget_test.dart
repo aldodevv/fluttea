@@ -89,14 +89,13 @@ void main() {
     await tester.tap(find.text('Masuk'));
     await tester.pumpAndSettle();
 
-    // 4. Verify Home Screen loaded with authenticated user greeting
-    expect(find.text('Halo, demo@fluttea.dev!'), findsOneWidget);
-    expect(find.text(env.baseUrl), findsOneWidget);
+    // 4. Verify Home Screen (Beranda EIS) loaded
+    expect(find.text('Nilai Kinerja Organisasi (NKO)'), findsOneWidget);
 
-    // 5. Navigate to Settings Screen via AppBar action
-    final settingsActionFinder = find.byIcon(Icons.settings_outlined);
-    expect(settingsActionFinder, findsWidgets);
-    await tester.tap(settingsActionFinder.first);
+    // 5. Navigate to Settings via Profil tab on the floating dock
+    await tester.tap(find.byTooltip('Profil'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Pengaturan Aplikasi'));
     await tester.pumpAndSettle();
 
     // 6. Verify Settings Screen
