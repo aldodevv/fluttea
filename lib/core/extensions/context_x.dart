@@ -3,6 +3,7 @@ import 'package:fluttea/core/theme/extensions/app_chart_colors.dart';
 import 'package:fluttea/core/theme/extensions/app_chip_colors.dart';
 import 'package:fluttea/core/theme/extensions/app_spacing_theme.dart';
 import 'package:fluttea/core/theme/extensions/app_status_colors.dart';
+import 'package:fluttea/core/theme/extensions/app_surface_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 extension ContextX on BuildContext {
@@ -28,6 +29,10 @@ extension ContextX on BuildContext {
   AppChartColors get chartColors =>
       theme.extension<AppChartColors>() ??
       (isDarkMode ? AppChartColors.dark : AppChartColors.light);
+
+  AppSurfaceColors get surfaceColors =>
+      theme.extension<AppSurfaceColors>() ??
+      (isDarkMode ? AppSurfaceColors.dark : AppSurfaceColors.light);
 
   AppSpacingTheme get spacing => theme.extension<AppSpacingTheme>() ?? AppSpacingTheme.regular;
 

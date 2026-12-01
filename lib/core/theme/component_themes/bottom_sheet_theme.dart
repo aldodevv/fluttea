@@ -5,9 +5,9 @@ abstract final class AppBottomSheetTheme {
   static BottomSheetThemeData build(ColorScheme colors) {
     return BottomSheetThemeData(
       showDragHandle: true,
-      backgroundColor: colors.surface,
+      backgroundColor: colors.surfaceContainerLowest,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(Radii.lg)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(Radii.card)),
       ),
     );
   }

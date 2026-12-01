@@ -25,11 +25,11 @@ abstract final class AppNavigationTheme {
       behavior: SnackBarBehavior.floating,
       backgroundColor: colors.inverseSurface,
       contentTextStyle: TextStyle(color: colors.onInverseSurface),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.md)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.full)),
     );
   }
 
   static DividerThemeData divider(ColorScheme colors) {
-    return DividerThemeData(color: colors.outlineVariant.withValues(alpha: 0.6), thickness: 1);
+    return DividerThemeData(color: colors.outlineVariant, thickness: 1, space: 1);
   }
 }

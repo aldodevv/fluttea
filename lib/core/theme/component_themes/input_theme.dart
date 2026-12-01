@@ -2,29 +2,28 @@ import 'package:fluttea/core/constants/ui/radii.dart';
 import 'package:fluttea/core/constants/ui/spacing.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Field EIS: latar surface-subtle, garis 1px, fokus berwarna aksen.
 abstract final class AppInputTheme {
   static InputDecorationTheme build(ColorScheme colors) {
     final baseBorder = OutlineInputBorder(
       borderRadius: BorderRadius.circular(Radii.md),
-      borderSide: BorderSide(color: colors.outline),
+      borderSide: BorderSide(color: colors.outlineVariant),
     );
 
     return InputDecorationTheme(
       filled: true,
-      fillColor: colors.surfaceContainerHighest.withValues(alpha: 0.3),
+      fillColor: colors.surfaceContainer,
       contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.md, vertical: Spacing.md),
       border: baseBorder,
       enabledBorder: baseBorder,
-      focusedBorder: baseBorder.copyWith(borderSide: BorderSide(color: colors.primary, width: 2)),
+      focusedBorder: baseBorder.copyWith(borderSide: BorderSide(color: colors.primary)),
       errorBorder: baseBorder.copyWith(borderSide: BorderSide(color: colors.error)),
-      focusedErrorBorder: baseBorder.copyWith(
-        borderSide: BorderSide(color: colors.error, width: 2),
-      ),
+      focusedErrorBorder: baseBorder.copyWith(borderSide: BorderSide(color: colors.error)),
       disabledBorder: baseBorder.copyWith(
         borderSide: BorderSide(color: colors.onSurface.withValues(alpha: 0.12)),
       ),
       labelStyle: TextStyle(color: colors.onSurfaceVariant),
-      hintStyle: TextStyle(color: colors.onSurfaceVariant.withValues(alpha: 0.6)),
+      hintStyle: TextStyle(color: colors.outline),
     );
   }
 }

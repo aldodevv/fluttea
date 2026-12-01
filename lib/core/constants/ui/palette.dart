@@ -1,106 +1,92 @@
 import 'dart:ui';
 
+/// Token warna EIS Kanwil DJBC Jakarta (sumber: skill/eis_redesign_prototype.html, `--p-*`).
+/// Aksen oranye dipakai sama di kedua tema (DESIGN.md §1).
 abstract final class Palette {
-  static const Color seed = Color(0xFF0B6E4F);
-
-  // Semantic status tokens
-  static const Color success = Color(0xFF2E7D32);
-  static const Color warning = Color(0xFFED6C02);
-  static const Color info = Color(0xFF0288D1);
-  static const Color error = Color(0xFFD32F2F);
-
-  static const Color successDark = Color(0xFF66BB6A);
-  static const Color warningDark = Color(0xFFFFA726);
-  static const Color infoDark = Color(0xFF29B6F6);
-  static const Color errorDark = Color(0xFFEF5350);
-
-  // Neutral surfaces (Light & Dark)
-  static const Color lightBackground = Color(0xFFF6F8FB);
-  static const Color lightSurface = Color(0xFFFFFFFF);
-  static const Color lightSurfaceContainer = Color(0xFFEEF2F7);
-
-  static const Color darkBackground = Color(0xFF091224);
-  static const Color darkSurface = Color(0xFF0E1B33);
-  static const Color darkSurfaceContainer = Color(0xFF152544);
-  static const Color darkSurfaceContainerHigh = Color(0xFF1C3056);
-  static const Color darkOutlineVariant = Color(0xFF253B63);
-
-  // Chip tokens — Light
-  static const Color chipGrayBgLight = Color(0xFFE9EEF5);
-  static const Color chipGrayFgLight = Color(0xFF475569);
-  static const Color chipGrayBorderLight = Color(0xFFCBD5E1);
-  static const Color chipGraySolidLight = Color(0xFF475569);
-
-  static const Color chipYellowBgLight = Color(0xFFFEF3C7);
-  static const Color chipYellowFgLight = Color(0xFF92400E);
-  static const Color chipYellowBorderLight = Color(0xFFFCD34D);
-  static const Color chipYellowSolidLight = Color(0xFFD97706);
-
-  static const Color chipGreenBgLight = Color(0xFFD1FAE5);
-  static const Color chipGreenFgLight = Color(0xFF065F46);
-  static const Color chipGreenBorderLight = Color(0xFF6EE7B7);
-  static const Color chipGreenSolidLight = Color(0xFF059669);
-
-  static const Color chipBlueBgLight = Color(0xFFDBEAFE);
-  static const Color chipBlueFgLight = Color(0xFF1E40AF);
-  static const Color chipBlueBorderLight = Color(0xFF93C5FD);
-  static const Color chipBlueSolidLight = Color(0xFF2563EB);
-
-  static const Color chipRedBgLight = Color(0xFFFEE2E2);
-  static const Color chipRedFgLight = Color(0xFF991B1B);
-  static const Color chipRedBorderLight = Color(0xFFFCA5A5);
-  static const Color chipRedSolidLight = Color(0xFFDC2626);
-
-  // Chip tokens — Dark
-  static const Color chipGrayBgDark = Color(0xFF1E2D45);
-  static const Color chipGrayFgDark = Color(0xFFCBD5E1);
-  static const Color chipGrayBorderDark = Color(0xFF334155);
-  static const Color chipGraySolidDark = Color(0xFF64748B);
-
-  static const Color chipYellowBgDark = Color(0xFF3A2E12);
-  static const Color chipYellowFgDark = Color(0xFFFDE047);
-  static const Color chipYellowBorderDark = Color(0xFF713F12);
-  static const Color chipYellowSolidDark = Color(0xFFEAB308);
-
-  static const Color chipGreenBgDark = Color(0xFF0F3B34);
-  static const Color chipGreenFgDark = Color(0xFF5EEAD4);
-  static const Color chipGreenBorderDark = Color(0xFF115E59);
-  static const Color chipGreenSolidDark = Color(0xFF10B981);
-
-  static const Color chipBlueBgDark = Color(0xFF132D54);
-  static const Color chipBlueFgDark = Color(0xFF93C5FD);
-  static const Color chipBlueBorderDark = Color(0xFF1D4ED8);
-  static const Color chipBlueSolidDark = Color(0xFF3B82F6);
-
-  static const Color chipRedBgDark = Color(0xFF3F1820);
-  static const Color chipRedFgDark = Color(0xFFFCA5A5);
-  static const Color chipRedBorderDark = Color(0xFF991B1B);
-  static const Color chipRedSolidDark = Color(0xFFEF4444);
-
-  // Chart tokens — Light
-  static const Color chartCardSurfaceLight = Color(0xFFFFFFFF);
-  static const Color chartCardBorderLight = Color(0xFFE2E8F0);
-  static const Color chartBarDefaultLight = Color(0xFF3B66A8);
-  static const Color chartBarHighlightLight = Color(0xFFF59E0B);
-  static const Color chartEmptyFillLight = Color(0xFFF1F5F9);
-  static const Color chartEmptyStrokeLight = Color(0xFF94A3B8);
-  static const Color chartSeriesPrimaryLight = Color(0xFFEA8A00);
-  static const Color chartSeriesSecondaryLight = Color(0xFF64748B);
-  static const Color chartGridLineLight = Color(0xFFE2E8F0);
-  static const Color chartKpiAccentLight = Color(0xFFD97706);
-
-  // Chart tokens — Dark
-  static const Color chartCardSurfaceDark = Color(0xFF0D1D36);
-  static const Color chartCardBorderDark = Color(0xFF1D3354);
-  static const Color chartBarDefaultDark = Color(0xFF2B4C80);
-  static const Color chartBarHighlightDark = Color(0xFFF59E0B);
-  static const Color chartEmptyFillDark = Color(0xFF132440);
-  static const Color chartEmptyStrokeDark = Color(0xFF475C7A);
-  static const Color chartSeriesPrimaryDark = Color(0xFFF59E0B);
-  static const Color chartSeriesSecondaryDark = Color(0xFF7B8FA8);
-  static const Color chartGridLineDark = Color(0xFF1E3252);
-  static const Color chartKpiAccentDark = Color(0xFFFACC15);
-
   static const Color white = Color(0xFFFFFFFF);
-  static const Color darkInk = Color(0xFF091224);
+  static const Color transparent = Color(0x00000000);
+
+  // Aksen (CTA utama, tab dock aktif, eyebrow)
+  static const Color accent = Color(0xFFF25C19);
+  static const Color accentPressedLight = Color(0xFFDC4D0E);
+  static const Color accentPressedDark = Color(0xFFFF6F2E);
+  static const Color accentSoftLight = Color(0x1AF25C19);
+  static const Color accentSoftDark = Color(0x29F25C19);
+  static const Color accentGlowLight = Color(0x3DF25C19);
+  static const Color accentGlowDark = Color(0x57F25C19);
+
+  // Netral — Light
+  static const Color lightCanvas = Color(0xFFF6F6F8);
+  static const Color lightSurface = Color(0xFFFFFFFF);
+  static const Color lightSurfaceSubtle = Color(0xFFF0F1F5);
+  static const Color lightBorder = Color(0xFFE8E9EE);
+  static const Color lightDivider = Color(0xFFECEEF2);
+  static const Color lightText = Color(0xFF121316);
+  static const Color lightTextSecondary = Color(0xFF636773);
+  static const Color lightTextMuted = Color(0xFF969AA6);
+  static const Color lightInverse = Color(0xFF18181B);
+
+  // Netral — Dark
+  static const Color darkCanvas = Color(0xFF0B0B0D);
+  static const Color darkSurface = Color(0xFF16161A);
+  static const Color darkSurfaceSubtle = Color(0xFF1F1F25);
+  static const Color darkSurfaceElevated = Color(0xFF1C1C22);
+  static const Color darkBorder = Color(0xFF26262E);
+  static const Color darkDivider = Color(0xFF24242C);
+  static const Color darkText = Color(0xFFF7F7F9);
+  static const Color darkTextSecondary = Color(0xFF9A9DA8);
+  static const Color darkTextMuted = Color(0xFF666974);
+  static const Color darkHeroBorder = Color(0xFF2C2623);
+
+  // Status — Light (solid, tint latar badge, teks di atas tint)
+  static const Color success = Color(0xFF16A34A);
+  static const Color successSoftLight = Color(0x1A16A34A);
+  static const Color successTextLight = Color(0xFF15803D);
+  static const Color warning = Color(0xFFD97706);
+  static const Color warningSoftLight = Color(0x1FD97706);
+  static const Color warningTextLight = Color(0xFFB45309);
+  static const Color info = Color(0xFF2563EB);
+  static const Color infoSoftLight = Color(0x1A2563EB);
+  static const Color infoTextLight = Color(0xFF1D4ED8);
+  static const Color error = Color(0xFFDC2626);
+  static const Color errorSoftLight = Color(0x1ADC2626);
+  static const Color errorTextLight = Color(0xFFB91C1C);
+
+  // Status — Dark
+  static const Color successDark = Color(0xFF22C55E);
+  static const Color onSuccessDark = Color(0xFF052E16);
+  static const Color successSoftDark = Color(0x2622C55E);
+  static const Color successTextDark = Color(0xFF4ADE80);
+  static const Color warningDark = Color(0xFFF59E0B);
+  static const Color onWarningDark = Color(0xFF451A03);
+  static const Color warningSoftDark = Color(0x29F59E0B);
+  static const Color warningTextDark = Color(0xFFFBBF24);
+  static const Color infoDark = Color(0xFF60A5FA);
+  static const Color onInfoDark = Color(0xFF082F49);
+  static const Color infoSoftDark = Color(0x2960A5FA);
+  static const Color infoTextDark = Color(0xFF60A5FA);
+  static const Color errorDark = Color(0xFFEF4444);
+  static const Color errorSoftDark = Color(0x29EF4444);
+  static const Color errorTextDark = Color(0xFFF87171);
+
+  // Progress bar berarsir
+  static const Color hatchStripeLight = Color(0xFFE6E8EE);
+  static const Color hatchGapLight = Color(0xFFF2F3F7);
+  static const Color hatchStripeDark = Color(0xFF222229);
+  static const Color hatchGapDark = Color(0xFF1A1A20);
+
+  // Grafik batang NKO bulanan
+  static const Color barIdleLight = Color(0xFFD7DBE6);
+  static const Color barReferenceLight = Color(0xFF1A1C22);
+  static const Color barFutureLight = Color(0xFFECEEF3);
+  static const Color barIdleDark = Color(0xFF2A2A34);
+  static const Color barReferenceDark = Color(0xFFE4E6ED);
+  static const Color barFutureDark = Color(0xFF1A1A21);
+
+  // Floating dock & bayangan
+  static const Color dockLight = Color(0xF5FFFFFF);
+  static const Color dockDark = Color(0xF516161A);
+  static const Color dockShadowLight = Color(0x1A0F172A);
+  static const Color dockShadowDark = Color(0xA6000000);
+  static const Color cardShadowLight = Color(0x0A101828);
 }

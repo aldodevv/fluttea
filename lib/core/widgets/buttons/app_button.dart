@@ -140,7 +140,7 @@ class AppButton extends StatelessWidget {
 
   ButtonStyle _buildStyle(BuildContext context, double height) {
     final custom = style;
-    final radius = custom?.borderRadius ?? Radii.md;
+    final radius = custom?.borderRadius ?? Radii.button;
     final minSize = custom?.minimumSize ?? Size(isFullWidth ? double.infinity : 64, height);
 
     final defaultBg = switch (variant) {

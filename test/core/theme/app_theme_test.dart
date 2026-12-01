@@ -1,9 +1,11 @@
 import 'package:fluttea/core/constants/ui/palette.dart';
+import 'package:fluttea/core/constants/ui/typography.dart';
 import 'package:fluttea/core/theme/app_theme.dart';
 import 'package:fluttea/core/theme/extensions/app_chart_colors.dart';
 import 'package:fluttea/core/theme/extensions/app_chip_colors.dart';
 import 'package:fluttea/core/theme/extensions/app_spacing_theme.dart';
 import 'package:fluttea/core/theme/extensions/app_status_colors.dart';
+import 'package:fluttea/core/theme/extensions/app_surface_colors.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -58,6 +60,30 @@ void main() {
       final lerped = original.lerp(const AppSpacingTheme(md: 32), 0.5);
       expect(lerped.md, equals(24.0));
       expect(original.lerp(null, 0.5), equals(original));
+    });
+
+    test('EIS tokens: orange accent in both themes, Plus Jakarta Sans, surface extension', () {
+      final light = AppTheme.light();
+      final dark = AppTheme.dark();
+
+      expect(light.colorScheme.primary, equals(Palette.accent));
+      expect(dark.colorScheme.primary, equals(Palette.accent));
+      expect(light.colorScheme.surface, equals(Palette.lightCanvas));
+      expect(dark.colorScheme.surface, equals(Palette.darkCanvas));
+      expect(light.colorScheme.surfaceContainerLowest, equals(Palette.lightSurface));
+      expect(dark.colorScheme.surfaceContainerLowest, equals(Palette.darkSurface));
+      expect(light.textTheme.bodyMedium?.fontFamily, equals(FontFamilies.plusJakartaSans));
+      expect(
+        light.textTheme.displaySmall?.fontFeatures,
+        contains(const FontFeature.tabularFigures()),
+      );
+
+      final lightSurface = light.extension<AppSurfaceColors>();
+      final darkSurface = dark.extension<AppSurfaceColors>();
+      expect(lightSurface, equals(AppSurfaceColors.light));
+      expect(darkSurface, equals(AppSurfaceColors.dark));
+      expect(lightSurface!.lerp(darkSurface, 0.5).hatchStripe, isNotNull);
+      expect(lightSurface.lerp(null, 0.5), equals(lightSurface));
     });
 
     test('theme includes AppChipColors and AppChartColors extensions with lerp', () {

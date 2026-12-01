@@ -1,3 +1,4 @@
+import 'package:fluttea/core/constants/ui/typography.dart';
 import 'package:fluttea/core/theme/color_scheme.dart';
 import 'package:fluttea/core/theme/component_themes/appbar_theme.dart';
 import 'package:fluttea/core/theme/component_themes/bottom_sheet_theme.dart';
@@ -10,6 +11,7 @@ import 'package:fluttea/core/theme/extensions/app_chart_colors.dart';
 import 'package:fluttea/core/theme/extensions/app_chip_colors.dart';
 import 'package:fluttea/core/theme/extensions/app_spacing_theme.dart';
 import 'package:fluttea/core/theme/extensions/app_status_colors.dart';
+import 'package:fluttea/core/theme/extensions/app_surface_colors.dart';
 import 'package:fluttea/core/theme/text_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -19,6 +21,7 @@ abstract final class AppTheme {
     statusColors: AppStatusColors.light,
     chipColors: AppChipColors.light,
     chartColors: AppChartColors.light,
+    surfaceColors: AppSurfaceColors.light,
   );
 
   static ThemeData dark() => _build(
@@ -26,6 +29,7 @@ abstract final class AppTheme {
     statusColors: AppStatusColors.dark,
     chipColors: AppChipColors.dark,
     chartColors: AppChartColors.dark,
+    surfaceColors: AppSurfaceColors.dark,
   );
 
   static ThemeData _build({
@@ -33,9 +37,11 @@ abstract final class AppTheme {
     required AppStatusColors statusColors,
     required AppChipColors chipColors,
     required AppChartColors chartColors,
+    required AppSurfaceColors surfaceColors,
   }) {
     return ThemeData(
       useMaterial3: true,
+      fontFamily: FontFamilies.plusJakartaSans,
       colorScheme: colors,
       scaffoldBackgroundColor: colors.surface,
       textTheme: AppTextTheme.build(colors),
@@ -52,7 +58,7 @@ abstract final class AppTheme {
       floatingActionButtonTheme: AppNavigationTheme.fab(colors),
       snackBarTheme: AppNavigationTheme.snackBar(colors),
       dividerTheme: AppNavigationTheme.divider(colors),
-      extensions: [statusColors, chipColors, chartColors, AppSpacingTheme.regular],
+      extensions: [statusColors, chipColors, chartColors, surfaceColors, AppSpacingTheme.regular],
     );
   }
 }

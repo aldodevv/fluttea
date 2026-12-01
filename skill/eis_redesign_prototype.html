@@ -1,0 +1,2944 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EIS Kanwil DJBC Jakarta — Base Design Gabungan (EIS + Portal Kinerja)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ============================================================
+       SCOPED DUAL-THEME TOKENS (Matched to User Reference Images)
+       ============================================================ */
+    .eis-phone[data-theme="light"] {
+      --p-canvas: #F6F6F8;
+      --p-surface: #FFFFFF;
+      --p-surface-2: #F0F1F5;
+      --p-surface-elevated: #FFFFFF;
+      --p-border: #E8E9EE;
+      --p-divider: #ECEEF2;
+      --p-text: #121316;
+      --p-text-2: #636773;
+      --p-text-3: #969AA6;
+      --p-orange: #F25C19;
+      --p-orange-hover: #DC4D0E;
+      --p-orange-soft: rgba(242, 92, 25, 0.10);
+      --p-orange-glow: 0 8px 20px rgba(242, 92, 25, 0.24);
+      --p-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+      --p-dock-bg: rgba(255, 255, 255, 0.96);
+      --p-dock-shadow: 0 10px 30px rgba(15, 23, 42, 0.10), 0 1px 2px rgba(15, 23, 42, 0.05);
+      --p-hatch: repeating-linear-gradient(
+        -45deg,
+        #E6E8EE,
+        #E6E8EE 4px,
+        #F2F3F7 4px,
+        #F2F3F7 8px
+      );
+      --p-bar-idle: #D7DBE6;
+      --p-bar-aug: #1A1C22;
+      --p-bar-sep: #F25C19;
+      --p-bar-future: #ECEEF3;
+      --p-success-bg: rgba(22, 163, 74, 0.10);
+      --p-success-fg: #15803D;
+      --p-warn-bg: rgba(217, 119, 6, 0.12);
+      --p-warn-fg: #B45309;
+      --p-danger-bg: rgba(220, 38, 38, 0.10);
+      --p-danger-fg: #B91C1C;
+      --p-info-bg: rgba(37, 99, 235, 0.10);
+      --p-info-fg: #1D4ED8;
+      --p-frame-bezel: #E3E5EB;
+      --p-hero-bg: #FFFFFF;
+      --p-hero-border: #E8E9EE;
+    }
+
+    .eis-phone[data-theme="dark"] {
+      --p-canvas: #0B0B0D;
+      --p-surface: #16161A;
+      --p-surface-2: #1F1F25;
+      --p-surface-elevated: #1C1C22;
+      --p-border: #26262E;
+      --p-divider: #24242C;
+      --p-text: #F7F7F9;
+      --p-text-2: #9A9DA8;
+      --p-text-3: #666974;
+      --p-orange: #F25C19;
+      --p-orange-hover: #FF6F2E;
+      --p-orange-soft: rgba(242, 92, 25, 0.16);
+      --p-orange-glow: 0 8px 22px rgba(242, 92, 25, 0.34);
+      --p-shadow: none;
+      --p-dock-bg: rgba(22, 22, 26, 0.96);
+      --p-dock-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
+      --p-hatch: repeating-linear-gradient(
+        -45deg,
+        #222229,
+        #222229 4px,
+        #1A1A20 4px,
+        #1A1A20 8px
+      );
+      --p-bar-idle: #2A2A34;
+      --p-bar-aug: #E4E6ED;
+      --p-bar-sep: #F25C19;
+      --p-bar-future: #1A1A21;
+      --p-success-bg: rgba(34, 197, 94, 0.15);
+      --p-success-fg: #4ADE80;
+      --p-warn-bg: rgba(245, 158, 11, 0.16);
+      --p-warn-fg: #FBBF24;
+      --p-danger-bg: rgba(239, 68, 68, 0.16);
+      --p-danger-fg: #F87171;
+      --p-info-bg: rgba(96, 165, 250, 0.16);
+      --p-info-fg: #60A5FA;
+      --p-frame-bezel: #27272E;
+      --p-hero-bg: #16161A;
+      --p-hero-border: #2C2623;
+    }
+
+    /* Phone Shell */
+    .eis-phone {
+      width: 390px;
+      max-width: 100%;
+      height: 820px;
+      border-radius: 40px;
+      background: var(--p-canvas);
+      color: var(--p-text);
+      border: 6px solid var(--p-frame-bezel);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .eis-statusbar {
+      height: 36px;
+      padding: 10px 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--p-text);
+      flex-shrink: 0;
+      background: var(--p-canvas);
+    }
+
+    .eis-island {
+      width: 92px;
+      height: 22px;
+      border-radius: 999px;
+      background: #08080A;
+    }
+    .eis-phone[data-theme="light"] .eis-island {
+      background: #141418;
+    }
+
+    .eis-topbar {
+      padding: 10px 18px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      background: var(--p-canvas);
+    }
+
+    .eis-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 4px 16px 104px;
+      scrollbar-width: none;
+    }
+    .eis-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .eis-card {
+      background: var(--p-surface);
+      border: 1px solid var(--p-border);
+      border-radius: 20px;
+      box-shadow: var(--p-shadow);
+    }
+
+    /* Orange Base Primary Button (User's explicit requirement) */
+    .btn-orange {
+      background: var(--p-orange);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 11px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: var(--p-orange-glow);
+      transition: background-color 0.16s ease, transform 0.12s ease;
+    }
+    .btn-orange:hover {
+      background: var(--p-orange-hover);
+    }
+    .btn-orange:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background: var(--p-surface-2);
+      color: var(--p-text);
+      border: 1px solid var(--p-border);
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 11px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.15s ease;
+    }
+
+    .eis-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: var(--p-surface);
+      border: 1px solid var(--p-border);
+      color: var(--p-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .eis-pill-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--p-surface);
+      border: 1px solid var(--p-border);
+    }
+
+    /* Horizontal chip scroll with clean right fade */
+    .chip-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .chip-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip-item {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--p-border);
+      background: var(--p-surface);
+      color: var(--p-text-2);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .chip-item.active {
+      background: var(--p-orange);
+      border-color: var(--p-orange);
+      color: #FFFFFF;
+    }
+
+    /* Hatched progress track from Light Mode reference */
+    .hatched-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--p-hatch);
+      overflow: hidden;
+      position: relative;
+    }
+    .hatched-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--p-orange);
+    }
+
+    /* Status Badges (max 1 per card) */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-success { background: var(--p-success-bg); color: var(--p-success-fg); }
+    .badge-warn    { background: var(--p-warn-bg); color: var(--p-warn-fg); }
+    .badge-danger  { background: var(--p-danger-bg); color: var(--p-danger-fg); }
+    .badge-info    { background: var(--p-info-bg); color: var(--p-info-fg); }
+    .badge-orange  { background: var(--p-orange-soft); color: var(--p-orange); }
+
+    /* Floating Pill Bottom Dock */
+    .floating-dock-wrap {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      z-index: 25;
+      pointer-events: none;
+    }
+    .floating-dock {
+      pointer-events: auto;
+      background: var(--p-dock-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--p-border);
+      border-radius: 999px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      box-shadow: var(--p-dock-shadow);
+    }
+    .dock-tab {
+      flex: 1;
+      height: 44px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--p-text-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      padding: 0 8px;
+    }
+    .dock-tab span.dock-label {
+      display: none;
+    }
+    .dock-tab.active {
+      flex: 1.55;
+      background: var(--p-orange);
+      color: #FFFFFF;
+      box-shadow: var(--p-orange-glow);
+    }
+    .dock-tab.active span.dock-label {
+      display: inline;
+    }
+
+    /* Sticky Footer on Detail Screen */
+    .detail-sticky-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 12px 16px 18px;
+      background: var(--p-dock-bg);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--p-border);
+      display: flex;
+      gap: 10px;
+      z-index: 30;
+    }
+
+    .toast-pill {
+      position: absolute;
+      left: 50%;
+      bottom: 78px;
+      transform: translateX(-50%) translateY(12px);
+      background: #18181B;
+      color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,0.12);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 40;
+      white-space: nowrap;
+      max-width: 92%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast-pill.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Subtle bar hover */
+    .nko-bar-col {
+      cursor: pointer;
+    }
+    .nko-bar-fill {
+      transition: height 0.25s ease, opacity 0.15s ease, transform 0.15s ease;
+    }
+    .nko-bar-col:hover .nko-bar-fill {
+      opacity: 0.85;
+    }
+
+    /* ===== Komponen tambahan (modul gabungan dari prototipe v2) ===== */
+    .badge-neutral { background: var(--p-surface-2); color: var(--p-text-2); }
+
+    /* Banner status datar: tanpa border kiri tebal, cukup tint status */
+    .eis-banner {
+      border-radius: 16px;
+      padding: 12px 14px;
+      background: var(--tone-bg);
+    }
+    .eis-banner-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--tone-fg);
+    }
+    .eis-banner-desc {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--p-text-2);
+      margin-top: 2px;
+    }
+    .tone-neutral { --tone-bg: var(--p-surface-2); --tone-fg: var(--p-text); }
+    .tone-info    { --tone-bg: var(--p-info-bg); --tone-fg: var(--p-info-fg); }
+    .tone-success { --tone-bg: var(--p-success-bg); --tone-fg: var(--p-success-fg); }
+    .tone-warn    { --tone-bg: var(--p-warn-bg); --tone-fg: var(--p-warn-fg); }
+    .tone-danger  { --tone-bg: var(--p-danger-bg); --tone-fg: var(--p-danger-fg); }
+
+    /* Form field */
+    .eis-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--p-text-2);
+      margin-bottom: 6px;
+    }
+    .eis-field {
+      display: block;
+      width: 100%;
+      background: var(--p-surface-2);
+      border: 1px solid var(--p-border);
+      color: var(--p-text);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .eis-field::placeholder { color: var(--p-text-3); }
+    .eis-field:focus {
+      border-color: var(--p-orange);
+      box-shadow: 0 0 0 3px var(--p-orange-soft);
+    }
+
+    /* Kotak OTP 6 digit */
+    .otp-box {
+      height: 48px;
+      border-radius: 12px;
+      background: var(--p-surface-2);
+      border: 1px solid var(--p-border);
+      color: var(--p-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .otp-box.active {
+      border-color: var(--p-orange);
+      box-shadow: 0 0 0 3px var(--p-orange-soft);
+    }
+
+    /* Kartu pilihan peran di layar login */
+    .role-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--p-surface);
+      border: 1px solid var(--p-border);
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .role-card.active {
+      border-color: var(--p-orange);
+      background: var(--p-orange-soft);
+    }
+
+    /* Sticky bar boleh 2 baris bila aksinya 3 */
+    .detail-sticky-bar { flex-wrap: wrap; }
+    .detail-sticky-bar .full { flex-basis: 100%; }
+
+    /* Outer workbench mode pills */
+    .wb-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted-foreground);
+      transition: all 0.15s ease;
+    }
+    .wb-btn.active {
+      background: #F25C19;
+      border-color: #F25C19;
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <!-- Minimal Showcase Toolbar -->
+  <header class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#F25C19]"></span>
+          <h1 class="text-sm font-bold tracking-tight">EIS Kanwil DJBC Jakarta — Revisi Desain Dual-Theme</h1>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+          Light Mode bersih + Dark Mode obsidian + Base Button Oranye (#F25C19). Pilih peran di toolbar, lalu ketuk bar/tab di dalam layar ponsel.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Theme Display Switcher -->
+        <div class="inline-flex items-center gap-1 p-1 rounded-xl border border-[var(--border)] bg-[var(--card)]">
+          <button class="wb-btn border-0" data-view="light" onclick="setViewMode('light')">Light</button>
+          <button class="wb-btn border-0" data-view="dark" onclick="setViewMode('dark')">Dark</button>
+          <button class="wb-btn border-0 active" data-view="both" onclick="setViewMode('both')">Berdampingan</button>
+        </div>
+
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto px-4 pb-3 flex flex-col gap-2">
+      <!-- Peran & autentikasi -->
+      <div id="role-jump" class="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl border border-[var(--border)] bg-[var(--card)] self-start"></div>
+      <!-- Lompat layar (sesuai peran aktif) -->
+      <div id="screen-jump" class="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl border border-[var(--border)] bg-[var(--card)] self-start"></div>
+    </div>
+  </header>
+
+  <!-- Phones Stage -->
+  <main class="max-w-6xl mx-auto px-4 py-6">
+    <div id="phones-stage" class="flex flex-wrap items-start justify-center gap-8"></div>
+
+    <!-- Compact Comparison Notes below stage -->
+    <section class="mt-8 max-w-4xl mx-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-[#F25C19]">Ringkasan Perbaikan Anti-AI-Slop</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 text-xs text-[var(--muted-foreground)]">
+        <div class="p-3 rounded-xl border border-[var(--border)]">
+          <strong class="text-[var(--foreground)] block mb-1">1. Tombol Base Oranye (#F25C19) Lintas Mode</strong>
+          Konsisten pada CTA utama (<em>Unduh Bahan DKRO</em>, <em>Validasi &amp; Setujui</em>, tombol <em>Cari</em> IKU, dan pil aktif pada floating dock bottom nav) di Light maupun Dark Mode.
+        </div>
+        <div class="p-3 rounded-xl border border-[var(--border)]">
+          <strong class="text-[var(--foreground)] block mb-1">2. Nol Card-in-Card &amp; Nol Teks Terpotong</strong>
+          Struktur kartu diratakan dengan garis tipis <code>1px</code>. Judul IKU dipindah ke baris penuh di bawah skor agar tidak lagi terpotong di tengah kalimat.
+        </div>
+        <div class="p-3 rounded-xl border border-[var(--border)]">
+          <strong class="text-[var(--foreground)] block mb-1">3. Konsistensi Angka &amp; Deduplikasi Agenda</strong>
+          NKO konsisten <strong>119,22</strong> di Beranda &amp; IKU. Item Rapat DKRO 30 Nov tidak lagi muncul ganda di daftar agenda bawah. FAB melayang yang menutupi daftar IKU dihapus.
+        </div>
+        <div class="p-3 rounded-xl border border-[var(--border)]">
+          <strong class="text-[var(--foreground)] block mb-1">4. Bahasa Auditor Fiskal Alami</strong>
+          Catatan PIC di Detail Capaian IKU ditulis ringkas berbasis realisasi penagihan &amp; rekonsiliasi faktual, bukan gaya kalimat template AI.
+        </div>
+        <div class="p-3 rounded-xl border border-[var(--border)] sm:col-span-2">
+          <strong class="text-[var(--foreground)] block mb-1">5. Modul Gabungan dari Prototipe v2 (gaya visual redesign)</strong>
+          Login + pilih peran, Verifikasi dua langkah, tab Satker (bidang &amp; bagian) + detail unit, Detail IKU EIS dengan grafik target vs realisasi, Profil, serta Portal Kinerja per peran:
+          PIC (Beranda, Isian, Riwayat), Kepala Seksi (Validasi), dan Validator KI (Verifikasi, Tarik kembali, Benahi sendiri).
+          Status isian: Draf → Diajukan ke Kasi → Divalidasi Kasi → Terverifikasi, dengan cabang Dikembalikan ke PIC, Ditarik KI, dan Sedang diperbaiki KI.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ============================================================
+    // STATE
+    // ============================================================
+    const state = {
+      viewMode: 'both', // 'light' | 'dark' | 'both'
+      screen: 'beranda', // 'beranda' | 'iku' | 'agenda' | 'detail'
+      selectedMonth: 'Sep',
+      ikuQuery: '',
+      ikuCategory: 'Semua',
+      agendaScope: 'Pekan Ini',
+      agendaSubTab: 'Agenda Pekan Ini',
+      reminderActive: false,
+      reviewNote: '',
+      validated: false,
+      returnedToPic: false,
+      selectedIkuCode: '6a-N'
+    };
+
+    const MONTHS = [
+      { m: 'Jan', v: 112.4, note: 'Pembukaan TA 2026 — 8 Satker sinkron' },
+      { m: 'Feb', v: 114.1, note: 'Realisasi kuartal I sesuai trajektori' },
+      { m: 'Mar', v: 115.0, note: 'Evaluasi Triwulan I selesai tepat waktu' },
+      { m: 'Apr', v: 113.8, note: 'Penyesuaian kurs pajak & bea masuk' },
+      { m: 'Mei', v: 115.6, note: 'Optimalisasi penagihan piutang aktif' },
+      { m: 'Jun', v: 117.2, note: 'Penutupan Semester I — 100% IKU hijau' },
+      { m: 'Jul', v: 116.8, note: 'Monitoring fasilitas kawasan berikat' },
+      { m: 'Agt', v: 119.22, note: 'Baseline terverifikasi KI: 119,22' },
+      { m: 'Sep', v: 116.11, note: 'Konsolidasi berjalan KI (14/21 terverifikasi)' },
+      { m: 'Okt', v: 0, note: 'Periode belum berjalan' },
+      { m: 'Nov', v: 0, note: 'Periode belum berjalan' },
+      { m: 'Des', v: 0, note: 'Periode belum berjalan' }
+    ];
+
+    const IKU_ITEMS = [
+      {
+        code: '1a',
+        fullCode: '1a-N',
+        perspective: 'Stakeholder',
+        title: 'Persentase keberhasilan pemberian fasilitas kepabeanan tepat waktu',
+        score: '120',
+        period: 'Sep 2026',
+        status: 'Sedang diperbaiki KI',
+        badgeClass: 'badge-warn',
+        unit: 'Bidang Kepabeanan dan Cukai'
+      },
+      {
+        code: '2a',
+        fullCode: '2a-N',
+        perspective: 'Customer',
+        title: 'Persentase efektivitas asistensi UMKM berorientasi ekspor',
+        score: '120',
+        period: 'Agt 2026',
+        status: 'Ditarik KI · Menunggu verifikasi',
+        badgeClass: 'badge-danger',
+        unit: 'Bidang Fasilitas Kepabeanan'
+      },
+      {
+        code: '3a',
+        fullCode: '3a-N',
+        perspective: 'Stakeholder',
+        title: 'Persentase realisasi penerimaan kepabeanan dan cukai neto',
+        score: '115,56',
+        period: 'Sep 2026',
+        status: 'Terverifikasi',
+        badgeClass: 'badge-success',
+        unit: 'Bidang Kepabeanan dan Cukai'
+      },
+      {
+        code: '4a',
+        fullCode: '4a-CP',
+        perspective: 'Internal Process',
+        title: 'Tingkat efektivitas pengawasan dan penegakan hukum kepabeanan',
+        score: '120',
+        period: 'Sep 2026',
+        status: 'Terverifikasi',
+        badgeClass: 'badge-success',
+        unit: 'Bidang Penindakan dan Penyidikan'
+      },
+      {
+        code: '5a',
+        fullCode: '5a-N',
+        perspective: 'Customer',
+        title: 'Indeks kepuasan pengguna jasa layanan ekspor dan impor',
+        score: '120',
+        period: 'Sep 2026',
+        status: 'Terverifikasi',
+        badgeClass: 'badge-success',
+        unit: 'Bagian Umum & Layanan Informasi'
+      },
+      {
+        code: '6a',
+        fullCode: '6a-N',
+        perspective: 'Internal Process',
+        title: 'Persentase penyelesaian piutang bea dan cukai',
+        score: '120',
+        period: 'Sep 2026',
+        status: 'Diajukan ke Kasi',
+        badgeClass: 'badge-info',
+        unit: 'Bidang Kepabeanan dan Cukai'
+      },
+      {
+        code: '6b',
+        fullCode: '6b-CP',
+        perspective: 'Internal Process',
+        title: 'Persentase kepatuhan pengguna jasa atas peraturan cukai',
+        score: '112,66',
+        period: 'Sep 2026',
+        status: 'Terverifikasi',
+        badgeClass: 'badge-success',
+        unit: 'Bidang Kepatuhan Internal'
+      }
+    ];
+
+    const AGENDA_LIST = [
+      {
+        day: '27',
+        mon: 'NOV',
+        dow: 'JUM',
+        isToday: true,
+        tag: 'Internal Kanwil',
+        time: '09.00 - 11.00',
+        title: 'Rapat persiapan bahan DKRO',
+        place: 'Ruang Rapat Besar',
+        people: 'Kepala Bidang KI, Para Kasi KI'
+      },
+      {
+        day: '28',
+        mon: 'NOV',
+        dow: 'SAB',
+        isToday: false,
+        tag: 'Internal Kanwil',
+        time: '13.30 - 15.00',
+        title: 'Rapat anggaran dan monitoring RPD',
+        place: 'Ruang 303 Lantai 3',
+        people: 'Bagian Umum, PIC anggaran bidang'
+      },
+      {
+        day: '29',
+        mon: 'NOV',
+        dow: 'MIN',
+        isToday: false,
+        tag: 'Sosialisasi',
+        time: '09.00 - 12.00',
+        title: 'Sosialisasi KMK 127 Tahun 2026',
+        place: 'Aula Gedung Keuangan Negara',
+        people: 'Seluruh pegawai Kanwil DJBC Jakarta'
+      },
+      {
+        day: '30',
+        mon: 'NOV',
+        dow: 'SEN',
+        isToday: false,
+        tag: 'Internal Kanwil',
+        time: '13.00 - 14.30',
+        title: 'Verifikasi isian IKU Oktober',
+        place: 'Ruang Kepatuhan Internal',
+        people: 'Validator KI, PIC bidang'
+      },
+      {
+        day: '01',
+        mon: 'DES',
+        dow: 'SEL',
+        isToday: false,
+        tag: 'Bintal',
+        time: '08.00 - 10.00',
+        title: 'Pembinaan mental pegawai',
+        place: 'Aula Gedung Keuangan Negara',
+        people: 'Seluruh pegawai Kanwil'
+      }
+    ];
+
+    // ============================================================
+    // SVG ICONS
+    // ============================================================
+    const icons = {
+      sun: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>`,
+      moon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`,
+      bell: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>`,
+      back: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>`,
+      home: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></svg>`,
+      chart: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect width="4" height="7" x="7" y="10" rx="1"/><rect width="4" height="12" x="15" y="5" rx="1"/></svg>`,
+      building: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/></svg>`,
+      calendar: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
+      user: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>`,
+      search: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
+      download: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>`,
+      check: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`,
+      pin: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
+      clock: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+      users: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+      file: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>`,
+      arrowRight: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`,
+      shield: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>`
+    };
+
+    // ============================================================
+    // RENDER HELPERS
+    // ============================================================
+    function renderTopBar(theme) {
+      if (state.screen === 'detail') {
+        return `
+          <div class="eis-topbar">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <button class="eis-icon-btn" onclick="navigate('iku')" title="Kembali ke Daftar IKU">
+                ${icons.back}
+              </button>
+              <div class="min-w-0">
+                <div class="text-[12px] font-bold truncate" style="color:var(--p-orange)">IKU KEMENKEU-THREE</div>
+                <div class="text-[15px] font-bold truncate" style="color:var(--p-text)">Detail Capaian IKU</div>
+              </div>
+            </div>
+            <div class="eis-pill-group">
+              <button class="eis-icon-btn border-0" style="width:30px;height:30px;background:transparent" onclick="togglePhoneTheme('${theme}')" title="Ubah Mode Tema">
+                ${theme === 'dark' ? icons.sun : icons.moon}
+              </button>
+              <button class="eis-icon-btn border-0" style="width:30px;height:30px;background:transparent" onclick="triggerToast('Tidak ada notifikasi baru')" title="Notifikasi">
+                ${icons.bell}
+                <span style="position:absolute;top:6px;right:7px;width:6px;height:6px;border-radius:999px;background:var(--p-orange)"></span>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      const subtitleMap = {
+        beranda: 'Selamat siang, Kakanwil',
+        iku: 'Capaian IKU Kinerja',
+        agenda: 'Agenda &amp; Arahan Pimpinan'
+      };
+
+      return `
+        <div class="eis-topbar">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div style="width:38px;height:38px;border-radius:999px;background:var(--p-orange-soft);color:var(--p-orange);border:1px solid rgba(242,92,25,0.28);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0">
+              KW
+            </div>
+            <div class="min-w-0">
+              <div class="text-[12px] font-bold truncate" style="color:var(--p-orange)">KANWIL DJBC JAKARTA</div>
+              <div class="text-[15px] font-bold truncate" style="color:var(--p-text)">${subtitleMap[state.screen]}</div>
+            </div>
+          </div>
+          <div class="eis-pill-group">
+            <button class="eis-icon-btn border-0" style="width:30px;height:30px;background:transparent" onclick="togglePhoneTheme('${theme}')" title="Ganti Light / Dark">
+              ${theme === 'dark' ? icons.sun : icons.moon}
+            </button>
+            <button class="eis-icon-btn border-0" style="width:30px;height:30px;background:transparent" onclick="triggerToast('2 temuan memerlukan verifikasi KI')" title="Notifikasi">
+              ${icons.bell}
+              <span style="position:absolute;top:6px;right:7px;width:6px;height:6px;border-radius:999px;background:var(--p-orange)"></span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBeranda() {
+      const activeMonth = MONTHS.find(m => m.m === state.selectedMonth) || MONTHS[8];
+      return `
+        <!-- Status line: concise, zero truncated chips -->
+        <div class="flex items-center justify-between gap-2 px-1 mb-3">
+          <div class="text-[12px]" style="color:var(--p-text-2)">
+            Konsolidasi 24 Sep 2026 · 14:15 WIB
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-[12px] font-semibold" style="color:var(--p-success-fg)">
+            <span style="width:6px;height:6px;border-radius:999px;background:var(--p-success-fg)"></span>
+            CEISA 4.0 Live
+          </span>
+        </div>
+
+        <!-- Hero NKO Card -->
+        <div class="eis-card p-4 mb-3.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-[12px] font-bold uppercase tracking-wider" style="color:var(--p-orange)">
+                Capaian Organisasi · TA 2026
+              </div>
+              <div class="text-[15px] font-bold mt-0.5" style="color:var(--p-text)">
+                Nilai Kinerja Organisasi (NKO)
+              </div>
+            </div>
+            <button class="btn-secondary" style="padding:6px 10px;border-radius:10px;font-size:12px" onclick="navigate('iku')">
+              Detail
+            </button>
+          </div>
+
+          <div class="flex items-baseline gap-2.5 mt-3">
+            <div class="text-[34px] font-extrabold leading-none tabular" style="color:var(--p-text)">
+              119,22
+            </div>
+            <span class="badge badge-success tabular">↑ +3,11 vs 2025</span>
+          </div>
+
+          <div class="text-[12px] mt-2 tabular" style="color:var(--p-text-2)">
+            Sep 2026: <strong style="color:var(--p-text)">116,11</strong> · Konsolidasi berjalan KI
+          </div>
+
+          <!-- Progress Track matching Light Mode hatched reference -->
+          <div class="mt-3.5">
+            <div class="flex items-center justify-between text-[12px] mb-1.5">
+              <span style="color:var(--p-text-2)">Batas Trajektori (100,0)</span>
+              <span class="font-bold tabular" style="color:var(--p-orange)">119,2% Realisasi</span>
+            </div>
+            <div class="hatched-track">
+              <div class="hatched-fill" style="width: 92%"></div>
+            </div>
+          </div>
+
+          <!-- Monthly Bar Chart (clean, no cheesy helper banner) -->
+          <div class="mt-4 pt-3.5" style="border-top:1px solid var(--p-divider)">
+            <div class="flex items-center justify-between text-[12px] mb-2.5">
+              <span class="font-semibold" style="color:var(--p-text)">Tren NKO Bulanan</span>
+              <span class="tabular" style="color:var(--p-text-2)">
+                ${activeMonth.m}: <strong style="color:var(--p-text)">${activeMonth.v ? activeMonth.v.toString().replace('.', ',') : '-'}</strong>
+              </span>
+            </div>
+
+            <div class="grid grid-cols-12 gap-1.5 items-end" style="height: 82px;">
+              ${MONTHS.map(item => {
+                const isFuture = item.v === 0;
+                const heightPx = isFuture ? 12 : Math.round(((item.v - 102) / 20) * 58) + 20;
+                const isSelected = item.m === state.selectedMonth;
+                let barColor = 'var(--p-bar-idle)';
+                if (isFuture) barColor = 'var(--p-bar-future)';
+                else if (item.m === 'Sep') barColor = 'var(--p-bar-sep)';
+                else if (item.m === 'Agt') barColor = 'var(--p-bar-aug)';
+                return `
+                  <div class="nko-bar-col flex flex-col items-center justify-end h-full" onclick="selectMonth('${item.m}')">
+                    <div class="font-bold tabular mb-1" style="font-size:12px;line-height:1;color:${isSelected ? 'var(--p-orange)' : 'var(--p-text-2)'};opacity:${item.m === 'Agt' || item.m === 'Sep' || isSelected ? 1 : 0}">
+                      ${item.v ? Math.round(item.v) : ''}
+                    </div>
+                    <div class="nko-bar-fill w-full rounded-md" style="height:${heightPx}px;background:${barColor};${isSelected && !isFuture ? 'outline:2px solid var(--p-orange);outline-offset:1px;' : ''}"></div>
+                    <div class="mt-1.5 font-semibold" style="font-size:12px;color:${isSelected ? 'var(--p-orange)' : 'var(--p-text-3)'}">${item.m.charAt(0)}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="text-[12px] mt-2.5 truncate" style="color:var(--p-text-2)">
+              ${activeMonth.note}
+            </div>
+          </div>
+        </div>
+
+        <!-- 2x2 KPI Tiles (Flat, zero nested inner pills) -->
+        <div class="flex items-center justify-between px-1 mb-2">
+          <h2 class="text-[14px] font-bold" style="color:var(--p-text)">Kinerja Kunci Triwulan III</h2>
+          <span class="text-[12px]" style="color:var(--p-text-3)">8 Satker Aktif</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 mb-4">
+          <div class="eis-card p-3.5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[12px] font-semibold" style="color:var(--p-text-2)">IKU Tercapai</span>
+              <span class="w-6 h-6 rounded-lg flex items-center justify-center" style="background:var(--p-orange-soft);color:var(--p-orange)">
+                ${icons.check}
+              </span>
+            </div>
+            <div class="text-[24px] font-extrabold tabular leading-tight" style="color:var(--p-text)">
+              21<span class="text-[14px] font-semibold" style="color:var(--p-text-3)">/21</span>
+            </div>
+            <div class="text-[12px] font-semibold mt-1" style="color:var(--p-success-fg)">Indeks ≥ 100</div>
+          </div>
+
+          <div class="eis-card p-3.5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[12px] font-semibold" style="color:var(--p-text-2)">Isian Verif</span>
+              <span class="w-6 h-6 rounded-lg flex items-center justify-center" style="background:var(--p-surface-2);color:var(--p-text-2)">
+                ${icons.file}
+              </span>
+            </div>
+            <div class="text-[24px] font-extrabold tabular leading-tight" style="color:var(--p-text)">
+              14<span class="text-[14px] font-semibold" style="color:var(--p-text-3)">/21</span>
+            </div>
+            <div class="text-[12px] mt-1" style="color:var(--p-text-2)">Bulan September</div>
+          </div>
+
+          <div class="eis-card p-3.5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[12px] font-semibold" style="color:var(--p-text-2)">Arahan Kakanwil</span>
+              <span class="w-6 h-6 rounded-lg flex items-center justify-center" style="background:var(--p-surface-2);color:var(--p-text-2)">
+                ${icons.calendar}
+              </span>
+            </div>
+            <div class="text-[24px] font-extrabold tabular leading-tight" style="color:var(--p-text)">
+              23<span class="text-[14px] font-semibold" style="color:var(--p-text-3)">/25</span>
+            </div>
+            <div class="text-[12px] mt-1" style="color:var(--p-text-2)">2 dalam progres</div>
+          </div>
+
+          <div class="eis-card p-3.5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[12px] font-semibold" style="color:var(--p-text-2)">Serapan Pagu</span>
+              <span class="w-6 h-6 rounded-lg flex items-center justify-center" style="background:var(--p-orange-soft);color:var(--p-orange)">
+                ${icons.chart}
+              </span>
+            </div>
+            <div class="text-[24px] font-extrabold tabular leading-tight" style="color:var(--p-orange)">
+              71,4%
+            </div>
+            <div class="text-[12px] tabular mt-1" style="color:var(--p-text-2)">Rp 4,8M / 6,8M</div>
+          </div>
+        </div>
+
+        <!-- Perhatian Khusus Pimpinan -->
+        <div class="flex items-center justify-between px-1 mb-2">
+          <div class="flex items-center gap-2">
+            <h2 class="text-[14px] font-bold" style="color:var(--p-text)">Perhatian Khusus Pimpinan</h2>
+            <span class="badge badge-orange tabular" style="padding:2px 8px">2</span>
+          </div>
+          <button class="text-[12px] font-bold bg-transparent border-0 cursor-pointer" style="color:var(--p-orange)" onclick="navigate('iku')">
+            Lihat semua
+          </button>
+        </div>
+
+        <div class="space-y-2.5">
+          <!-- Item 1 -->
+          <div class="eis-card p-3.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-[12px] font-extrabold px-2 py-1 rounded-lg tabular" style="background:var(--p-surface-2);color:var(--p-text)">1a-N</span>
+                <span class="text-[12px] font-semibold truncate" style="color:var(--p-text-2)">Bidang Kepabeanan &amp; Cukai</span>
+              </div>
+              <span class="badge badge-warn">Proses</span>
+            </div>
+            <h3 class="text-[14px] font-bold mt-2 leading-snug" style="color:var(--p-text)">
+              Sedang diperbaiki validator Kepatuhan Internal
+            </h3>
+            <p class="text-[12px] mt-1 leading-relaxed" style="color:var(--p-text-2)">
+              Parameter fasilitas sedang dimutakhirkan; angka terverifikasi bulan lalu tetap dipakai pada rekap.
+            </p>
+            <div class="flex items-center justify-between mt-3 pt-2.5" style="border-top:1px solid var(--p-divider)">
+              <span class="text-[12px] font-semibold tabular" style="color:var(--p-warn-fg)">Batas 26 Sep 2026</span>
+              <button class="text-[12px] font-bold inline-flex items-center gap-1 bg-transparent border-0 cursor-pointer" style="color:var(--p-orange)" onclick="openDetail('1a-N')">
+                Rincian IKU ${icons.arrowRight}
+              </button>
+            </div>
+          </div>
+
+          <!-- Item 2 (no title clipping!) -->
+          <div class="eis-card p-3.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-[12px] font-extrabold px-2 py-1 rounded-lg tabular" style="background:var(--p-surface-2);color:var(--p-text)">2a-N</span>
+                <span class="text-[12px] font-semibold truncate" style="color:var(--p-text-2)">Bidang Fasilitas</span>
+              </div>
+              <span class="badge badge-danger">Tertahan</span>
+            </div>
+            <h3 class="text-[14px] font-bold mt-2 leading-snug" style="color:var(--p-text)">
+              Ditarik oleh KI — menunggu verifikasi ulang
+            </h3>
+            <p class="text-[12px] mt-1 leading-relaxed" style="color:var(--p-text-2)">
+              Koreksi anomali selisih kurs faktur bulan berjalan. Baseline Agustus tetap ditampilkan sementara.
+            </p>
+            <div class="flex items-center justify-between mt-3 pt-2.5" style="border-top:1px solid var(--p-divider)">
+              <span class="text-[12px] font-semibold" style="color:var(--p-danger-fg)">Anomali Selisih Kurs</span>
+              <button class="btn-orange" style="padding:7px 12px;font-size:12px;border-radius:10px" onclick="openDetail('2a-N')">
+                Telaah Data
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderIku() {
+      const q = state.ikuQuery.trim().toLowerCase();
+      const filtered = IKU_ITEMS.filter(item => {
+        const matchCat = state.ikuCategory === 'Semua' || item.perspective === state.ikuCategory;
+        const matchQ = !q || item.title.toLowerCase().includes(q) || item.fullCode.toLowerCase().includes(q) || item.perspective.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const categories = [
+        { key: 'Semua', label: 'Semua (21)' },
+        { key: 'Stakeholder', label: 'Stakeholder' },
+        { key: 'Customer', label: 'Customer' },
+        { key: 'Internal Process', label: 'Internal Process' }
+      ];
+
+      return `
+        <!-- Search bar inspired by Dark Mode Track input + Orange Base CTA -->
+        <div class="eis-card p-1.5 flex items-center gap-2 mb-3">
+          <span class="pl-2.5" style="color:var(--p-text-3)">${icons.search}</span>
+          <input
+            type="text"
+            value="${state.ikuQuery.replace(/"/g, '&quot;')}"
+            oninput="updateIkuQuery(this.value)"
+            placeholder="Cari kode atau nama IKU..."
+            class="flex-1 min-w-0 bg-transparent border-0 outline-none text-[13px]"
+            style="color:var(--p-text)"
+          />
+          <button class="btn-orange" style="padding:8px 14px;border-radius:12px;font-size:12px" onclick="triggerToast('Menampilkan ${filtered.length} IKU sesuai filter')">
+            Cari
+          </button>
+        </div>
+
+        <!-- Clean Filter Chips -->
+        <div class="chip-strip mb-3.5">
+          ${categories.map(c => `
+            <button class="chip-item ${state.ikuCategory === c.key ? 'active' : ''}" onclick="setIkuCategory('${c.key}')">
+              ${c.label}
+            </button>
+          `).join('')}
+        </div>
+
+        <!-- Unified NKO Summary Card (Consistent 119,22) -->
+        <div class="eis-card p-4 mb-3.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-[12px] font-bold uppercase tracking-wider" style="color:var(--p-orange)">
+                Capaian NKO Kanwil DJBC
+              </div>
+              <div class="flex items-baseline gap-2.5 mt-1.5">
+                <span class="text-[30px] font-extrabold tabular leading-none" style="color:var(--p-text)">119,22</span>
+                <span class="badge badge-success tabular">↑ +3,8% YoY</span>
+              </div>
+            </div>
+            <span class="badge badge-orange">Tercapai Optimal</span>
+          </div>
+
+          <!-- Segmented status bar -->
+          <div class="flex h-2.5 rounded-full overflow-hidden gap-0.5 mt-3.5">
+            <div style="width:71%;background:var(--p-orange)"></div>
+            <div style="width:14%;background:#F59E0B"></div>
+            <div style="width:10%;background:#EF4444"></div>
+            <div style="width:5%;background:var(--p-border)"></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-y-1.5 gap-x-3 mt-3 text-[12px]" style="color:var(--p-text-2)">
+            <div class="flex items-center gap-1.5"><span style="width:7px;height:7px;border-radius:999px;background:var(--p-orange)"></span>15 Terverifikasi</div>
+            <div class="flex items-center gap-1.5"><span style="width:7px;height:7px;border-radius:999px;background:#F59E0B"></span>3 Perbaikan KI</div>
+            <div class="flex items-center gap-1.5"><span style="width:7px;height:7px;border-radius:999px;background:#EF4444"></span>2 Dikoreksi</div>
+            <div class="flex items-center gap-1.5"><span style="width:7px;height:7px;border-radius:999px;background:var(--p-text-3)"></span>1 Draft</div>
+          </div>
+        </div>
+
+        <!-- IKU List: Stacked Header layout so titles NEVER clip -->
+        <div class="flex items-center justify-between px-1 mb-2 text-[12px]" style="color:var(--p-text-2)">
+          <span>Menampilkan <strong style="color:var(--p-text)">${filtered.length}</strong> IKU prioritas</span>
+          <span>Q3 · Target 100%</span>
+        </div>
+
+        <div class="space-y-2.5">
+          ${filtered.length === 0 ? `
+            <div class="eis-card p-6 text-center">
+              <div class="text-[14px] font-bold" style="color:var(--p-text)">IKU tidak ditemukan</div>
+              <p class="text-[12px] mt-1" style="color:var(--p-text-2)">Ubah kata kunci pencarian atau pilih kategori Semua.</p>
+            </div>
+          ` : filtered.map(item => `
+            <div class="eis-card p-3.5 cursor-pointer" onclick="openDetail('${item.fullCode}')">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-[12px] font-extrabold px-2 py-1 rounded-lg tabular" style="background:var(--p-surface-2);color:var(--p-text)">${item.code}</span>
+                  <span class="badge ${item.badgeClass}">${item.status}</span>
+                </div>
+                <div class="text-right flex-shrink-0">
+                  <div class="text-[20px] font-extrabold tabular leading-none" style="color:var(--p-text)">${item.score}</div>
+                  <div class="text-[12px] mt-0.5 tabular" style="color:var(--p-text-3)">${item.period}</div>
+                </div>
+              </div>
+
+              <div class="text-[14px] font-bold mt-2 leading-snug" style="color:var(--p-text)">
+                ${item.title}
+              </div>
+
+              <div class="flex items-center justify-between mt-2.5 pt-2 text-[12px]" style="border-top:1px solid var(--p-divider);color:var(--p-text-2)">
+                <span>${item.fullCode} · ${item.perspective}</span>
+                <span class="font-bold inline-flex items-center gap-1" style="color:var(--p-orange)">
+                  Audit Log ${icons.arrowRight}
+                </span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderAgenda() {
+      const scopes = ['Pekan Ini', '30 Nov (Hari H)', 'Desember 2026', 'Arsip'];
+      const subTabs = [
+        { key: 'Agenda Pekan Ini', label: 'Agenda Pekan Ini' },
+        { key: 'Arahan (2)', label: 'Arahan (2)' },
+        { key: 'Catatan Rapat', label: 'Catatan Rapat' }
+      ];
+
+      let subContent = '';
+      if (state.agendaSubTab === 'Agenda Pekan Ini') {
+        subContent = `
+          <div class="space-y-2.5">
+            ${AGENDA_LIST.map(a => `
+              <div class="eis-card p-3.5 flex gap-3 items-start">
+                <div class="w-12 rounded-xl py-2 text-center flex-shrink-0" style="background:${a.isToday ? 'var(--p-orange-soft)' : 'var(--p-surface-2)'};border:1px solid ${a.isToday ? 'rgba(242,92,25,0.28)' : 'var(--p-border)'}">
+                  <div class="text-[12px] font-bold" style="color:${a.isToday ? 'var(--p-orange)' : 'var(--p-text-3)'}">${a.isToday ? 'HARI INI' : a.dow}</div>
+                  <div class="text-[18px] font-extrabold tabular leading-tight" style="color:${a.isToday ? 'var(--p-orange)' : 'var(--p-text)'}">${a.day}</div>
+                  <div class="text-[12px] font-semibold" style="color:var(--p-text-2)">${a.mon}</div>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[12px] font-semibold" style="color:var(--p-orange)">${a.tag}</span>
+                    <span class="text-[12px] font-semibold tabular" style="color:var(--p-text-2)">${a.time}</span>
+                  </div>
+                  <h3 class="text-[14px] font-bold mt-1 leading-snug" style="color:var(--p-text)">${a.title}</h3>
+                  <div class="mt-2 space-y-1 text-[12px]" style="color:var(--p-text-2)">
+                    <div class="flex items-center gap-1.5 truncate">${icons.pin} <span class="truncate">${a.place}</span></div>
+                    <div class="flex items-center gap-1.5 truncate">${icons.users} <span class="truncate">${a.people}</span></div>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (state.agendaSubTab === 'Arahan (2)') {
+        subContent = `
+          <div class="space-y-2.5">
+            <div class="eis-card p-3.5">
+              <div class="flex items-center justify-between">
+                <span class="badge badge-warn">Tindak Lanjut</span>
+                <span class="text-[12px] tabular" style="color:var(--p-text-3)">Tenggat: 29 Nov</span>
+              </div>
+              <h3 class="text-[14px] font-bold mt-2" style="color:var(--p-text)">Finalisasi rekonsiliasi piutang &amp; selisih kurs</h3>
+              <p class="text-[12px] mt-1" style="color:var(--p-text-2)">PIC: Bidang Kepabeanan &amp; Cukai · Lampiran berita acara wajib siap sebelum Rapat DKRO.</p>
+            </div>
+            <div class="eis-card p-3.5">
+              <div class="flex items-center justify-between">
+                <span class="badge badge-success">On Track</span>
+                <span class="text-[12px] tabular" style="color:var(--p-text-3)">Tenggat: 02 Des</span>
+              </div>
+              <h3 class="text-[14px] font-bold mt-2" style="color:var(--p-text)">Akselerasi serapan belanja modal triwulan IV</h3>
+              <p class="text-[12px] mt-1" style="color:var(--p-text-2)">PIC: Bagian Umum · Target serapan minimum 85% per pertengahan Desember.</p>
+            </div>
+          </div>
+        `;
+      } else {
+        subContent = `
+          <div class="eis-card p-4">
+            <div class="text-[12px] font-bold" style="color:var(--p-orange)">RISALAH TERAKHIR · 20 NOV 2026</div>
+            <h3 class="text-[14px] font-bold mt-1" style="color:var(--p-text)">Pra-Evaluasi Capaian Kinerja Q3</h3>
+            <p class="text-[12px] mt-1.5 leading-relaxed" style="color:var(--p-text-2)">
+              1. Seluruh 21 IKU menjaga indeks ≥ 100 hingga September.<br/>
+              2. Dua IKU bertanda perbaikan KI wajib tuntas sebelum pleno DKRO 30 November.
+            </p>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="text-[12px] mb-2.5 px-1" style="color:var(--p-text-2)">
+          Pekan Ke-4 · 27 Nov – 01 Des 2026
+        </div>
+
+        <div class="chip-strip mb-3.5">
+          ${scopes.map(s => `
+            <button class="chip-item ${state.agendaScope === s ? 'active' : ''}" onclick="setAgendaScope('${s}')">${s}</button>
+          `).join('')}
+        </div>
+
+        <!-- Hero DKRO Card (Not duplicated in the list below!) -->
+        <div class="eis-card p-4 mb-3.5" style="background:var(--p-hero-bg);border-color:var(--p-hero-border)">
+          <div class="flex items-center justify-between gap-2">
+            <span class="badge badge-orange">Agenda Utama Triwulanan</span>
+            <span class="text-[12px] font-bold tabular" style="color:var(--p-text-2)">H-3 Pleno</span>
+          </div>
+
+          <h2 class="text-[17px] font-extrabold mt-2.5 leading-snug" style="color:var(--p-text)">
+            Rapat DKRO (Dialog Kinerja &amp; Risiko Organisasi)
+          </h2>
+
+          <div class="mt-3 space-y-1.5 text-[12px]" style="color:var(--p-text-2)">
+            <div class="flex items-center gap-2">${icons.calendar} <span>Senin, 30 November 2026</span></div>
+            <div class="flex items-center gap-2 tabular">${icons.clock} <span>09.00 – 11.30 WIB (Tepat Waktu)</span></div>
+            <div class="flex items-center gap-2">${icons.pin} <span>Ruang Rapat Besar Lt. 3 · Kanwil DJBC Jakarta</span></div>
+            <div class="flex items-center gap-2">${icons.users} <span>Kepala Kanwil, Pejabat Eselon III &amp; Kepala Satker</span></div>
+          </div>
+
+          <div class="flex items-center gap-2 mt-4">
+            <button class="btn-orange flex-1" onclick="triggerToast('Mengunduh Bahan_DKRO_Q3_2026.pptx (4,2 MB)')">
+              ${icons.download}
+              <span>Unduh Bahan DKRO (.pptx)</span>
+            </button>
+            <button
+              class="btn-secondary"
+              style="width:42px;height:42px;padding:0;${state.reminderActive ? 'border-color:var(--p-orange);color:var(--p-orange)' : ''}"
+              onclick="toggleReminder()"
+              title="Aktifkan Pengingat"
+            >
+              ${icons.bell}
+            </button>
+          </div>
+        </div>
+
+        <!-- Segmented Tabs -->
+        <div class="p-1 rounded-2xl flex items-center gap-1 mb-3" style="background:var(--p-surface-2);border:1px solid var(--p-border)">
+          ${subTabs.map(t => {
+            const active = state.agendaSubTab === t.key;
+            return `
+              <button
+                class="flex-1 py-2 px-2 rounded-xl text-[12px] font-bold border-0 cursor-pointer transition-all"
+                style="background:${active ? 'var(--p-surface)' : 'transparent'};color:${active ? 'var(--p-orange)' : 'var(--p-text-2)'};box-shadow:${active ? 'var(--p-shadow)' : 'none'}"
+                onclick="setAgendaSubTab('${t.key}')"
+              >
+                ${t.label}
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        ${subContent}
+      `;
+    }
+
+    function renderDetail() {
+      const current = IKU_ITEMS.find(x => x.fullCode === state.selectedIkuCode) || IKU_ITEMS[5];
+      const statusText = state.validated
+        ? 'Disetujui Kasi'
+        : state.returnedToPic
+          ? 'Dikembalikan ke PIC'
+          : current.status;
+      const statusBadge = state.validated
+        ? 'badge-success'
+        : state.returnedToPic
+          ? 'badge-danger'
+          : current.badgeClass;
+
+      return `
+        <!-- Clean non-overlapping breadcrumb -->
+        <div class="flex items-center justify-between gap-2 px-1 mb-3">
+          <span class="text-[12px] font-bold truncate" style="color:var(--p-text-2)">
+            ${current.fullCode} · ${current.unit}
+          </span>
+          <span class="badge ${statusBadge}">${statusText}</span>
+        </div>
+
+        <!-- Title + Benchmark flattened into 1 clean card with hairline divider -->
+        <div class="eis-card p-4 mb-3.5">
+          <h2 class="text-[16px] font-extrabold leading-snug" style="color:var(--p-text)">
+            ${current.title}
+          </h2>
+          <div class="text-[12px] mt-1.5" style="color:var(--p-text-2)">
+            Periode Evaluasi: <strong style="color:var(--p-text)">September 2026</strong> · Formula IKU-BC-09
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 mt-4 pt-3.5 text-center" style="border-top:1px solid var(--p-divider)">
+            <div>
+              <div class="text-[12px]" style="color:var(--p-text-2)">Target Sep</div>
+              <div class="text-[20px] font-extrabold tabular mt-0.5" style="color:var(--p-text)">75%</div>
+              <div class="text-[12px]" style="color:var(--p-text-3)">Bulanan</div>
+            </div>
+            <div style="border-left:1px solid var(--p-divider);border-right:1px solid var(--p-divider)">
+              <div class="text-[12px]" style="color:var(--p-text-2)">Target Thn</div>
+              <div class="text-[20px] font-extrabold tabular mt-0.5" style="color:var(--p-text)">75%</div>
+              <div class="text-[12px]" style="color:var(--p-text-3)">RKT 2026</div>
+            </div>
+            <div>
+              <div class="text-[12px]" style="color:var(--p-text-2)">Realisasi Agu</div>
+              <div class="text-[20px] font-extrabold tabular mt-0.5" style="color:var(--p-orange)">96,54</div>
+              <div class="text-[12px] font-semibold tabular" style="color:var(--p-success-fg)">+21,54%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Realisasi & Penjelasan PIC (Flattened, natural copy) -->
+        <div class="eis-card p-4 mb-3.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-[12px] font-bold uppercase tracking-wider" style="color:var(--p-orange)">
+                Nilai Capaian PIC
+              </div>
+              <div class="text-[32px] font-extrabold tabular leading-tight mt-1" style="color:var(--p-text)">
+                96,59%
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="badge badge-success">Polaritas Positif</span>
+              <div class="text-[12px] font-semibold tabular mt-1.5" style="color:var(--p-success-fg)">
+                Deviansi +21,59%
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 pt-3" style="border-top:1px solid var(--p-divider)">
+            <div class="text-[12px] font-bold mb-1" style="color:var(--p-text)">Penjelasan Capaian PIC</div>
+            <p class="text-[12px] leading-relaxed" style="color:var(--p-text-2)">
+              Penyelesaian piutang September melampaui target 75% berkat pelunasan 4 berkas SPKTNP besar serta verifikasi billing aktif pada KPPBC Priok dan Halim.
+            </p>
+          </div>
+
+          <div class="mt-3 pt-3 flex items-center justify-between gap-2" style="border-top:1px solid var(--p-divider)">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style="background:var(--p-orange-soft);color:var(--p-orange)">
+                ${icons.file}
+              </span>
+              <div class="min-w-0">
+                <div class="text-[12px] font-bold truncate" style="color:var(--p-text)">BA_Rekon_Piutang_Sep2026.pdf</div>
+                <div class="text-[12px]" style="color:var(--p-text-3)">2,4 MB · Terverifikasi KI</div>
+              </div>
+            </div>
+            <button class="btn-secondary" style="padding:7px 12px;font-size:12px;border-radius:10px" onclick="triggerToast('Membuka BA_Rekon_Piutang_Sep2026.pdf')">
+              Lihat
+            </button>
+          </div>
+        </div>
+
+        <!-- Catatan Telaah -->
+        <div class="eis-card p-4 mb-3.5">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <h3 class="text-[13px] font-bold" style="color:var(--p-text)">Catatan Telaah &amp; Koreksi</h3>
+            <span class="text-[12px] font-semibold" style="color:var(--p-danger-fg)">Wajib jika ditolak</span>
+          </div>
+          <textarea
+            rows="2"
+            oninput="state.reviewNote = this.value"
+            placeholder="Contoh: lampirkan rekap bukti setor SPKTNP..."
+            class="w-full rounded-xl p-2.5 text-[12px] outline-none resize-none"
+            style="background:var(--p-surface-2);border:1px solid var(--p-border);color:var(--p-text)"
+          >${state.reviewNote}</textarea>
+        </div>
+
+        <!-- Audit Trail (Clean 3-step timeline) -->
+        <div class="eis-card p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-[13px] font-bold" style="color:var(--p-text)">Jejak Audit Validasi</h3>
+            <span class="text-[12px]" style="color:var(--p-text-3)">3 Tahap</span>
+          </div>
+
+          <div class="space-y-3 text-[12px]">
+            <div class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style="background:var(--p-success-bg);color:var(--p-success-fg)">✓</span>
+              <div class="flex-1 min-w-0">
+                <div class="flex justify-between gap-2">
+                  <strong style="color:var(--p-text)">Mengajukan Capaian</strong>
+                  <span class="tabular" style="color:var(--p-text-3)">20 Nov · 09:10</span>
+                </div>
+                <div style="color:var(--p-text-2)">R. Wicaksono (PIC) · Nilai 96,59%</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style="background:var(--p-success-bg);color:var(--p-success-fg)">✓</span>
+              <div class="flex-1 min-w-0">
+                <div class="flex justify-between gap-2">
+                  <strong style="color:var(--p-text)">Verifikasi Dokumen</strong>
+                  <span class="tabular" style="color:var(--p-text-3)">22 Nov · 10:30</span>
+                </div>
+                <div style="color:var(--p-text-2)">S. Handayani (Validator KI) · Dokumen &amp; subunsur sesuai</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style="background:var(--p-orange);color:#FFF">●</span>
+              <div class="flex-1 min-w-0">
+                <div class="flex justify-between gap-2">
+                  <strong style="color:var(--p-text)">Validasi Eksekutif</strong>
+                  <span class="font-bold" style="color:var(--p-orange)">Saat Ini</span>
+                </div>
+                <div style="color:var(--p-text-2)">Kepala Seksi Kepabeanan &amp; Cukai · Menunggu persetujuan</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBottomBar() {
+      if (state.screen === 'detail') {
+        return `
+          <div class="detail-sticky-bar">
+            <button class="btn-secondary flex-1" onclick="returnToPic()">
+              Kembalikan ke PIC
+            </button>
+            <button class="btn-orange flex-1" onclick="approveIku()">
+              ${icons.check}
+              <span>Validasi &amp; Setujui</span>
+            </button>
+          </div>
+        `;
+      }
+
+      const tabs = [
+        { key: 'beranda', label: 'Beranda', icon: icons.home },
+        { key: 'iku', label: 'IKU', icon: icons.chart },
+        { key: 'satker', label: 'Satker', icon: icons.building },
+        { key: 'agenda', label: 'Agenda', icon: icons.calendar },
+        { key: 'profil', label: 'Profil', icon: icons.user }
+      ];
+
+      return `
+        <div class="floating-dock-wrap">
+          <nav class="floating-dock" aria-label="Navigasi utama">
+            ${tabs.map(t => {
+              const active = state.screen === t.key;
+              return `
+                <button
+                  class="dock-tab ${active ? 'active' : ''}"
+                  onclick="onDockTap('${t.key}')"
+                  title="${t.label}"
+                >
+                  ${t.icon}
+                  <span class="dock-label">${t.label}</span>
+                </button>
+              `;
+            }).join('')}
+          </nav>
+        </div>
+      `;
+    }
+
+    function renderPhone(theme) {
+      const body = renderScreenBody(theme);
+
+      const labelText = theme === 'light' ? 'LIGHT MODE' : 'DARK MODE (BASE BUTTON ORANGE)';
+      return `
+        <div class="flex flex-col items-center gap-2.5">
+          <div class="text-[12px] font-bold tracking-wider uppercase text-[var(--muted-foreground)]">
+            ${labelText}
+          </div>
+          <div class="eis-phone" data-theme="${theme}">
+            <div class="eis-statusbar">
+              <span class="tabular">09:41</span>
+              <div class="eis-island"></div>
+              <span class="tabular">5G · 94%</span>
+            </div>
+            ${renderTopBarX(theme)}
+            <div class="eis-scroll" style="${scrollPadding()}">${body}</div>
+            ${renderBottomBarX()}
+            <div class="toast-pill" data-toast></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStage() {
+      const stage = document.getElementById('phones-stage');
+      if (state.viewMode === 'both') {
+        stage.innerHTML = renderPhone('light') + renderPhone('dark');
+      } else {
+        stage.innerHTML = renderPhone(state.viewMode);
+      }
+      renderToolbar();
+      syncToolbarState();
+    }
+
+    function syncToolbarState() {
+      document.querySelectorAll('[data-view]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-view') === state.viewMode);
+      });
+      document.querySelectorAll('[data-screen-btn]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-screen-btn') === state.screen);
+      });
+    }
+
+    // ============================================================
+    // ACTIONS
+    // ============================================================
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      renderStage();
+    }
+
+    function navigate(screen) {
+      state.screen = screen;
+      renderStage();
+    }
+
+    function onDockTap(key) {
+      goTab(key);
+    }
+
+    function togglePhoneTheme(clickedTheme) {
+      if (state.viewMode === 'both') {
+        state.viewMode = clickedTheme === 'light' ? 'dark' : 'light';
+      } else {
+        state.viewMode = state.viewMode === 'light' ? 'dark' : 'light';
+      }
+      renderStage();
+    }
+
+    function selectMonth(m) {
+      state.selectedMonth = m;
+      renderStage();
+    }
+
+    function updateIkuQuery(val) {
+      state.ikuQuery = val;
+      const scrollPositions = Array.from(document.querySelectorAll('.eis-scroll')).map(el => el.scrollTop);
+      renderStage();
+      // restore focus & cursor to search input seamlessly
+      const inputs = document.querySelectorAll('.eis-phone input[type="text"]');
+      if (inputs.length > 0) {
+        inputs[0].focus();
+        inputs[0].setSelectionRange(val.length, val.length);
+      }
+      document.querySelectorAll('.eis-scroll').forEach((el, idx) => {
+        if (scrollPositions[idx]) el.scrollTop = scrollPositions[idx];
+      });
+    }
+
+    function setIkuCategory(cat) {
+      state.ikuCategory = cat;
+      renderStage();
+    }
+
+    function setAgendaScope(scope) {
+      state.agendaScope = scope;
+      renderStage();
+      triggerToast(`Filter agenda: ${scope}`);
+    }
+
+    function setAgendaSubTab(tab) {
+      state.agendaSubTab = tab;
+      renderStage();
+    }
+
+    function toggleReminder() {
+      state.reminderActive = !state.reminderActive;
+      renderStage();
+      triggerToast(state.reminderActive ? 'Pengingat DKRO diaktifkan (H-1 & 08:00)' : 'Pengingat DKRO dimatikan');
+    }
+
+    function openDetail(fullCode) {
+      state.selectedIkuCode = fullCode;
+      state.validated = false;
+      state.returnedToPic = false;
+      navigate('detail');
+    }
+
+    function approveIku() {
+      state.validated = true;
+      state.returnedToPic = false;
+      renderStage();
+      triggerToast('IKU disetujui & masuk buku kinerja Q3');
+    }
+
+    function returnToPic() {
+      if (!state.reviewNote.trim()) {
+        triggerToast('Isi Catatan Telaah sebelum mengembalikan ke PIC');
+        return;
+      }
+      state.returnedToPic = true;
+      state.validated = false;
+      renderStage();
+      triggerToast('Dikembalikan ke PIC dengan catatan telaah');
+    }
+
+    let toastTimer = null;
+    function triggerToast(message) {
+      document.querySelectorAll('[data-toast]').forEach(el => {
+        el.textContent = message;
+        el.classList.add('show');
+      });
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        document.querySelectorAll('[data-toast]').forEach(el => el.classList.remove('show'));
+      }, 2400);
+    }
+
+    // ============================================================
+    // MODUL GABUNGAN DARI PROTOTIPE v2
+    // Login, 2FA, Satker (bidang & bagian), Detail IKU EIS, Profil,
+    // dan Portal Kinerja (PIC, Kepala Seksi, Validator KI).
+    // Seluruh visual memakai token & komponen redesign di atas.
+    // ============================================================
+    const PORTAL_IKU = [{"k": "1a-N", "n": "Persentase keberhasilan pemberian fasilitas kepabeanan", "ss": "SS-1", "p": "S", "u": "fasilitas", "ty": "81", "t": [52.0, 52.0, 52.0, 62.0, 62.0, 62.0, 72.0, 72.0, 72.0], "r": [77.57, 77.57, 77.57, 77.53, 77.53, 88.67, 88.67, 88.67, 100.54], "iSep": 120.0, "iAgu": 120.0, "pj": "Realisasi s.d. September 100,54 terhadap target 72; indeks 120."}, {"k": "2a-N", "n": "Persentase Efektivitas Asistensi UMKM Berorientasi Ekspor", "ss": "SS-2", "p": "S", "u": "fasilitas", "ty": "83", "t": [7.0, 7.0, 7.0, 32.0, 32.0, 32.0, 42.0, 42.0, 42.0], "r": [49.3, 49.3, 49.3, 49.3, 49.3, 79.54, 79.54, 79.54, 110.7], "iSep": 120.0, "iAgu": 120.0, "pj": "Realisasi s.d. September 110,7 terhadap target 42; indeks 120."}, {"k": "3a-N", "n": "Persentase realisasi penerimaan kepabeanan dan cukai", "ss": "SS-3", "p": "S", "u": "pkc", "ty": "100", "t": [6.54, 14.99, 21.85, 28.77, 36.27, 43.87, 52.52, 61.13, 70.3], "r": [6.76, 14.71, 21.51, 30.86, 39.64, 48.71, 60.83, 70.7, 81.24], "iSep": 115.56, "iAgu": 115.66, "pj": "Realisasi s.d. September 81,24 terhadap target 70,3; indeks 115,56."}, {"k": "4a-CP", "n": "Tingkat efektivitas pengawasan dan penegakan hukum kepabeanan dan cukai", "ss": "SS-4", "p": "S", "u": "p2", "ty": "82,83", "t": [44.83, 44.83, 44.83, 57.17, 57.17, 57.17, 71.17, 71.17, 71.17], "r": [57.19, 67.28, 70.49, 69.54, 77.06, 88.32, 92.21, 93.9, 95.72], "iSep": 120.0, "iAgu": 120.0, "pj": "Realisasi s.d. September 95,72 terhadap target 71,17; indeks 120."}, {"k": "5a-N", "n": "Indeks kepuasan pengguna jasa", "ss": "SS-5", "p": "C", "u": "fasilitas", "ty": "3,2", "t": [3.2, 3.2, 3.2, 3.2, 3.2, 3.2, 3.2, 3.2, 3.2], "r": [3.85, 3.85, 3.85, 3.85, 3.85, 3.89, 3.89, 3.89, 3.9], "iSep": 120.0, "iAgu": 120.0, "pj": "Realisasi s.d. September 3,9 terhadap target 3,2; indeks 120."}, {"k": "6a-N", "n": "Persentase penyelesaian piutang bea dan cukai", "ss": "SS-6", "p": "C", "u": "pkc", "ty": "75", "t": [75.0, 75.0, 75.0, 75.0, 75.0, 75.0, 75.0, 75.0, 75.0], "r": [77.12, 96.47, 95.63, 95.71, 96.4, 96.46, 96.6, 96.54, 96.59], "iSep": 120.0, "iAgu": 120.0, "pj": "Realisasi s.d. September 96,59 terhadap target 75; indeks 120."}, {"k": "6b-CP", "n": "Persentase kepatuhan atas peraturan kepabeanan dan cukai", "ss": "SS-6", "p": "C", "u": "fasilitas", "ty": "85", "t": [85.0, 85.0, 85.0, 85.0, 85.0, 85.0, 85.0, 85.0, 85.0], "r": [99.98, 99.98, 99.98, 99.98, 99.98, 94.26, 94.26, 94.26, 95.76], "iSep": 112.66, "iAgu": 110.89, "pj": "Realisasi s.d. September 95,76 terhadap target 85; indeks 112,66."}, {"k": "7a-N", "n": "Persentase kualitas perencanaan satuan kerja dan penyelesaian program kerja tahunan", "ss": "SS-7", "p": "IP", "u": "ki", "ty": "83", "t": [10.0, 10.0, 10.0, 30.0, 30.0, 30.0, 60.0, 60.0, 60.0], "r": [null, 15.0, 15.0, 31.0, 31.0, 68.48, 76.09, 80.43, 84.78], "iSep": 120.0, "iAgu": 120.0, "pj": "Realisasi s.d. September 84,78 terhadap target 60; indeks 120."}, {"k": "7b-N", "n": "Indeks penyelesaian kajian di bidang kepabeanan dan cukai", "ss": "SS-7", "p": "IP", "u": "pkc", "ty": "3", "t": [0.5, 0.5, 0.5, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0], "r": [0.85, 0.85, 0.85, 0.85, 0.85, 1.1, 1.1, 1.1, 2.2], "iSep": 110.0, "iAgu": 55.0, "pj": "Realisasi s.d. September 2,2 terhadap target 2; indeks 110."}, {"k": "8a-N", "n": "Indeks Efektivitas Komunikasi dan Edukasi", "ss": "SS-8", "p": "IP", "u": "fasilitas", "ty": "78", "t": [78.0, 78.0, 78.0, 78.0, 78.0, 78.0, 78.0, 78.0, 78.0], "r": [100.0, 100.0, 100.0, 100.0, 93.81, 95.61, 95.61, 96.81, 96.82], "iSep": 120.0, "iAgu": 120.0, "pj": "Realisasi s.d. September 96,82 terhadap target 78; indeks 120."}, {"k": "8b-N", "n": "Persentase kualitas pelayanan kepabeanan dan cukai", "ss": "SS-8", "p": "IP", "u": "fasilitas", "ty": "83,5", "t": [83.5, 83.5, 83.5, 83.5, 83.5, 83.5, 83.5, 83.5, 83.5], "r": [89.06, 87.96, 88.61, 87.13, 86.45, 104.45, 103.65, 103.53, 104.1], "iSep": 120.0, "iAgu": 120.0, "pj": "Realisasi s.d. September 104,1 terhadap target 83,5; indeks 120."}, {"k": "9a-N", "n": "Persentase efektivitas kegiatan patroli dan operasi kepabeanan dan cukai", "ss": "SS-9", "p": "IP", "u": "p2", "ty": "85", "t": [35.0, 35.0, 35.0, 60.0, 60.0, 60.0, 70.0, 70.0, 70.0], "r": [78.6, 84.98, 86.48, 87.34, 92.14, 92.72, 93.98, 96.59, 96.81], "iSep": 120.0, "iAgu": 120.0, "pj": "Sampai dengan 30 September 2026 telah dilaksanakan 651 Patroli & 425 Operasi Kepabeanan & Cukai Pada bulan September 2026 telah dilaksanakan 90 Patroli & 44 Operasi"}, {"k": "9b-N", "n": "Persentase efektivitas patroli laut", "ss": "SS-9", "p": "IP", "u": "p2", "ty": "78", "t": [13.0, 13.0, 13.0, 33.0, 33.0, 33.0, 63.0, 63.0, 63.0], "r": [null, 42.0, 60.0, 78.0, 90.0, 90.0, 90.0, 90.0, 90.0], "iSep": 120.0, "iAgu": 120.0, "pj": "Patla pada 2 – 6 Februari 2026 menghasilkan 3 SBP dengan 1 BA Tegah Patla pada 16 – 19 Maret 2026 menghasilkan 11 SBP dengan 11 BA Tegah Patla pada 30 Maret – 1 April 2026 menghasilkan 3 SBP dengan 3 BA tegah Patla pada 9 – 16 April 2026 menghasilkan 16 SBP dengan 16 BA Tegah Patla pada 4 – 17 Mei 2026 menghasilkan 4 SBP dengan 2 BA Tegah"}, {"k": "10a-N", "n": "Persentase tindak lanjut rekomendasi Aparat Pengawas Fungsional", "ss": "SS-10", "p": "IP", "u": "ki", "ty": "81", "t": [12.0, 12.0, 12.0, 32.0, 32.0, 32.0, 62.0, 62.0, 62.0], "r": [70.0, 70.0, 70.0, 70.0, 70.0, 79.14, 67.16, 83.53, 91.53], "iSep": 120.0, "iAgu": 120.0, "pj": "Realisasi s.d. September 91,53 terhadap target 62; indeks 120."}, {"k": "10b-N", "n": "Persentase monitoring dan evaluasi kepatuhan internal", "ss": "SS-10", "p": "IP", "u": "ki", "ty": "81,5", "t": [21.0, 21.0, 21.0, 41.0, 41.0, 41.0, 61.0, 61.0, 61.0], "r": [85.71, 88.89, 88.89, 69.23, 61.29, 80.0, 61.98, 65.76, 98.63], "iSep": 120.0, "iAgu": 107.8, "pj": "Realisasi s.d. September 98,63 terhadap target 61; indeks 120."}, {"k": "11a-N", "n": "Persentase Peningkatan Kompetensi Pegawai", "ss": "SS-11", "p": "LG", "u": "umum", "ty": "83", "t": [83.0, 83.0, 83.0, 83.0, 83.0, 83.0, 83.0, 83.0, 83.0], "r": [90.8, 92.28, 94.3, 95.4, 98.37, 98.64, 98.64, 98.69, 98.37], "iSep": 118.52, "iAgu": 118.9, "pj": "Realisasi s.d. September 98,37 terhadap target 83; indeks 118,52."}, {"k": "11b-N", "n": "Persentase Efektivitas Manajemen Organisasi", "ss": "SS-11", "p": "LG", "u": "ki", "ty": "81,5", "t": [23.0, 23.0, 23.0, 38.0, 38.0, 38.0, 56.0, 56.0, 56.0], "r": [40.0, 43.47, 38.94, 46.84, 50.94, 55.7, 83.08, 90.66, 91.72], "iSep": 120.0, "iAgu": 120.0, "pj": "Realisasi s.d. September 91,72 terhadap target 56; indeks 120."}, {"k": "12a-N", "n": "Indeks Kualitas Kinerja Anggaran", "ss": "SS-12", "p": "LG", "u": "umum", "ty": "100", "t": [100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0], "r": [120.0, 110.17, 120.0, 115.33, 120.0, 120.0, 120.0, 120.0, 120.0], "iSep": 120.0, "iAgu": 120.0, "pj": "-"}, {"k": "4a-CP1", "n": "Persentase Efektivitas Penyidikan Tindak Pidana di Bidang Kepabeanan, Cukai, dan/atau TPPU", "ss": "SS-4", "p": "S", "u": "p2", "ty": "76", "t": [36.0, 36.0, 36.0, 51.0, 51.0, 51.0, 66.0, 66.0, 66.0], "r": [43.33, 32.5, 45.0, 62.0, 69.0, 72.0, 72.0, 72.0, 75.0], "iSep": 113.64, "iAgu": 109.09, "pj": "2 SPDP 2025 Carry Over telah P21 3 SPDP 2026 telah P21 1 SPDP 2026 dalam proses pemeriksaan"}, {"k": "4a-CP2", "n": "Persentase keberhasilan pengawasan peredaran Barang Kena Cukai Ilegal", "ss": "SS-4", "p": "S", "u": "p2", "ty": "88", "t": [51.0, 51.0, 51.0, 63.0, 63.0, 63.0, 75.0, 75.0, 75.0], "r": [72.65, 77.03, 77.01, 75.07, 86.81, 92.49, 101.24, 101.3, 103.46], "iSep": 120.0, "iAgu": 120.0, "pj": "Sampai dengan 30 September 2026 terdapat 387 Penindakan BKC HT Ilegal Pada bulan September 2026 terdapat 44 Penindakan BKC HT Ilegal"}, {"k": "4a-CP3", "n": "Persentase Efektivitas Audit Kepabeanan dan Cukai", "ss": "SS-4", "p": "S", "u": "audit", "ty": "84,5", "t": [47.5, 47.5, 47.5, 57.5, 57.5, 57.5, 72.5, 72.5, 72.5], "r": [102.5, 91.6, 89.46, 71.55, 75.38, 100.46, 103.38, 108.4, 108.69], "iSep": 120, "iAgu": 120, "pj": "Pada bulan pelaporan September 2026 capaian telah mencapai 108,69% dari target s.d. September 72,5% (indeks 120). Capaian naik dari bulan sebelumnya karena komponen 2 (tagihan yang dilunasi) masih bertambah."}];
+
+    const UNITS = [
+      { k: 'umum', kode: 'UM', n: 'Bagian Umum', pendek: 'Bagian Umum', pim: 'Kepala Bagian Umum' },
+      { k: 'pkc', kode: 'KC', n: 'Bidang Kepabeanan dan Cukai', pendek: 'Kepabeanan dan Cukai', pim: 'Kepala Bidang Kepabeanan dan Cukai' },
+      { k: 'fasilitas', kode: 'FAS', n: 'Bidang Fasilitas Kepabeanan dan Cukai', pendek: 'Fasilitas', pim: 'Kepala Bidang Fasilitas' },
+      { k: 'p2', kode: 'P2', n: 'Bidang Penindakan dan Penyidikan', pendek: 'P2', pim: 'Kepala Bidang P2' },
+      { k: 'ki', kode: 'KI', n: 'Bidang Kepatuhan Internal', pendek: 'Kepatuhan Internal', pim: 'Kepala Bidang KI' },
+      { k: 'audit', kode: 'AUD', n: 'Subbidang Audit', pendek: 'Audit', pim: 'Kepala Subbidang Audit' }
+    ];
+    const UNIT_BY = Object.fromEntries(UNITS.map(u => [u.k, u]));
+    const IKU_BY = Object.fromEntries(PORTAL_IKU.map(o => [o.k, o]));
+    const PERSP = { S: 'Stakeholder', C: 'Customer', IP: 'Internal Process', LG: 'Learning and Growth' };
+    const BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep'];
+
+    const STATUS = {
+      BELUM: { label: 'Belum diisi', badge: 'badge-neutral' },
+      DRAF: { label: 'Draf', badge: 'badge-neutral' },
+      DIAJUKAN: { label: 'Diajukan ke Kasi', badge: 'badge-info' },
+      DIVALIDASI: { label: 'Divalidasi Kasi', badge: 'badge-orange' },
+      TERVERIFIKASI: { label: 'Terverifikasi', badge: 'badge-success' },
+      DIKEMBALIKAN: { label: 'Dikembalikan ke PIC', badge: 'badge-danger' },
+      DITARIK: { label: 'Ditarik KI', badge: 'badge-danger' },
+      DIPERBAIKI: { label: 'Sedang diperbaiki KI', badge: 'badge-warn' }
+    };
+    const STATUS_ORDER = ['DITARIK', 'DIKEMBALIKAN', 'DRAF', 'DIPERBAIKI', 'DIAJUKAN', 'DIVALIDASI', 'TERVERIFIKASI', 'BELUM'];
+
+    const ROLES = {
+      kakanwil: {
+        n: 'Kepala Kanwil', d: 'Dashboard EIS seluruh unit', app: 'EIS', ini: 'KW', home: 'beranda',
+        tabs: [['beranda', 'Beranda', 'home'], ['iku', 'IKU', 'chart'], ['satker', 'Satker', 'building'], ['agenda', 'Agenda', 'calendar'], ['profil', 'Profil', 'user']]
+      },
+      pic: {
+        n: 'PIC / Inputer', d: 'Mengisi realisasi IKU unit', app: 'Portal', ini: 'PI', home: 'pHome',
+        tabs: [['pHome', 'Beranda', 'home'], ['isian', 'Isian', 'edit'], ['log', 'Riwayat', 'history'], ['profil', 'Profil', 'user']]
+      },
+      kasi: {
+        n: 'Kepala Seksi', d: 'Memvalidasi isian PIC', app: 'Portal', ini: 'KS', home: 'pHome',
+        tabs: [['pHome', 'Beranda', 'home'], ['antre', 'Validasi', 'check'], ['log', 'Riwayat', 'history'], ['profil', 'Profil', 'user']]
+      },
+      validator: {
+        n: 'Validator KI', d: 'Verifikasi, koreksi, tarik kembali', app: 'Portal KI', ini: 'VK', home: 'pHome',
+        tabs: [['pHome', 'Beranda', 'home'], ['antre', 'Verifikasi', 'shield'], ['tarik', 'Tarik', 'undo'], ['log', 'Riwayat', 'history'], ['profil', 'Profil', 'user']]
+      }
+    };
+
+    Object.assign(icons, {
+      edit: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
+      history: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>`,
+      undo: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>`,
+      chevronRight: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`,
+      chevronDown: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`,
+      chevronUp: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>`,
+      mail: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-10 6L2 7"/></svg>`,
+      logout: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>`
+    });
+
+    Object.assign(state, {
+      role: 'kakanwil',
+      unit: 'fasilitas',
+      pTab: 'isian',
+      pMode: 'isi',
+      pKey: '2a-N',
+      prevScreen: 'pHome',
+      unitKey: 'pkc',
+      viewKey: '2a-N',
+      viewFrom: 'satker',
+      form: { nilai: '', pj: '', al: '', edit: false },
+      kiUnit: 'all',
+      loginRole: 'kakanwil',
+      loginUnit: 'fasilitas',
+      password: '',
+      otp: ''
+    });
+
+    // ---------- helper angka & teks ----------
+    const num = x => (x === null || x === undefined || x === '' || isNaN(Number(x)))
+      ? '–'
+      : Number(x).toLocaleString('id-ID', { maximumFractionDigits: 2 });
+    const parseNum = x => {
+      const t = String(x ?? '').trim().replace(',', '.');
+      return t === '' || isNaN(Number(t)) ? null : Number(t);
+    };
+    const idStr = v => String(v ?? '').replace('.', ',');
+    const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const ixColor = v => v == null ? 'var(--p-text-3)' : v >= 100 ? 'var(--p-text)' : v >= 80 ? 'var(--p-warn-fg)' : 'var(--p-danger-fg)';
+    const picOf = u => 'PIC ' + UNIT_BY[u].pendek;
+    let histSeq = 0;
+    function nowStamp() {
+      const d = new Date();
+      return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) + ' · ' +
+        d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace(':', '.');
+    }
+
+    // ---------- data isian (simulasi alur PIC → Kasi → Validator KI) ----------
+    const SEED_STATUS = { '2a-N': 'DITARIK', '6a-N': 'DIAJUKAN', '9b-N': 'DIVALIDASI', '10b-N': 'DIVALIDASI', '12a-N': 'DRAF', '4a-CP3': 'DIKEMBALIKAN', '1a-N': 'DIPERBAIKI' };
+    function seedHist(k, st, u) {
+      if (st === 'DRAF') return [];
+      const h = [{ t: '20 Nov · 09.10', ts: 200910, oleh: picOf(u), aksi: 'Mengajukan.', cat: '' }];
+      if (st === 'DIAJUKAN') return h;
+      h.push({ t: '21 Nov · 14.02', ts: 211402, oleh: 'Kepala Seksi ' + UNIT_BY[u].pendek, aksi: 'Memvalidasi.', cat: '' });
+      if (st === 'DITARIK') h.push({ t: '24 Nov · 09.12', ts: 240912, oleh: 'Validator KI', aksi: 'Menarik kembali isian yang sudah divalidasi.', cat: 'Jumlah UMKM pada komponen B belum sesuai rekap ST-344/WBC.08/2026.' });
+      if (st === 'DIKEMBALIKAN') h.push({ t: '23 Nov · 16.05', ts: 231605, oleh: 'Validator KI', aksi: 'Mengembalikan ke PIC.', cat: 'Lampirkan rekap tagihan LHA yang dilunasi s.d. September.' });
+      if (st === 'TERVERIFIKASI' || st === 'DIPERBAIKI') h.push({ t: '22 Nov · 10.30', ts: 221030, oleh: 'Validator KI', aksi: 'Memverifikasi.', cat: '' });
+      if (st === 'DIPERBAIKI') h.push({ t: '26 Nov · 15.40', ts: 261540, oleh: 'Validator KI', aksi: 'Menarik data dari EIS untuk dibenahi KI.', cat: 'Penjelasan capaian perlu disesuaikan dengan rekap KPPBC.' });
+      if (k === '3a-N') h.push({ t: '25 Nov · 11.20', ts: 251120, oleh: 'Validator KI', aksi: 'Mengoreksi penjelasan lalu memverifikasi ulang.', cat: 'Penjelasan disesuaikan dengan data penerimaan s.d. September.' });
+      return h;
+    }
+
+    const PITEMS = {};
+    PORTAL_IKU.forEach(o => {
+      const st = SEED_STATUS[o.k] || 'TERVERIFIKASI';
+      const it = {
+        status: st,
+        nilai: st === 'DRAF' || o.r[8] == null ? '' : String(o.r[8]),
+        pj: st === 'DRAF' ? '' : o.pj,
+        hist: seedHist(o.k, st, o.u),
+        koreksi: null, lama: null, tarik: null, kembali: null
+      };
+      if (st === 'DITARIK') it.tarik = { alasan: 'Jumlah UMKM pada komponen B belum sesuai rekap ST-344/WBC.08/2026.' };
+      if (st === 'DIKEMBALIKAN') it.kembali = 'Lampirkan rekap tagihan LHA yang dilunasi s.d. September.';
+      if (st === 'DIPERBAIKI') {
+        it.lama = { nilai: it.nilai, pj: it.pj };
+        it.tarik = { alasan: 'Penjelasan capaian perlu disesuaikan dengan rekap KPPBC.' };
+      }
+      if (o.k === '3a-N') it.koreksi = { dari: it.nilai, ke: it.nilai, al: 'Penjelasan disesuaikan dengan data penerimaan s.d. September.' };
+      PITEMS[o.k] = it;
+    });
+
+    const statusLabel = it => it.status === 'TERVERIFIKASI' && it.koreksi ? 'Terverifikasi · dikoreksi KI' : STATUS[it.status].label;
+    const statusBadge = it => STATUS[it.status].badge;
+
+    function olehNow() {
+      if (state.role === 'pic') return picOf(state.unit);
+      if (state.role === 'kasi') return 'Kepala Seksi ' + UNIT_BY[state.unit].pendek;
+      if (state.role === 'validator') return 'Validator KI';
+      return 'Kepala Kanwil';
+    }
+
+    function addHist(it, aksi, cat) {
+      histSeq += 1;
+      it.hist.push({ t: nowStamp(), ts: 990000 + histSeq, oleh: olehNow(), aksi, cat: cat || '' });
+    }
+
+    // Angka yang tampil di EIS: September bila terverifikasi, angka lama bila sedang dibenahi KI, selain itu Agustus.
+    function eisView(o) {
+      const it = PITEMS[o.k];
+      if (it.status === 'TERVERIFIKASI' || it.status === 'DIPERBAIKI') {
+        const v = it.status === 'DIPERBAIKI' && it.lama ? it.lama.nilai : it.nilai;
+        const same = parseNum(v) === o.r[8];
+        return { b: 8, per: 'Sep', val: parseNum(v), t: o.t[8], idx: same ? o.iSep : null, sep: true };
+      }
+      return { b: 7, per: 'Agu', val: o.r[7], t: o.t[7], idx: o.iAgu, sep: false };
+    }
+
+    function unitStat(u) {
+      const list = PORTAL_IKU.filter(o => o.u === u.k);
+      const idx = list.map(o => eisView(o).idx).filter(v => v != null);
+      const avg = idx.length ? Math.round((idx.reduce((a, b) => a + b, 0) / idx.length) * 100) / 100 : null;
+      const pend = list.filter(o => PITEMS[o.k].status !== 'TERVERIFIKASI').length;
+      return { list, avg, pend };
+    }
+
+    function scopeKeys() {
+      if (state.role === 'validator' || state.role === 'kakanwil') return PORTAL_IKU.map(o => o.k);
+      return PORTAL_IKU.filter(o => o.u === state.unit).map(o => o.k);
+    }
+
+    const byStatus = keys => keys.slice().sort((a, b) => STATUS_ORDER.indexOf(PITEMS[a].status) - STATUS_ORDER.indexOf(PITEMS[b].status));
+
+    function loginEmail(role, unit) {
+      if (role === 'kakanwil') return 'kakanwil@kanwilbcjkt.com';
+      if (role === 'validator') return 'validator@ki.kanwilbcjkt.com';
+      return (role === 'pic' ? 'pic.' : 'kasi.') + unit + '@kanwilbcjkt.com';
+    }
+
+    function akunInfo() {
+      const r = state.role, u = UNIT_BY[state.unit];
+      const nama = r === 'kakanwil' ? 'Kepala Kanwil' : r === 'validator' ? 'Validator KI' : (r === 'pic' ? 'PIC ' : 'Kepala Seksi ') + u.pendek;
+      const peran = ROLES[r].n + (r === 'pic' || r === 'kasi' ? ' · ' + u.n : r === 'validator' ? ' · Bidang Kepatuhan Internal' : ' · Kanwil DJBC Jakarta');
+      const cakupan = r === 'kakanwil' ? 'Seluruh unit, 21 IKU Kanwil' : r === 'validator' ? 'Seluruh bidang dan bagian (lintas bidang)' : 'IKU ' + u.n;
+      return { nama, peran, cakupan, email: loginEmail(r, state.unit) };
+    }
+
+    // ---------- potongan UI bersama ----------
+    function codeChip(k) {
+      return `<span class="text-[12px] font-extrabold px-2 py-1 rounded-lg tabular" style="background:var(--p-surface-2);color:var(--p-text)">${k}</span>`;
+    }
+
+    function sectionHead(title, meta, first) {
+      return `
+        <div class="flex items-center justify-between px-1 mb-2 ${first ? '' : 'mt-4'}">
+          <h2 class="text-[14px] font-bold" style="color:var(--p-text)">${title}</h2>
+          ${meta ? `<span class="text-[12px]" style="color:var(--p-text-3)">${meta}</span>` : ''}
+        </div>
+      `;
+    }
+
+    function banner(b) {
+      if (!b) return '';
+      return `
+        <div class="eis-banner tone-${b.tone || 'neutral'} mb-3.5">
+          <div class="eis-banner-title">${b.j}</div>
+          <div class="eis-banner-desc">${b.d}</div>
+        </div>
+      `;
+    }
+
+    function numsRow(nums) {
+      return `
+        <div class="grid grid-cols-3 gap-2 mt-4 pt-3.5 text-center" style="border-top:1px solid var(--p-divider)">
+          ${nums.map((m, i) => `
+            <div style="${i === 1 ? 'border-left:1px solid var(--p-divider);border-right:1px solid var(--p-divider)' : ''}">
+              <div class="text-[12px]" style="color:var(--p-text-2)">${m.l}</div>
+              <div class="text-[20px] font-extrabold tabular mt-0.5" style="color:${m.color || 'var(--p-text)'}">${m.v}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function ikuRowCard(k, opts) {
+      const o = IKU_BY[k], it = PITEMS[k];
+      let right = '';
+      if (opts.showIndex) {
+        const e = eisView(o);
+        right = `
+          <div class="text-right flex-shrink-0">
+            <div class="text-[20px] font-extrabold tabular leading-none" style="color:${ixColor(e.idx)}">${e.idx == null ? '–' : num(e.idx)}</div>
+            <div class="text-[12px] mt-0.5 tabular" style="color:var(--p-text-3)">${e.per} 2026</div>
+          </div>
+        `;
+      }
+      return `
+        <div class="eis-card p-3.5 cursor-pointer" onclick="${opts.onclick}">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              ${codeChip(k)}
+              <span class="badge ${statusBadge(it)}">${statusLabel(it)}</span>
+            </div>
+            ${right}
+          </div>
+          <div class="text-[14px] font-bold mt-2 leading-snug" style="color:var(--p-text)">${o.n}</div>
+          <div class="flex items-center justify-between gap-2 mt-2.5 pt-2 text-[12px]" style="border-top:1px solid var(--p-divider);color:var(--p-text-2)">
+            <span class="truncate">${opts.sub}</span>
+            <span class="font-bold inline-flex items-center gap-1 flex-shrink-0" style="color:var(--p-orange)">${opts.cta || 'Buka'} ${icons.arrowRight}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function timelineCard(title, entries, meta, withCode) {
+      return `
+        <div class="eis-card p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-[13px] font-bold" style="color:var(--p-text)">${title}</h3>
+            ${meta ? `<span class="text-[12px]" style="color:var(--p-text-3)">${meta}</span>` : ''}
+          </div>
+          ${entries.length === 0 ? `
+            <div class="text-[12px]" style="color:var(--p-text-2)">Belum ada aktivitas.</div>
+          ` : `
+            <div class="space-y-3 text-[12px]">
+              ${entries.map((h, i) => `
+                <div class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 text-[12px]" style="background:${i === 0 ? 'var(--p-orange)' : 'var(--p-surface-2)'};color:${i === 0 ? '#FFFFFF' : 'var(--p-text-3)'}">●</span>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex justify-between gap-2">
+                      <strong style="color:var(--p-text)">${withCode ? h.k + ' · ' : ''}${h.aksi}</strong>
+                      <span class="tabular flex-shrink-0" style="color:var(--p-text-3)">${h.t}</span>
+                    </div>
+                    <div style="color:var(--p-text-2)">${h.oleh}</div>
+                    ${h.cat ? `<div class="mt-1 leading-relaxed" style="color:var(--p-text-2)">Catatan: ${esc(h.cat)}</div>` : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // Grafik target (garis putus) vs realisasi (oranye) Jan–Sep.
+    function lineChart(o, e) {
+      const rr = o.r.slice(0, e.b + 1);
+      if (e.sep) rr[8] = e.val;
+      const vals = o.t.concat(rr).filter(v => v != null);
+      let lo = Math.min(...vals), hi = Math.max(...vals);
+      if (hi === lo) { hi += 1; lo -= 1; }
+      const pad = (hi - lo) * 0.15;
+      lo = Math.max(0, lo - pad);
+      hi += pad;
+      const X = i => 36 + i * 34.5;
+      const Y = v => 112 - ((v - lo) / (hi - lo)) * 100;
+      const tp = o.t.map((v, i) => `${X(i)},${Y(v).toFixed(1)}`).join(' ');
+      const rp = rr.map((v, i) => v == null ? null : `${X(i)},${Y(v).toFixed(1)}`).filter(Boolean).join(' ');
+      const grid = [hi, (hi + lo) / 2, lo];
+      return `
+        <svg viewBox="0 0 320 140" width="100%" role="img" aria-label="Grafik target dan realisasi ${o.k}">
+          ${grid.map(v => `
+            <line x1="32" x2="316" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" style="stroke:var(--p-divider);stroke-width:1"/>
+            <text x="0" y="${(Y(v) + 4).toFixed(1)}" class="tabular" style="fill:var(--p-text-3);font-size:12px">${num(Math.round(v))}</text>
+          `).join('')}
+          <polyline points="${tp}" fill="none" style="stroke:var(--p-text-3);stroke-width:1.5;stroke-dasharray:4 4"/>
+          <polyline points="${rp}" fill="none" style="stroke:var(--p-orange);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round"/>
+          ${rr.map((v, i) => v == null ? '' : `<circle cx="${X(i)}" cy="${Y(v).toFixed(1)}" r="3.2" style="fill:${i === rr.length - 1 ? 'var(--p-orange)' : 'var(--p-surface)'};stroke:var(--p-orange);stroke-width:1.8"/>`).join('')}
+          ${BULAN.map((b, i) => `<text x="${X(i)}" y="134" text-anchor="middle" style="fill:var(--p-text-3);font-size:12px;font-weight:600">${b.charAt(0)}</text>`).join('')}
+        </svg>
+      `;
+    }
+
+    // ============================================================
+    // LAYAR: LOGIN & 2FA
+    // ============================================================
+    function renderLogin() {
+      const needUnit = state.loginRole === 'pic' || state.loginRole === 'kasi';
+      return `
+        <div class="pt-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:var(--p-orange);color:#FFFFFF">${icons.shield}</span>
+            <div class="min-w-0">
+              <div class="text-[14px] font-bold" style="color:var(--p-text)">EIS Kanwil DJBC Jakarta</div>
+              <div class="text-[12px]" style="color:var(--p-text-2)">Dashboard dan Portal Kinerja</div>
+            </div>
+          </div>
+
+          <h1 class="text-[26px] font-extrabold leading-tight mt-6" style="color:var(--p-text)">
+            Masuk ke EIS dan <span style="color:var(--p-orange)">Portal Kinerja</span>
+          </h1>
+          <p class="text-[13px] mt-2 leading-relaxed" style="color:var(--p-text-2)">
+            Kanwil DJBC Jakarta. Pilih peran untuk melihat tampilan aplikasinya.
+          </p>
+
+          <div class="eis-label mt-5">Peran</div>
+          <div class="grid grid-cols-2 gap-2">
+            ${Object.entries(ROLES).map(([key, r]) => `
+              <button class="role-card ${state.loginRole === key ? 'active' : ''}" onclick="pickLoginRole('${key}')">
+                <span class="text-[12px] font-bold" style="color:var(--p-orange)">${r.app}</span>
+                <span class="text-[13px] font-bold mt-0.5" style="color:var(--p-text)">${r.n}</span>
+                <span class="text-[12px] mt-0.5 leading-snug" style="color:var(--p-text-2)">${r.d}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          ${needUnit ? `
+            <div class="eis-label mt-4">Portal bidang atau bagian</div>
+            <div class="chip-strip">
+              ${UNITS.map(u => `
+                <button class="chip-item ${state.loginUnit === u.k ? 'active' : ''}" onclick="pickLoginUnit('${u.k}')">${u.pendek}</button>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <div class="mt-4">
+            <div class="eis-label">Email dinas</div>
+            <div class="eis-field flex items-center gap-2" style="color:var(--p-text-2)">
+              ${icons.mail}<span class="truncate">${loginEmail(state.loginRole, state.loginUnit)}</span>
+            </div>
+          </div>
+
+          <div class="mt-3">
+            <label class="eis-label">Kata sandi</label>
+            <input type="password" class="eis-field" placeholder="Kata sandi" autocomplete="off" value="${esc(state.password)}" oninput="state.password = this.value" />
+          </div>
+
+          <button class="btn-orange w-full mt-5" style="padding:13px 16px;font-size:14px" onclick="doLogin()">Masuk</button>
+          <p class="text-[12px] text-center mt-3" style="color:var(--p-text-3)">
+            Prototipe dengan data simulasi. Kata sandi tidak diperiksa dan tidak disimpan.
+          </p>
+        </div>
+      `;
+    }
+
+    function renderOtp() {
+      const digits = state.otp.split('');
+      return `
+        <div class="pt-2">
+          <button class="eis-icon-btn" onclick="navigate('login')" title="Kembali">${icons.back}</button>
+
+          <h1 class="text-[24px] font-extrabold leading-tight mt-5" style="color:var(--p-text)">Verifikasi dua langkah</h1>
+          <p class="text-[13px] mt-2 leading-relaxed" style="color:var(--p-text-2)">
+            Masukkan 6 digit kode dari aplikasi autentikator untuk akun
+            <strong style="color:var(--p-text)">${loginEmail(state.loginRole, state.loginUnit)}</strong>.
+          </p>
+
+          <div class="eis-label mt-5">Kode verifikasi</div>
+          <div class="relative">
+            <div class="grid grid-cols-6 gap-2">
+              ${[0, 1, 2, 3, 4, 5].map(i => `
+                <div class="otp-box tabular ${i === digits.length ? 'active' : ''}">${digits[i] || ''}</div>
+              `).join('')}
+            </div>
+            <input
+              data-otp
+              inputmode="numeric"
+              maxlength="6"
+              autocomplete="one-time-code"
+              value="${state.otp}"
+              oninput="updateOtp(this.value)"
+              class="absolute inset-0 w-full h-full opacity-0 cursor-text"
+              aria-label="Kode verifikasi"
+            />
+          </div>
+
+          <button class="btn-secondary w-full mt-4" onclick="fillOtp()">Isi kode simulasi</button>
+          <button class="btn-orange w-full mt-2.5" style="padding:13px 16px;font-size:14px" onclick="doOtp()">Verifikasi dan masuk</button>
+          <p class="text-[12px] text-center mt-3" style="color:var(--p-text-3)">Di aplikasi sebenarnya kode berganti tiap 30 detik.</p>
+        </div>
+      `;
+    }
+
+    // ============================================================
+    // LAYAR EIS TAMBAHAN: SATKER, DETAIL SATKER, DETAIL IKU (READ-ONLY)
+    // ============================================================
+    function renderSatker() {
+      return `
+        <div class="flex items-center justify-between px-1 mb-3 text-[12px]" style="color:var(--p-text-2)">
+          <span>6 bidang dan bagian · indeks rata-rata IKU</span>
+          <span class="tabular">s.d. Sep 2026</span>
+        </div>
+
+        <div class="space-y-2.5">
+          ${UNITS.map(u => {
+            const x = unitStat(u);
+            return `
+              <div class="eis-card p-3.5 cursor-pointer" onclick="openUnit('${u.k}')">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-start gap-2.5 min-w-0">
+                    ${codeChip(u.kode)}
+                    <div class="min-w-0">
+                      <div class="text-[14px] font-bold leading-snug" style="color:var(--p-text)">${u.n}</div>
+                      <div class="text-[12px] mt-0.5" style="color:var(--p-text-2)">${x.list.length} IKU · ${u.pim}</div>
+                    </div>
+                  </div>
+                  <div class="text-right flex-shrink-0">
+                    <div class="text-[20px] font-extrabold tabular leading-none" style="color:${ixColor(x.avg)}">${x.avg == null ? '–' : num(x.avg)}</div>
+                    <div class="text-[12px] mt-1 font-semibold" style="color:${x.pend ? 'var(--p-warn-fg)' : 'var(--p-success-fg)'}">
+                      ${x.pend ? x.pend + ' belum verif' : 'Semua terverifikasi'}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <p class="text-[12px] mt-3 px-1 leading-relaxed" style="color:var(--p-text-3)">
+          Angka IKU dari LKRK DKRO s.d. September 2026. Isian yang belum terverifikasi memakai data Agustus.
+        </p>
+      `;
+    }
+
+    function renderUnitDetail() {
+      const u = UNIT_BY[state.unitKey];
+      const x = unitStat(u);
+      return `
+        <div class="eis-card p-4 mb-3.5">
+          <div class="text-[12px] font-bold uppercase tracking-wider" style="color:var(--p-orange)">${u.kode} · ${UNIT_BY[u.k].pendek}</div>
+          <h2 class="text-[17px] font-extrabold leading-snug mt-1" style="color:var(--p-text)">${u.n}</h2>
+          <div class="text-[12px] mt-1" style="color:var(--p-text-2)">${u.pim}</div>
+          ${numsRow([
+            { l: 'Indeks rata-rata', v: x.avg == null ? '–' : num(x.avg), color: ixColor(x.avg) },
+            { l: 'IKU', v: String(x.list.length) },
+            { l: 'Belum verif', v: String(x.pend), color: x.pend ? 'var(--p-warn-fg)' : 'var(--p-text)' }
+          ])}
+        </div>
+
+        ${sectionHead('IKU unit', x.list.length + ' IKU', true)}
+        <div class="space-y-2.5">
+          ${x.list.map(o => ikuRowCard(o.k, {
+            showIndex: true,
+            sub: o.k + ' · ' + PERSP[o.p],
+            cta: 'Rincian',
+            onclick: `openIkuView('${o.k}','unitDetail')`
+          })).join('')}
+        </div>
+      `;
+    }
+
+    function renderIkuView() {
+      const o = IKU_BY[state.viewKey], it = PITEMS[o.k], e = eisView(o);
+      let b = null;
+      if (it.status === 'DIPERBAIKI') {
+        b = { tone: 'warn', j: 'Sedang diperbaiki Validator KI', d: 'Angka yang tampil adalah angka terverifikasi sebelumnya. Alasan: ' + ((it.tarik && it.tarik.alasan) || '-') };
+      } else if (it.status === 'TERVERIFIKASI' && it.koreksi) {
+        const ubah = it.koreksi.dari !== it.koreksi.ke ? `Angka diubah dari ${num(parseNum(it.koreksi.dari))} menjadi ${num(parseNum(it.koreksi.ke))}. ` : '';
+        b = { tone: 'info', j: 'Dikoreksi Validator KI', d: ubah + 'Alasan: ' + it.koreksi.al };
+      } else if (!e.sep) {
+        b = { tone: 'neutral', j: 'Data September belum terverifikasi', d: 'Status: ' + STATUS[it.status].label + '. Sementara ini EIS menampilkan data Agustus.' };
+      }
+      const pj = it.status === 'DIPERBAIKI' && it.lama ? it.lama.pj : e.sep ? it.pj : '';
+      const hist = it.hist.slice().reverse();
+
+      return `
+        <div class="flex items-center justify-between gap-2 px-1 mb-3">
+          <span class="text-[12px] font-bold truncate" style="color:var(--p-text-2)">${o.k} · ${o.ss} · ${PERSP[o.p]}</span>
+          <span class="badge ${statusBadge(it)}">${statusLabel(it)}</span>
+        </div>
+
+        <div class="eis-card p-4 mb-3.5">
+          <h2 class="text-[16px] font-extrabold leading-snug" style="color:var(--p-text)">${o.n}</h2>
+          <div class="text-[12px] mt-1.5" style="color:var(--p-text-2)">
+            Unit pemilik: <strong style="color:var(--p-text)">${UNIT_BY[o.u].n}</strong>
+          </div>
+          ${numsRow([
+            { l: 'Realisasi ' + e.per, v: num(e.val), color: 'var(--p-orange)' },
+            { l: 'Target ' + e.per, v: num(e.t) },
+            { l: 'Indeks', v: e.idx == null ? '–' : num(e.idx), color: ixColor(e.idx) }
+          ])}
+          ${e.idx == null && e.sep ? `
+            <div class="text-[12px] mt-2.5 leading-relaxed" style="color:var(--p-text-3)">
+              Angka sudah dikoreksi KI, jadi indeks dihitung ulang setelah rumus resmi IKU disahkan.
+            </div>
+          ` : ''}
+        </div>
+
+        ${banner(b)}
+
+        <div class="eis-card p-4 mb-3.5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[13px] font-bold" style="color:var(--p-text)">Target dan realisasi 2026</span>
+            <span class="text-[12px]" style="color:var(--p-text-3)">Jan–${e.sep ? 'Sep' : 'Agu'}</span>
+          </div>
+          ${lineChart(o, e)}
+          <div class="flex items-center gap-4 mt-2 text-[12px]" style="color:var(--p-text-2)">
+            <span class="inline-flex items-center gap-1.5"><span style="width:14px;height:3px;border-radius:999px;background:var(--p-orange)"></span>Realisasi</span>
+            <span class="inline-flex items-center gap-1.5"><span style="width:14px;border-top:2px dashed var(--p-text-3)"></span>Target</span>
+          </div>
+        </div>
+
+        <div class="eis-card p-4 mb-3.5">
+          <div class="text-[13px] font-bold mb-1" style="color:var(--p-text)">Penjelasan capaian</div>
+          <p class="text-[12px] leading-relaxed" style="color:var(--p-text-2)">
+            ${esc(pj) || (e.sep ? 'Penjelasan belum diisi di LKRK.' : 'Penjelasan September tampil setelah isian diverifikasi KI.')}
+          </p>
+        </div>
+
+        ${timelineCard('Riwayat isian September', hist, hist.length ? hist.length + ' aktivitas' : '')}
+      `;
+    }
+
+    // ============================================================
+    // LAYAR PORTAL KINERJA: BERANDA, DAFTAR, DETAIL ISIAN, RIWAYAT
+    // ============================================================
+    function portalHomeModel() {
+      const keys = scopeKeys();
+      const r = state.role, u = UNIT_BY[state.unit];
+      if (r === 'pic') {
+        const rows = byStatus(keys.filter(k => ['DRAF', 'DIKEMBALIKAN', 'DITARIK'].includes(PITEMS[k].status)));
+        return { keys, rows, mode: 'isi', eyebrow: 'PIC · ' + u.pendek, desc: 'isian perlu Anda kerjakan untuk periode September 2026.', cta: 'Buka daftar isian', tab: 'isian', listJ: 'Perlu tindakan', emptyT: 'Semua isian sudah diajukan.', tag: keys.length + ' IKU diampu' };
+      }
+      if (r === 'kasi') {
+        const rows = keys.filter(k => PITEMS[k].status === 'DIAJUKAN');
+        return { keys, rows, mode: 'val', eyebrow: 'Kepala Seksi · ' + u.pendek, desc: 'isian PIC menunggu validasi Anda.', cta: 'Buka antrean validasi', tab: 'antre', listJ: 'Menunggu validasi', emptyT: 'Tidak ada isian yang menunggu validasi.', tag: keys.length + ' IKU unit' };
+      }
+      const rows = byStatus(keys.filter(k => ['DIVALIDASI', 'DIPERBAIKI'].includes(PITEMS[k].status)));
+      return { keys, rows, mode: 'ver', eyebrow: 'Validator KI · 6 bidang dan bagian', desc: 'isian menunggu verifikasi atau sedang Anda benahi.', cta: 'Buka antrean verifikasi', tab: 'antre', listJ: 'Antrean verifikasi', emptyT: 'Antrean kosong.', tag: keys.length + ' IKU Kanwil' };
+    }
+
+    function renderPortalHome() {
+      const m = portalHomeModel();
+      const cnt = sts => m.keys.filter(k => sts.includes(PITEMS[k].status)).length;
+      const prog = [
+        { l: 'Terverifikasi', v: cnt(['TERVERIFIKASI']), c: 'var(--p-success-fg)' },
+        { l: 'Di KI', v: cnt(['DIVALIDASI', 'DIPERBAIKI']), c: 'var(--p-info-fg)' },
+        { l: 'Di Kasi', v: cnt(['DIAJUKAN']), c: 'var(--p-warn-fg)' },
+        { l: 'Di PIC', v: cnt(['DRAF', 'DIKEMBALIKAN', 'DITARIK', 'BELUM']), c: 'var(--p-danger-fg)' }
+      ];
+
+      return `
+        <div class="eis-card p-4 mb-3.5">
+          <div class="text-[12px] font-bold uppercase tracking-wider" style="color:var(--p-orange)">${m.eyebrow}</div>
+          <div class="flex items-baseline gap-2.5 mt-2">
+            <span class="text-[34px] font-extrabold leading-none tabular" style="color:var(--p-text)">${m.rows.length}</span>
+            <span class="badge badge-orange">${m.tag}</span>
+          </div>
+          <div class="text-[12px] mt-2" style="color:var(--p-text-2)">${m.desc}</div>
+          <button class="btn-orange w-full mt-4" onclick="goTab('${m.tab}')">${m.cta} ${icons.arrowRight}</button>
+        </div>
+
+        <div class="eis-card p-4 mb-3.5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-[13px] font-bold" style="color:var(--p-text)">Kemajuan isian September</span>
+            <span class="text-[12px] tabular" style="color:var(--p-text-3)">${m.keys.length} isian</span>
+          </div>
+          <div class="flex h-2.5 rounded-full overflow-hidden gap-0.5">
+            ${prog.filter(p => p.v).map(p => `<div style="flex:${p.v};background:${p.c}"></div>`).join('')}
+          </div>
+          <div class="grid grid-cols-2 gap-y-1.5 gap-x-3 mt-3 text-[12px]" style="color:var(--p-text-2)">
+            ${prog.map(p => `
+              <div class="flex items-center gap-1.5 tabular"><span style="width:7px;height:7px;border-radius:999px;background:${p.c}"></span>${p.v} ${p.l}</div>
+            `).join('')}
+          </div>
+        </div>
+
+        ${sectionHead(m.listJ, m.rows.length + ' isian', true)}
+        <div class="space-y-2.5">
+          ${m.rows.length === 0 ? `
+            <div class="eis-card p-6 text-center text-[12px]" style="color:var(--p-text-2)">${m.emptyT}</div>
+          ` : m.rows.slice(0, 6).map(k => ikuRowCard(k, {
+            sub: state.role === 'validator' ? UNIT_BY[IKU_BY[k].u].n : 'Target Sep ' + num(IKU_BY[k].t[8]),
+            cta: 'Buka',
+            onclick: `openP('${m.mode}','${k}')`
+          })).join('')}
+        </div>
+      `;
+    }
+
+    function portalListModel() {
+      const r = state.role;
+      const all = PORTAL_IKU.map(o => o.k);
+      if (r === 'pic') {
+        return { keys: byStatus(scopeKeys()), mode: 'isi', intro: 'IKU yang Anda ampu sebagai unit pemilik utama. Ketuk untuk mengisi atau melihat status.', emptyT: 'Unit ini tidak memiliki IKU utama.', unitFilter: false };
+      }
+      if (r === 'kasi') {
+        return { keys: scopeKeys().filter(k => PITEMS[k].status === 'DIAJUKAN'), mode: 'val', intro: 'Isian yang diajukan PIC. Validasi atau kembalikan dengan catatan.', emptyT: 'Tidak ada isian yang menunggu validasi.', unitFilter: false };
+      }
+      if (state.pTab === 'tarik') {
+        return { keys: all.filter(k => ['DIVALIDASI', 'TERVERIFIKASI'].includes(PITEMS[k].status)), mode: 'tarik', intro: 'Tarik isian ke PIC, atau benahi sendiri data yang sudah tampil di EIS. Alasan wajib diisi.', emptyT: 'Tidak ada isian yang bisa ditarik.', unitFilter: true };
+      }
+      return { keys: byStatus(all.filter(k => ['DIVALIDASI', 'DIPERBAIKI'].includes(PITEMS[k].status))), mode: 'ver', intro: 'Isian yang sudah divalidasi Kasi/Kabid, dan data yang sedang Anda benahi.', emptyT: 'Tidak ada isian di antrean.', unitFilter: true };
+    }
+
+    function renderPortalList() {
+      const m = portalListModel();
+      const keys = m.unitFilter && state.kiUnit !== 'all' ? m.keys.filter(k => IKU_BY[k].u === state.kiUnit) : m.keys;
+      return `
+        <p class="text-[12px] px-1 mb-3 leading-relaxed" style="color:var(--p-text-2)">${m.intro}</p>
+
+        ${m.unitFilter ? `
+          <div class="chip-strip mb-3.5">
+            ${[{ k: 'all', kode: 'Semua' }].concat(UNITS).map(u => `
+              <button class="chip-item ${state.kiUnit === u.k ? 'active' : ''}" onclick="setKiUnit('${u.k}')">${u.kode}</button>
+            `).join('')}
+          </div>
+        ` : ''}
+
+        <div class="flex items-center justify-between px-1 mb-2 text-[12px]" style="color:var(--p-text-2)">
+          <span>Menampilkan <strong style="color:var(--p-text)">${keys.length}</strong> isian</span>
+          <span>Periode September 2026</span>
+        </div>
+
+        <div class="space-y-2.5">
+          ${keys.length === 0 ? `
+            <div class="eis-card p-6 text-center text-[12px]" style="color:var(--p-text-2)">${m.emptyT}</div>
+          ` : keys.map(k => ikuRowCard(k, {
+            sub: state.role === 'validator' ? UNIT_BY[IKU_BY[k].u].n : 'Target Sep ' + num(IKU_BY[k].t[8]),
+            cta: m.mode === 'isi' ? 'Isi' : m.mode === 'val' ? 'Validasi' : m.mode === 'tarik' ? 'Tarik' : 'Verifikasi',
+            onclick: `openP('${m.mode}','${k}')`
+          })).join('')}
+        </div>
+      `;
+    }
+
+    // Aturan alur per peran & status (port dari v2).
+    function portalDetailModel() {
+      const k = state.pKey, it = PITEMS[k], f = state.form, mode = state.pMode;
+      const m = { banner: null, ro: null, form: false, formJ: '', alasan: null, alasanPh: '', cmp: null, canToggle: false, toggleLbl: '', acts: [] };
+      const roBox = { nilai: it.nilai === '' ? '–' : num(parseNum(it.nilai)), pj: it.pj || 'Belum ada penjelasan.' };
+
+      if (mode === 'isi') {
+        const editable = ['DRAF', 'DIKEMBALIKAN', 'DITARIK', 'BELUM'].includes(it.status);
+        const banners = {
+          DITARIK: { tone: 'danger', j: 'Ditarik Validator KI', d: 'Alasan: ' + (it.tarik ? it.tarik.alasan : '-') + ' Perbaiki lalu ajukan ulang.' },
+          DIKEMBALIKAN: { tone: 'danger', j: 'Dikembalikan untuk diperbaiki', d: 'Catatan: ' + (it.kembali || '-') },
+          DIPERBAIKI: { tone: 'warn', j: 'Sedang dibenahi Validator KI', d: 'Validator KI membenahi data ini langsung. Anda tidak perlu mengubah apa pun.' },
+          DIAJUKAN: { tone: 'neutral', j: 'Menunggu validasi Kasi', d: 'Isian terkunci sampai divalidasi atau dikembalikan.' },
+          DIVALIDASI: { tone: 'neutral', j: 'Menunggu verifikasi Validator KI', d: 'Sudah divalidasi Kasi. Validator KI bisa mengoreksi angka saat verifikasi.' },
+          TERVERIFIKASI: it.koreksi
+            ? { tone: 'info', j: 'Terverifikasi dengan koreksi KI', d: 'Alasan koreksi: ' + it.koreksi.al }
+            : { tone: 'success', j: 'Terverifikasi dan tampil di EIS', d: 'Untuk mengubah data ini, hubungi Validator KI.' }
+        };
+        m.banner = banners[it.status] || null;
+        if (editable) {
+          m.form = true;
+          m.formJ = 'Isi realisasi';
+          m.acts = [
+            { n: 'Simpan draf', kind: 'secondary', act: 'draft' },
+            { n: it.status === 'DRAF' || it.status === 'BELUM' ? 'Ajukan ke Kasi' : 'Ajukan ulang', kind: 'primary', act: 'submit' }
+          ];
+        } else {
+          m.ro = roBox;
+        }
+      }
+
+      if (mode === 'val') {
+        m.ro = roBox;
+        if (it.status === 'DIAJUKAN') {
+          m.alasan = 'Catatan untuk PIC (wajib bila dikembalikan)';
+          m.alasanPh = 'Contoh: lampirkan rekap data dukung';
+          m.acts = [
+            { n: 'Kembalikan ke PIC', kind: 'secondary', act: 'return' },
+            { n: 'Validasi', kind: 'primary', act: 'validate' }
+          ];
+        } else {
+          m.banner = { tone: 'neutral', j: STATUS[it.status].label, d: 'Isian ini tidak sedang menunggu validasi Anda.' };
+        }
+      }
+
+      if (mode === 'ver') {
+        if (it.status === 'DIVALIDASI') {
+          m.ro = roBox;
+          m.canToggle = true;
+          m.toggleLbl = f.edit ? 'Batal mengubah angka' : 'Ubah angka sebelum verifikasi';
+          if (f.edit) {
+            m.form = true;
+            m.formJ = 'Koreksi Validator KI';
+            m.alasan = 'Alasan koreksi (wajib)';
+            m.alasanPh = 'Contoh: angka disesuaikan dengan rekap ST-344';
+            m.acts = [
+              { n: 'Simpan koreksi', kind: 'secondary', act: 'correct' },
+              { n: 'Simpan dan verifikasi', kind: 'primary', act: 'correctVerify' }
+            ];
+          } else {
+            if (it.koreksi) m.banner = { tone: 'info', j: 'Sudah Anda koreksi', d: 'Alasan: ' + it.koreksi.al };
+            m.alasan = 'Catatan (wajib bila dikembalikan ke PIC)';
+            m.alasanPh = 'Contoh: data dukung belum lengkap';
+            m.acts = [
+              { n: 'Kembalikan ke PIC', kind: 'secondary', act: 'return' },
+              { n: 'Verifikasi', kind: 'primary', act: 'verify' }
+            ];
+          }
+        } else if (it.status === 'DIPERBAIKI') {
+          m.banner = { tone: 'warn', j: 'Anda sedang membenahi data ini', d: 'EIS tetap menampilkan angka lama berlabel Sedang diperbaiki KI sampai Anda memverifikasi ulang. Alasan penarikan: ' + (it.tarik ? it.tarik.alasan : '-') };
+          m.cmp = { lama: num(parseNum(it.lama ? it.lama.nilai : it.nilai)), baru: parseNum(f.nilai) === null ? '–' : num(parseNum(f.nilai)) };
+          m.form = true;
+          m.formJ = 'Data yang dibenahi';
+          m.alasan = 'Catatan pembenahan (opsional)';
+          m.alasanPh = 'Ditambahkan ke riwayat';
+          m.acts = [
+            { n: 'Pakai angka lama', kind: 'secondary', act: 'cancelFix' },
+            { n: 'Kembalikan ke PIC', kind: 'secondary', act: 'fixReturn' },
+            { n: 'Verifikasi ulang', kind: 'primary', full: true, act: 'reverify' }
+          ];
+        } else {
+          m.ro = roBox;
+          m.banner = { tone: 'neutral', j: STATUS[it.status].label, d: 'Isian ini tidak sedang di antrean verifikasi.' };
+        }
+      }
+
+      if (mode === 'tarik') {
+        m.ro = roBox;
+        if (it.status === 'DIVALIDASI' || it.status === 'TERVERIFIKASI') {
+          m.banner = it.status === 'TERVERIFIKASI'
+            ? { tone: 'info', j: 'Sudah tampil di dashboard EIS', d: 'Kembalikan ke PIC untuk diperbaiki, atau benahi sendiri. Bila dibenahi sendiri, EIS tetap menampilkan angka lama berlabel Sedang diperbaiki KI.' }
+            : { tone: 'neutral', j: 'Divalidasi Kasi, belum tampil di EIS', d: 'Isian akan kembali ke PIC dengan alasan Anda.' };
+          m.alasan = 'Alasan penarikan (wajib)';
+          m.alasanPh = 'Contoh: angka belum sesuai data dukung';
+          m.acts = [{ n: 'Kembalikan ke PIC', kind: it.status === 'TERVERIFIKASI' ? 'secondary' : 'primary', full: it.status !== 'TERVERIFIKASI', act: 'pull' }];
+          if (it.status === 'TERVERIFIKASI') m.acts.push({ n: 'Benahi sendiri', kind: 'primary', act: 'selfFix' });
+        } else {
+          m.banner = { tone: 'neutral', j: STATUS[it.status].label, d: 'Isian ini sudah tidak bisa ditarik dari sini.' };
+        }
+      }
+      return m;
+    }
+
+    function renderPortalDetail() {
+      const k = state.pKey, o = IKU_BY[k], it = PITEMS[k], f = state.form;
+      const m = portalDetailModel();
+      const hist = it.hist.slice().reverse();
+
+      return `
+        <div class="flex items-center justify-between gap-2 px-1 mb-3">
+          <span class="text-[12px] font-bold truncate" style="color:var(--p-text-2)">${k} · ${UNIT_BY[o.u].pendek} · Sep 2026</span>
+          <span class="badge ${statusBadge(it)}">${statusLabel(it)}</span>
+        </div>
+
+        <div class="eis-card p-4 mb-3.5">
+          <h2 class="text-[16px] font-extrabold leading-snug" style="color:var(--p-text)">${o.n}</h2>
+          <div class="text-[12px] mt-1.5" style="color:var(--p-text-2)">${o.ss} · ${PERSP[o.p]}</div>
+          ${numsRow([
+            { l: 'Target Sep', v: num(o.t[8]) },
+            { l: 'Target tahunan', v: o.ty },
+            { l: 'Realisasi Agu', v: num(o.r[7]), color: 'var(--p-orange)' }
+          ])}
+        </div>
+
+        ${banner(m.banner)}
+
+        ${m.cmp ? `
+          <div class="eis-card p-4 mb-3.5">
+            <div class="grid grid-cols-2 gap-2 text-center">
+              <div>
+                <div class="text-[12px]" style="color:var(--p-text-2)">Angka lama (tampil di EIS)</div>
+                <div class="text-[22px] font-extrabold tabular mt-0.5" style="color:var(--p-text-3)">${m.cmp.lama}</div>
+              </div>
+              <div style="border-left:1px solid var(--p-divider)">
+                <div class="text-[12px]" style="color:var(--p-text-2)">Angka baru</div>
+                <div class="text-[22px] font-extrabold tabular mt-0.5" style="color:var(--p-orange)">${m.cmp.baru}</div>
+              </div>
+            </div>
+          </div>
+        ` : ''}
+
+        ${m.ro ? `
+          <div class="eis-card p-4 mb-3.5">
+            <div class="text-[12px] font-bold uppercase tracking-wider" style="color:var(--p-orange)">Isian PIC</div>
+            <div class="text-[30px] font-extrabold tabular leading-tight mt-1" style="color:var(--p-text)">${m.ro.nilai}</div>
+            <div class="mt-3 pt-3" style="border-top:1px solid var(--p-divider)">
+              <div class="text-[12px] font-bold mb-1" style="color:var(--p-text)">Penjelasan capaian</div>
+              <p class="text-[12px] leading-relaxed" style="color:var(--p-text-2)">${esc(m.ro.pj)}</p>
+            </div>
+          </div>
+        ` : ''}
+
+        ${m.canToggle ? `
+          <button class="btn-secondary w-full mb-3.5" onclick="pAct('toggleEdit')">
+            <span>${m.toggleLbl}</span>${f.edit ? icons.chevronUp : icons.chevronDown}
+          </button>
+        ` : ''}
+
+        ${m.form || m.alasan ? `
+          <div class="eis-card p-4 mb-3.5">
+            ${m.form ? `
+              <div class="text-[13px] font-bold mb-3" style="color:var(--p-text)">${m.formJ}</div>
+              <label class="eis-label">Nilai realisasi September</label>
+              <input class="eis-field tabular" inputmode="decimal" placeholder="Contoh: 96,5" value="${esc(f.nilai)}" oninput="state.form.nilai = this.value" />
+              <label class="eis-label mt-3">Penjelasan capaian</label>
+              <textarea class="eis-field resize-none" rows="4" placeholder="Jelaskan capaian dan kendala bulan ini" oninput="state.form.pj = this.value">${esc(f.pj)}</textarea>
+            ` : ''}
+            ${m.alasan ? `
+              <label class="eis-label ${m.form ? 'mt-3' : ''}">${m.alasan}</label>
+              <textarea class="eis-field resize-none" rows="3" placeholder="${m.alasanPh}" oninput="state.form.al = this.value">${esc(f.al)}</textarea>
+            ` : ''}
+          </div>
+        ` : ''}
+
+        ${timelineCard('Riwayat', hist, hist.length ? hist.length + ' aktivitas' : '')}
+      `;
+    }
+
+    function renderLog() {
+      const entries = [];
+      scopeKeys().forEach(k => PITEMS[k].hist.forEach(h => entries.push(Object.assign({ k }, h))));
+      entries.sort((a, b) => b.ts - a.ts);
+      return `
+        <div class="flex items-center justify-between px-1 mb-3 text-[12px]" style="color:var(--p-text-2)">
+          <span>${state.role === 'validator' ? 'Seluruh bidang dan bagian' : UNIT_BY[state.unit].n}</span>
+          <span class="tabular">${entries.length} aktivitas</span>
+        </div>
+        ${timelineCard('Aktivitas isian IKU', entries, 'Terbaru di atas', true)}
+      `;
+    }
+
+    // ============================================================
+    // LAYAR PROFIL (dipakai semua peran)
+    // ============================================================
+    function renderProfil(theme) {
+      const a = akunInfo();
+      const row = (title, sub, right, onclick) => `
+        <div class="flex items-center justify-between gap-3 py-3 ${onclick ? 'cursor-pointer' : ''}" style="border-top:1px solid var(--p-divider)" ${onclick ? `onclick="${onclick}"` : ''}>
+          <div class="min-w-0">
+            <div class="text-[13px] font-bold" style="color:var(--p-text)">${title}</div>
+            <div class="text-[12px] mt-0.5 leading-snug" style="color:var(--p-text-2)">${sub}</div>
+          </div>
+          ${right || ''}
+        </div>
+      `;
+      const seg = `
+        <div class="p-1 rounded-xl flex items-center gap-1 flex-shrink-0" style="background:var(--p-surface-2);border:1px solid var(--p-border)">
+          ${[['light', 'Terang'], ['dark', 'Gelap']].map(([t, l]) => `
+            <button class="px-3 py-1.5 rounded-lg text-[12px] font-bold border-0 cursor-pointer"
+              style="background:${theme === t ? 'var(--p-orange)' : 'transparent'};color:${theme === t ? '#FFFFFF' : 'var(--p-text-2)'}"
+              onclick="setViewMode('${t}')">${l}</button>
+          `).join('')}
+        </div>
+      `;
+
+      return `
+        <div class="eis-card p-4 mb-3.5 flex items-center gap-3">
+          <div style="width:52px;height:52px;border-radius:999px;background:var(--p-orange-soft);color:var(--p-orange);border:1px solid rgba(242,92,25,0.28);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;flex-shrink:0">
+            ${ROLES[state.role].ini}
+          </div>
+          <div class="min-w-0">
+            <div class="text-[16px] font-extrabold leading-snug" style="color:var(--p-text)">${a.nama}</div>
+            <div class="text-[12px] mt-0.5 leading-snug" style="color:var(--p-text-2)">${a.peran}</div>
+            <div class="text-[12px] mt-0.5 truncate" style="color:var(--p-text-3)">${a.email}</div>
+          </div>
+        </div>
+
+        <div class="eis-card px-4 pb-1 mb-3.5">
+          <div class="text-[12px] font-bold uppercase tracking-wider pt-3.5 pb-2.5" style="color:var(--p-orange)">Pengaturan</div>
+          ${row('Tema', 'Tampilan aplikasi', seg)}
+          ${row('Verifikasi dua langkah', 'Aplikasi autentikator', '<span class="badge badge-success">Aktif</span>')}
+          ${row('Cakupan data', a.cakupan)}
+          ${row('Ganti peran', 'Khusus prototipe: coba peran lain. Data isian tetap tersimpan.', `<span style="color:var(--p-text-3)">${icons.chevronRight}</span>`, 'gantiPeran()')}
+        </div>
+
+        <button class="btn-secondary w-full" style="color:var(--p-danger-fg)" onclick="keluar()">
+          ${icons.logout}<span>Keluar</span>
+        </button>
+
+        <p class="text-[12px] text-center mt-3 px-2 leading-relaxed" style="color:var(--p-text-3)">
+          Prototipe aplikasi mobile EIS Kanwil DJBC Jakarta. Perubahan hanya tersimpan selama halaman terbuka.
+        </p>
+      `;
+    }
+
+    // ============================================================
+    // TOP BAR & BOTTOM BAR UNTUK SEMUA LAYAR
+    // ============================================================
+    const BASE_EIS_SCREENS = ['beranda', 'iku', 'agenda', 'detail'];
+    const AUTH_SCREENS = ['login', 'otp'];
+
+    function themePill(theme, notifMsg) {
+      return `
+        <div class="eis-pill-group">
+          <button class="eis-icon-btn border-0" style="width:30px;height:30px;background:transparent" onclick="togglePhoneTheme('${theme}')" title="Ganti Light / Dark">
+            ${theme === 'dark' ? icons.sun : icons.moon}
+          </button>
+          <button class="eis-icon-btn border-0" style="width:30px;height:30px;background:transparent" onclick="triggerToast('${notifMsg}')" title="Notifikasi">
+            ${icons.bell}
+            <span style="position:absolute;top:6px;right:7px;width:6px;height:6px;border-radius:999px;background:var(--p-orange)"></span>
+          </button>
+        </div>
+      `;
+    }
+
+    function backTarget() {
+      if (state.screen === 'unitDetail') return 'satker';
+      if (state.screen === 'ikuView') return state.viewFrom;
+      return state.prevScreen;
+    }
+
+    function renderTopBarX(theme) {
+      const s = state.screen;
+      if (AUTH_SCREENS.includes(s)) return '';
+      if (state.role === 'kakanwil' && BASE_EIS_SCREENS.includes(s)) return renderTopBar(theme);
+
+      const modeTitle = { isi: 'Isian PIC', val: 'Validasi Kasi', ver: 'Verifikasi KI', tarik: 'Tarik Kembali' };
+      const back = {
+        unitDetail: () => ({ eyebrow: UNIT_BY[state.unitKey].kode + ' · DETAIL UNIT', title: UNIT_BY[state.unitKey].pendek }),
+        ikuView: () => ({ eyebrow: 'IKU ' + state.viewKey, title: 'Detail IKU' }),
+        pDetail: () => ({ eyebrow: state.pKey + ' · SEPTEMBER 2026', title: modeTitle[state.pMode] })
+      };
+      const notif = state.role === 'kakanwil' ? '2 temuan memerlukan verifikasi KI' : 'Tidak ada notifikasi baru';
+
+      if (back[s]) {
+        const b = back[s]();
+        return `
+          <div class="eis-topbar">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <button class="eis-icon-btn" onclick="navigate('${backTarget()}')" title="Kembali">${icons.back}</button>
+              <div class="min-w-0">
+                <div class="text-[12px] font-bold truncate" style="color:var(--p-orange)">${b.eyebrow}</div>
+                <div class="text-[15px] font-bold truncate" style="color:var(--p-text)">${b.title}</div>
+              </div>
+            </div>
+            ${themePill(theme, notif)}
+          </div>
+        `;
+      }
+
+      const r = state.role;
+      const eyebrow = r === 'kakanwil'
+        ? 'KANWIL DJBC JAKARTA'
+        : r === 'validator' ? 'PORTAL KI · LINTAS BIDANG' : 'PORTAL KINERJA · ' + UNIT_BY[state.unit].kode;
+      const listTitle = r === 'pic' ? 'Isian IKU' : r === 'kasi' ? 'Antrean Validasi' : state.pTab === 'tarik' ? 'Tarik Kembali' : 'Verifikasi Lintas Bidang';
+      const titles = {
+        satker: 'Bidang &amp; Bagian',
+        profil: 'Profil &amp; Akun',
+        pHome: 'Selamat siang, ' + akunInfo().nama,
+        pList: listTitle,
+        log: 'Riwayat Aktivitas'
+      };
+
+      return `
+        <div class="eis-topbar">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div style="width:38px;height:38px;border-radius:999px;background:var(--p-orange-soft);color:var(--p-orange);border:1px solid rgba(242,92,25,0.28);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0">
+              ${ROLES[r].ini}
+            </div>
+            <div class="min-w-0">
+              <div class="text-[12px] font-bold truncate" style="color:var(--p-orange)">${eyebrow}</div>
+              <div class="text-[15px] font-bold truncate" style="color:var(--p-text)">${titles[s] || ''}</div>
+            </div>
+          </div>
+          ${themePill(theme, notif)}
+        </div>
+      `;
+    }
+
+    function renderBottomBarX() {
+      const s = state.screen;
+      if (AUTH_SCREENS.includes(s) || s === 'unitDetail' || s === 'ikuView') return '';
+      if (state.role === 'kakanwil' && BASE_EIS_SCREENS.includes(s)) return renderBottomBar();
+
+      if (s === 'pDetail') {
+        const acts = portalDetailModel().acts;
+        if (!acts.length) return '';
+        return `
+          <div class="detail-sticky-bar">
+            ${acts.map(a => `
+              <button class="${a.kind === 'primary' ? 'btn-orange' : 'btn-secondary'} ${a.full ? 'full' : 'flex-1'}" onclick="pAct('${a.act}')">
+                ${a.kind === 'primary' ? icons.check : ''}<span>${a.n}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      const activeKey = s === 'pList' ? state.pTab : s;
+      return `
+        <div class="floating-dock-wrap">
+          <nav class="floating-dock" aria-label="Navigasi utama">
+            ${ROLES[state.role].tabs.map(([key, label, icon]) => `
+              <button class="dock-tab ${activeKey === key ? 'active' : ''}" onclick="goTab('${key}')" title="${label}">
+                ${icons[icon]}
+                <span class="dock-label">${label}</span>
+              </button>
+            `).join('')}
+          </nav>
+        </div>
+      `;
+    }
+
+    function renderScreenBody(theme) {
+      switch (state.screen) {
+        case 'beranda': return renderBeranda();
+        case 'iku': return renderIku();
+        case 'agenda': return renderAgenda();
+        case 'detail': return renderDetail();
+        case 'login': return renderLogin();
+        case 'otp': return renderOtp();
+        case 'satker': return renderSatker();
+        case 'unitDetail': return renderUnitDetail();
+        case 'ikuView': return renderIkuView();
+        case 'pHome': return renderPortalHome();
+        case 'pList': return renderPortalList();
+        case 'pDetail': return renderPortalDetail();
+        case 'log': return renderLog();
+        case 'profil': return renderProfil(theme);
+        default: return renderBeranda();
+      }
+    }
+
+    function scrollPadding() {
+      if (AUTH_SCREENS.includes(state.screen) || state.screen === 'unitDetail' || state.screen === 'ikuView') return 'padding-bottom:32px';
+      if (state.screen === 'pDetail') {
+        const acts = portalDetailModel().acts;
+        return acts.length > 2 ? 'padding-bottom:150px' : acts.length ? 'padding-bottom:96px' : 'padding-bottom:32px';
+      }
+      return '';
+    }
+
+    // ============================================================
+    // TOOLBAR SHOWCASE (peran & lompat layar)
+    // ============================================================
+    const JUMPS = {
+      kakanwil: [['beranda', 'Beranda'], ['iku', 'IKU'], ['detail', 'Detail IKU'], ['satker', 'Satker'], ['unit:pkc', 'Detail Satker'], ['view:2a-N', 'Detail IKU (EIS)'], ['agenda', 'Agenda'], ['profil', 'Profil']],
+      pic: [['pHome', 'Beranda'], ['tab:isian', 'Isian'], ['pd:isi:2a-N', 'Isi ulang (ditarik)'], ['pd:isi:6b-CP', 'Isian terverifikasi'], ['log', 'Riwayat'], ['profil', 'Profil']],
+      kasi: [['pHome', 'Beranda'], ['tab:antre', 'Validasi'], ['pd:val:6a-N', 'Detail validasi'], ['log', 'Riwayat'], ['profil', 'Profil']],
+      validator: [['pHome', 'Beranda'], ['tab:antre', 'Verifikasi'], ['pd:ver:9b-N', 'Detail verifikasi'], ['pd:ver:1a-N', 'Benahi data'], ['tab:tarik', 'Tarik'], ['pd:tarik:3a-N', 'Detail tarik'], ['log', 'Riwayat'], ['profil', 'Profil']]
+    };
+
+    function currentJump() {
+      if (state.screen === 'pList') return 'tab:' + state.pTab;
+      if (state.screen === 'unitDetail') return 'unit:' + state.unitKey;
+      if (state.screen === 'ikuView') return 'view:' + state.viewKey;
+      if (state.screen === 'pDetail') return `pd:${state.pMode}:${state.pKey}`;
+      return state.screen;
+    }
+
+    function renderToolbar() {
+      const roleEl = document.getElementById('role-jump');
+      const screenEl = document.getElementById('screen-jump');
+      if (!roleEl || !screenEl) return;
+      const auth = AUTH_SCREENS.includes(state.screen);
+      roleEl.innerHTML = [['login', 'Login'], ['otp', '2FA']].map(([k, l]) => `
+        <button class="wb-btn border-0 ${state.screen === k ? 'active' : ''}" onclick="navigate('${k}')">${l}</button>
+      `).join('') + Object.entries(ROLES).map(([k, r]) => `
+        <button class="wb-btn border-0 ${!auth && state.role === k ? 'active' : ''}" onclick="switchRole('${k}')">${r.app} · ${r.n.split(' /')[0]}</button>
+      `).join('');
+      const cur = currentJump();
+      screenEl.innerHTML = JUMPS[state.role].map(([code, label]) => `
+        <button class="wb-btn border-0 ${!auth && cur === code ? 'active' : ''}" onclick="jump('${code}')">${label}</button>
+      `).join('');
+    }
+
+    // ============================================================
+    // AKSI MODUL GABUNGAN
+    // ============================================================
+    function goTab(key) {
+      if (['isian', 'antre', 'tarik'].includes(key)) {
+        state.pTab = key;
+        navigate('pList');
+        return;
+      }
+      navigate(key);
+    }
+
+    function switchRole(role) {
+      state.role = role;
+      if (role === 'pic') state.unit = 'fasilitas';
+      if (role === 'kasi') state.unit = 'pkc';
+      if (role === 'validator') state.unit = 'ki';
+      state.loginRole = role;
+      state.loginUnit = state.unit;
+      state.kiUnit = 'all';
+      navigate(ROLES[role].home);
+    }
+
+    function jump(code) {
+      const [a, b, c] = code.split(':');
+      if (a === 'tab') return goTab(b);
+      if (a === 'unit') { state.screen = 'satker'; return openUnit(b); }
+      if (a === 'view') { state.unitKey = IKU_BY[b].u; state.viewFrom = 'unitDetail'; state.viewKey = b; return navigate('ikuView'); }
+      if (a === 'pd') {
+        state.pTab = b === 'isi' ? 'isian' : b === 'tarik' ? 'tarik' : 'antre';
+        state.screen = 'pList';
+        return openP(b, c);
+      }
+      navigate(a);
+    }
+
+    function pickLoginRole(role) {
+      state.loginRole = role;
+      if (role === 'validator') state.loginUnit = 'ki';
+      renderStage();
+    }
+
+    function pickLoginUnit(unit) {
+      state.loginUnit = unit;
+      renderStage();
+    }
+
+    function doLogin() {
+      state.otp = '';
+      navigate('otp');
+    }
+
+    function updateOtp(val) {
+      state.otp = val.replace(/\D/g, '').slice(0, 6);
+      renderStage();
+      const el = document.querySelector('.eis-phone input[data-otp]');
+      if (el) {
+        el.focus();
+        el.setSelectionRange(state.otp.length, state.otp.length);
+      }
+    }
+
+    function fillOtp() {
+      state.otp = '482913';
+      renderStage();
+    }
+
+    function doOtp() {
+      if (state.otp.length < 6) {
+        triggerToast('Masukkan 6 digit kode verifikasi.');
+        return;
+      }
+      state.role = state.loginRole;
+      state.unit = state.loginRole === 'validator' ? 'ki' : state.loginUnit;
+      state.password = '';
+      state.otp = '';
+      navigate(ROLES[state.role].home);
+      triggerToast('Masuk sebagai ' + akunInfo().nama);
+    }
+
+    function gantiPeran() {
+      state.loginRole = state.role;
+      state.loginUnit = state.unit;
+      navigate('login');
+    }
+
+    function keluar() {
+      state.password = '';
+      navigate('login');
+      triggerToast('Anda telah keluar.');
+    }
+
+    function openUnit(k) {
+      state.unitKey = k;
+      navigate('unitDetail');
+    }
+
+    function openIkuView(k, from) {
+      state.viewKey = k;
+      state.viewFrom = from;
+      navigate('ikuView');
+    }
+
+    function setKiUnit(k) {
+      state.kiUnit = k;
+      renderStage();
+    }
+
+    function openP(mode, k) {
+      const it = PITEMS[k];
+      if (state.screen !== 'pDetail') state.prevScreen = state.screen;
+      state.pMode = mode;
+      state.pKey = k;
+      state.form = { nilai: idStr(it.nilai), pj: it.pj, al: '', edit: false };
+      navigate('pDetail');
+      document.querySelectorAll('.eis-scroll').forEach(el => { el.scrollTop = 0; });
+    }
+
+    function pAct(name) {
+      const k = state.pKey, it = PITEMS[k], f = state.form;
+      const need = (cond, msg) => { if (!cond) { triggerToast(msg); return false; } return true; };
+      const nilaiOk = () => need(parseNum(f.nilai) !== null, 'Isi nilai realisasi dengan angka.');
+      const alOk = msg => need((f.al || '').trim().length > 0, msg);
+      const norm = () => String(parseNum(f.nilai));
+      const done = msg => { navigate(state.prevScreen); triggerToast(msg); };
+
+      if (name === 'draft') {
+        Object.assign(it, { status: it.status === 'BELUM' ? 'DRAF' : it.status, nilai: f.nilai, pj: f.pj });
+        renderStage();
+        triggerToast('Draf tersimpan.');
+      } else if (name === 'submit') {
+        if (!nilaiOk() || !need((f.pj || '').trim(), 'Tulis penjelasan capaian.')) return;
+        const ulang = !['DRAF', 'BELUM'].includes(it.status);
+        Object.assign(it, { status: 'DIAJUKAN', nilai: norm(), pj: f.pj.trim(), tarik: null, kembali: null });
+        addHist(it, ulang ? 'Mengajukan ulang.' : 'Mengajukan.');
+        done(`Isian ${k} diajukan ke Kasi.`);
+      } else if (name === 'return') {
+        if (!alOk('Tulis catatan untuk PIC.')) return;
+        Object.assign(it, { status: 'DIKEMBALIKAN', kembali: f.al.trim() });
+        addHist(it, 'Mengembalikan ke PIC.', f.al.trim());
+        done(`${k} dikembalikan ke PIC.`);
+      } else if (name === 'validate') {
+        it.status = 'DIVALIDASI';
+        addHist(it, 'Memvalidasi.', (f.al || '').trim());
+        done(`${k} divalidasi dan diteruskan ke Validator KI.`);
+      } else if (name === 'toggleEdit') {
+        Object.assign(f, { edit: !f.edit, nilai: idStr(it.nilai), pj: it.pj });
+        renderStage();
+      } else if (name === 'correct' || name === 'correctVerify') {
+        if (!nilaiOk() || !alOk('Tulis alasan koreksi.')) return;
+        const verif = name === 'correctVerify';
+        const dari = it.nilai, ke = norm();
+        const aksi = dari !== ke
+          ? `Mengoreksi nilai ${num(parseNum(dari))} menjadi ${num(parseNum(ke))}${verif ? ', lalu memverifikasi.' : '.'}`
+          : `Mengoreksi penjelasan${verif ? ', lalu memverifikasi.' : '.'}`;
+        Object.assign(it, { nilai: ke, pj: (f.pj || '').trim(), koreksi: { dari, ke, al: f.al.trim() } });
+        addHist(it, aksi, f.al.trim());
+        if (verif) {
+          Object.assign(it, { status: 'TERVERIFIKASI', lama: null, tarik: null });
+          done(`${k} terverifikasi dan tampil di EIS berlabel Dikoreksi KI.`);
+        } else {
+          Object.assign(f, { edit: false, al: '' });
+          renderStage();
+          triggerToast('Koreksi tersimpan. Isian masih menunggu verifikasi.');
+        }
+      } else if (name === 'verify') {
+        Object.assign(it, { status: 'TERVERIFIKASI', lama: null, tarik: null });
+        addHist(it, 'Memverifikasi.', (f.al || '').trim());
+        done(`${k} terverifikasi dan tampil di EIS.`);
+      } else if (name === 'cancelFix') {
+        const lama = it.lama || { nilai: it.nilai, pj: it.pj };
+        Object.assign(it, { status: 'TERVERIFIKASI', nilai: lama.nilai, pj: lama.pj, lama: null, tarik: null });
+        addHist(it, 'Membatalkan pembenahan; angka lama dipakai kembali.');
+        done('Pembenahan dibatalkan. EIS memakai angka lama.');
+      } else if (name === 'fixReturn') {
+        if (!alOk('Tulis catatan untuk PIC.')) return;
+        Object.assign(it, { status: 'DITARIK', lama: null, tarik: { alasan: f.al.trim() } });
+        addHist(it, 'Mengembalikan data yang dibenahi ke PIC.', f.al.trim());
+        done(`${k} dikembalikan ke PIC.`);
+      } else if (name === 'reverify') {
+        if (!nilaiOk()) return;
+        const lama = it.lama || { nilai: it.nilai, pj: it.pj };
+        const ke = norm();
+        const al = (f.al || '').trim() || (it.tarik ? it.tarik.alasan : 'Dibenahi Validator KI.');
+        const aksi = lama.nilai !== ke
+          ? `Membenahi nilai ${num(parseNum(lama.nilai))} menjadi ${num(parseNum(ke))}, lalu memverifikasi ulang.`
+          : 'Membenahi penjelasan, lalu memverifikasi ulang.';
+        Object.assign(it, { status: 'TERVERIFIKASI', nilai: ke, pj: (f.pj || '').trim(), lama: null, tarik: null, koreksi: { dari: lama.nilai, ke, al } });
+        addHist(it, aksi, al);
+        done(`${k} terverifikasi ulang, tampil di EIS berlabel Dikoreksi KI.`);
+      } else if (name === 'pull') {
+        if (!alOk('Tulis alasan penarikan.')) return;
+        const aksi = it.status === 'TERVERIFIKASI' ? 'Menarik kembali isian yang sudah terverifikasi.' : 'Menarik kembali isian yang sudah divalidasi.';
+        Object.assign(it, { status: 'DITARIK', tarik: { alasan: f.al.trim() } });
+        addHist(it, aksi, f.al.trim());
+        done(`${k} ditarik dan kembali ke PIC.`);
+      } else if (name === 'selfFix') {
+        if (!alOk('Tulis alasan penarikan.')) return;
+        Object.assign(it, { status: 'DIPERBAIKI', lama: { nilai: it.nilai, pj: it.pj }, tarik: { alasan: f.al.trim() } });
+        addHist(it, 'Menarik data dari EIS untuk dibenahi KI.', f.al.trim());
+        state.pTab = 'antre';
+        state.prevScreen = 'pList';
+        state.pMode = 'ver';
+        state.form = { nilai: idStr(it.nilai), pj: it.pj, al: '', edit: false };
+        renderStage();
+        triggerToast('Data ditarik untuk dibenahi. EIS menampilkan angka lama berlabel Sedang diperbaiki KI.');
+      }
+    }
+
+    // Initial render
+    renderStage();
+  </script>
+</body>
+</html>

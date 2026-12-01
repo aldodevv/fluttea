@@ -1,12 +1,17 @@
 import 'package:fluttea/core/constants/ui/palette.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Warna grafik EIS.
+/// Batang NKO: `barDefault` = bulan biasa, `barReference` = bulan terverifikasi terakhir (Agu),
+/// `barHighlight` = bulan berjalan (Sep), `barEmptyFill` = bulan yang belum berjalan.
+/// Garis IKU: `seriesPrimary` = realisasi, `seriesSecondary` = target (garis putus).
 @immutable
 final class AppChartColors extends ThemeExtension<AppChartColors> {
   const new({
     required this.cardSurface,
     required this.cardBorder,
     required this.barDefault,
+    required this.barReference,
     required this.barHighlight,
     required this.barEmptyFill,
     required this.barEmptyStroke,
@@ -19,6 +24,7 @@ final class AppChartColors extends ThemeExtension<AppChartColors> {
   final Color cardSurface;
   final Color cardBorder;
   final Color barDefault;
+  final Color barReference;
   final Color barHighlight;
   final Color barEmptyFill;
   final Color barEmptyStroke;
@@ -28,29 +34,31 @@ final class AppChartColors extends ThemeExtension<AppChartColors> {
   final Color kpiAccent;
 
   static const light = AppChartColors(
-    cardSurface: Palette.chartCardSurfaceLight,
-    cardBorder: Palette.chartCardBorderLight,
-    barDefault: Palette.chartBarDefaultLight,
-    barHighlight: Palette.chartBarHighlightLight,
-    barEmptyFill: Palette.chartEmptyFillLight,
-    barEmptyStroke: Palette.chartEmptyStrokeLight,
-    seriesPrimary: Palette.chartSeriesPrimaryLight,
-    seriesSecondary: Palette.chartSeriesSecondaryLight,
-    gridLine: Palette.chartGridLineLight,
-    kpiAccent: Palette.chartKpiAccentLight,
+    cardSurface: Palette.lightSurface,
+    cardBorder: Palette.lightBorder,
+    barDefault: Palette.barIdleLight,
+    barReference: Palette.barReferenceLight,
+    barHighlight: Palette.accent,
+    barEmptyFill: Palette.barFutureLight,
+    barEmptyStroke: Palette.lightBorder,
+    seriesPrimary: Palette.accent,
+    seriesSecondary: Palette.lightTextMuted,
+    gridLine: Palette.lightDivider,
+    kpiAccent: Palette.accent,
   );
 
   static const dark = AppChartColors(
-    cardSurface: Palette.chartCardSurfaceDark,
-    cardBorder: Palette.chartCardBorderDark,
-    barDefault: Palette.chartBarDefaultDark,
-    barHighlight: Palette.chartBarHighlightDark,
-    barEmptyFill: Palette.chartEmptyFillDark,
-    barEmptyStroke: Palette.chartEmptyStrokeDark,
-    seriesPrimary: Palette.chartSeriesPrimaryDark,
-    seriesSecondary: Palette.chartSeriesSecondaryDark,
-    gridLine: Palette.chartGridLineDark,
-    kpiAccent: Palette.chartKpiAccentDark,
+    cardSurface: Palette.darkSurface,
+    cardBorder: Palette.darkBorder,
+    barDefault: Palette.barIdleDark,
+    barReference: Palette.barReferenceDark,
+    barHighlight: Palette.accent,
+    barEmptyFill: Palette.barFutureDark,
+    barEmptyStroke: Palette.darkBorder,
+    seriesPrimary: Palette.accent,
+    seriesSecondary: Palette.darkTextMuted,
+    gridLine: Palette.darkDivider,
+    kpiAccent: Palette.accent,
   );
 
   @override
@@ -58,6 +66,7 @@ final class AppChartColors extends ThemeExtension<AppChartColors> {
     Color? cardSurface,
     Color? cardBorder,
     Color? barDefault,
+    Color? barReference,
     Color? barHighlight,
     Color? barEmptyFill,
     Color? barEmptyStroke,
@@ -70,6 +79,7 @@ final class AppChartColors extends ThemeExtension<AppChartColors> {
       cardSurface: cardSurface ?? this.cardSurface,
       cardBorder: cardBorder ?? this.cardBorder,
       barDefault: barDefault ?? this.barDefault,
+      barReference: barReference ?? this.barReference,
       barHighlight: barHighlight ?? this.barHighlight,
       barEmptyFill: barEmptyFill ?? this.barEmptyFill,
       barEmptyStroke: barEmptyStroke ?? this.barEmptyStroke,
@@ -83,17 +93,19 @@ final class AppChartColors extends ThemeExtension<AppChartColors> {
   @override
   AppChartColors lerp(ThemeExtension<AppChartColors>? other, double t) {
     if (other is! AppChartColors) return this;
+    Color mix(Color a, Color b) => Color.lerp(a, b, t) ?? a;
     return AppChartColors(
-      cardSurface: Color.lerp(cardSurface, other.cardSurface, t) ?? cardSurface,
-      cardBorder: Color.lerp(cardBorder, other.cardBorder, t) ?? cardBorder,
-      barDefault: Color.lerp(barDefault, other.barDefault, t) ?? barDefault,
-      barHighlight: Color.lerp(barHighlight, other.barHighlight, t) ?? barHighlight,
-      barEmptyFill: Color.lerp(barEmptyFill, other.barEmptyFill, t) ?? barEmptyFill,
-      barEmptyStroke: Color.lerp(barEmptyStroke, other.barEmptyStroke, t) ?? barEmptyStroke,
-      seriesPrimary: Color.lerp(seriesPrimary, other.seriesPrimary, t) ?? seriesPrimary,
-      seriesSecondary: Color.lerp(seriesSecondary, other.seriesSecondary, t) ?? seriesSecondary,
-      gridLine: Color.lerp(gridLine, other.gridLine, t) ?? gridLine,
-      kpiAccent: Color.lerp(kpiAccent, other.kpiAccent, t) ?? kpiAccent,
+      cardSurface: mix(cardSurface, other.cardSurface),
+      cardBorder: mix(cardBorder, other.cardBorder),
+      barDefault: mix(barDefault, other.barDefault),
+      barReference: mix(barReference, other.barReference),
+      barHighlight: mix(barHighlight, other.barHighlight),
+      barEmptyFill: mix(barEmptyFill, other.barEmptyFill),
+      barEmptyStroke: mix(barEmptyStroke, other.barEmptyStroke),
+      seriesPrimary: mix(seriesPrimary, other.seriesPrimary),
+      seriesSecondary: mix(seriesSecondary, other.seriesSecondary),
+      gridLine: mix(gridLine, other.gridLine),
+      kpiAccent: mix(kpiAccent, other.kpiAccent),
     );
   }
 }
